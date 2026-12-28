@@ -1,5 +1,34 @@
 import { validateSave, type GameState } from "../domain/game";
-import { open } from "./local";
+import { open, writeSlots } from "./local";
+/** Read and promote backup in one transaction; reload never depends on autosave. */
+export async function restoreBackup(): Promise<GameState | null> {
+  let restored: GameState | null = null;
+  await writeSlots((store) => {
+    const backup = store.get("backup");
+    backup.onsuccess = () => {
+      if (!backup.result) return;
+      try {
+        restored = validateSave(backup.result);
+      } catch {
+        store.transaction.abort();
+        return;
+      }
+      const current = store.get("current");
+      current.onsuccess = () => {
+        if (current.result) {
+          store.put(current.result, "load-recovery");
+          try {
+            store.put(validateSave(current.result), "backup");
+          } catch {
+            /* retain valid backup */
+          }
+        }
+        store.put(restored, "current");
+      };
+    };
+  });
+  return restored;
+}
 export async function save(state: GameState) {
   const snapshot = validateSave(structuredClone(state));
   const db = await open();

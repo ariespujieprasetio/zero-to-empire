@@ -10,7 +10,7 @@ import {
   type GameState,
 } from "./domain/game";
 import { World, places, type Place } from "./game/world";
-import { load, save } from "./persistence/save";
+import { load, save, restoreBackup } from "./persistence/save";
 import { CloudSession } from "./persistence/cloud";
 import { Phone } from "./ui/Phone";
 import { CloudPanel } from "./ui/CloudPanel";
@@ -27,6 +27,12 @@ function App() {
   const [, refresh] = useState(0);
   const [pace, setPace] = useState<Pace>("run");
   const [screen, setScreen] = useState("main");
+  const [busy, setBusyState] = useState(false);
+  const busyRef = useRef(false);
+  const setBusy = (value: boolean) => {
+    busyRef.current = value;
+    setBusyState(value);
+  };
   const [started, setStarted] = useState(false);
   const [near, setNear] = useState<Place | null>(null);
   const [notice, setNotice] = useState("");
@@ -54,6 +60,7 @@ function App() {
       { style: "currency", currency: "IDR", maximumFractionDigits: 0 },
     ).format(n);
   const persist = async () => {
+    if (busyRef.current) return;
     try {
       await save(stateRef.current);
       setNotice(words[stateRef.current.settings.language].saved);
@@ -74,8 +81,10 @@ function App() {
       );
       world.current = w;
       w.pace = pace;
-      w.setPaused(currentScreen.current !== "");
-      setReady(true);
+      w.setPaused(true);
+      w.scene.executeWhenReady(() => {
+        if (!w.disposed) setReady(true);
+      });
     } catch (e) {
       console.error(e);
       setFatal(true);
@@ -87,10 +96,14 @@ function App() {
     };
   }, [started, state]);
   useEffect(() => {
-    world.current?.setPaused(screen !== "");
-  }, [screen]);
+    world.current?.setPaused(!ready || screen !== "" || busy);
+  }, [screen, busy, ready]);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
+      if (busyRef.current) {
+        if (["Escape", "Tab"].includes(e.key)) e.preventDefault();
+        return;
+      }
       if (
         (e.target as HTMLElement).matches("input,select,textarea") ||
         e.repeat
@@ -116,7 +129,7 @@ function App() {
       void persist();
     }, 30000);
     const hide = () => {
-      if (document.hidden || !document.hasFocus()) {
+      if (!busyRef.current && (document.hidden || !document.hasFocus())) {
         setScreen("pause");
         void persist();
       }
@@ -155,30 +168,47 @@ function App() {
     refresh((v) => v + 1);
     void persist();
   };
-  const begin = () => {
+  const adopt = (s: GameState) => {
+    stateRef.current = s;
+    setReady(false);
+    setFatal(false);
+    setNear(null);
+    setState(s);
+    setStarted(true);
+    setScreen("");
+  };
+  const begin = async () => {
+    if (busyRef.current) return;
+    setBusy(true);
     state.name = state.name.trim() || "Perantau";
     const s = fresh(state.name, state.appearance, state.background);
     s.settings = { ...state.settings };
     s.avatar = state.avatar
       ? { ...state.avatar }
       : { skin: "warm", hair: "short" };
-    setState(s);
-    setStarted(true);
-    setScreen("");
-    void save(s).catch(() => setNotice(t("storageError")));
+    try {
+      await save(s);
+      adopt(s);
+    } catch {
+      setNotice(t("storageError"));
+    } finally {
+      setBusy(false);
+    }
   };
   const restore = async (backup = false) => {
+    if (busyRef.current) return;
+    setBusy(true);
     try {
-      const s = await load(backup);
+      const s = backup ? await restoreBackup() : await load();
       if (!s) {
         setNotice(t("empty"));
         return;
       }
-      setState(s);
-      setStarted(true);
-      setScreen("");
+      adopt(s);
     } catch {
       setNotice(t("storageError"));
+    } finally {
+      setBusy(false);
     }
   };
   const exportSave = () => {
@@ -192,16 +222,17 @@ function App() {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
   const importSave = async (file?: File) => {
-    if (!file) return;
+    if (!file || busyRef.current) return;
+    setBusy(true);
     try {
       if (file.size > 2e6) throw Error("size");
       const s = validateSave(JSON.parse(await file.text()));
       await save(s);
-      setState(s);
-      setStarted(true);
-      setScreen("");
+      adopt(s);
     } catch {
       setNotice(t("storageError"));
+    } finally {
+      setBusy(false);
     }
   };
   const objective = state.jobPaused
@@ -214,7 +245,7 @@ function App() {
           ? "objectiveDeliver"
           : "objectiveDone";
   const button = (key: Word, fn: () => void, extra = "") => (
-    <button className={extra} onClick={fn}>
+    <button className={extra} onClick={fn} disabled={busy}>
       {t(key)}
     </button>
   );
@@ -460,233 +491,237 @@ function App() {
             role="dialog"
             aria-modal="true"
           >
-            {screen === "main" && (
-              <>
-                <small>{t("development")}</small>
-                <h1>
-                  ZERO
-                  <br />
-                  <em>TO EMPIRE</em>
-                </h1>
-                <p>{t("title")}</p>
-                <div className="actions">
-                  {button("new", () => setScreen("create"), "primary")}
+            <fieldset className="panel-actions" disabled={busy}>
+              {screen === "main" && (
+                <>
+                  <small>{t("development")}</small>
+                  <h1>
+                    ZERO
+                    <br />
+                    <em>TO EMPIRE</em>
+                  </h1>
+                  <p>{t("title")}</p>
+                  <div className="actions">
+                    {button("new", () => setScreen("create"), "primary")}
+                    {button("continue", () => void restore())}
+                    {button("loadGame", () => setScreen("load"))}
+                    {button("loginMenu", () => setScreen("cloud"))}
+                    {button("guest", () => {
+                      void (async () => {
+                        try {
+                          await cloudSession.current?.signOut();
+                          setScreen("create");
+                        } catch {
+                          setNotice(t("cloudError"));
+                        }
+                      })();
+                    })}
+                    {button("settings", () => setScreen("settings"))}
+                  </div>
+                </>
+              )}
+              {screen === "load" && (
+                <>
+                  <h2>{t("loadGame")}</h2>
+                  {!started && button("cloud", () => setScreen("cloud"))}
                   {button("continue", () => void restore())}
-                  {button("loadGame", () => setScreen("load"))}
-                  {button("loginMenu", () => setScreen("cloud"))}
-                  {button("guest", () => {
-                    void (async () => {
-                      try {
-                        await cloudSession.current?.signOut();
-                        setScreen("create");
-                      } catch {
-                        setNotice(t("cloudError"));
-                      }
-                    })();
-                  })}
-                  {button("settings", () => setScreen("settings"))}
-                </div>
-              </>
-            )}
-            {screen === "load" && (
-              <>
-                <h2>{t("loadGame")}</h2>
-                {button("continue", () => void restore())}
-                {button("backup", () => void restore(true))}
-                <label className="file">
-                  {t("import")}
-                  <input
-                    type="file"
-                    accept="application/json"
-                    onChange={(e) => void importSave(e.target.files?.[0])}
-                  />
-                </label>
-                {button("back", () => setScreen(started ? "pause" : "main"))}
-              </>
-            )}
-            {screen === "create" && (
-              <>
-                <small>NUSANTARA CITY / 01</small>
-                <h2>{t("new")}</h2>
-                <label>
-                  {t("name")}
-                  <input
-                    maxLength={24}
-                    value={state.name}
-                    onChange={(e) => {
-                      state.name = e.target.value;
-                      refresh((v) => v + 1);
-                    }}
-                  />
-                </label>
-                <label>
-                  {t("appearance")}
-                  <select
-                    value={state.appearance}
-                    onChange={(e) => {
-                      state.appearance = e.target
-                        .value as GameState["appearance"];
-                      refresh((v) => v + 1);
-                    }}
-                  >
-                    <option value="teal">{t("teal")}</option>
-                    <option value="amber">{t("amber")}</option>
-                  </select>
-                </label>
-                <select
-                  aria-label="Background"
-                  value={state.background}
-                  onChange={(e) => {
-                    state.background = e.target
-                      .value as GameState["background"];
-                    refresh((v) => v + 1);
-                  }}
-                >
-                  <option value="traveler">{t("traveler")}</option>
-                  <option value="local">{t("local")}</option>
-                </select>
-                {(["skin", "hair"] as const).map((key) => (
-                  <label key={key}>
-                    {t(key)}
-                    <select
-                      value={
-                        state.avatar?.[key] ??
-                        (key === "skin" ? "warm" : "short")
-                      }
+                  {button("backup", () => void restore(true))}
+                  <label className="file">
+                    {t("import")}
+                    <input
+                      type="file"
+                      accept="application/json"
+                      onChange={(e) => void importSave(e.target.files?.[0])}
+                    />
+                  </label>
+                  {button("back", () => setScreen(started ? "pause" : "main"))}
+                </>
+              )}
+              {screen === "create" && (
+                <>
+                  <small>NUSANTARA CITY / 01</small>
+                  <h2>{t("new")}</h2>
+                  <label>
+                    {t("name")}
+                    <input
+                      maxLength={24}
+                      value={state.name}
                       onChange={(e) => {
-                        state.avatar = {
-                          skin: "warm",
-                          hair: "short",
-                          ...state.avatar,
-                          [key]: e.target.value,
-                        };
+                        state.name = e.target.value;
+                        refresh((v) => v + 1);
+                      }}
+                    />
+                  </label>
+                  <label>
+                    {t("appearance")}
+                    <select
+                      value={state.appearance}
+                      onChange={(e) => {
+                        state.appearance = e.target
+                          .value as GameState["appearance"];
                         refresh((v) => v + 1);
                       }}
                     >
-                      {(key === "skin"
-                        ? (["warm", "deep"] as const)
-                        : (["short", "long"] as const)
-                      ).map((value) => (
-                        <option key={value} value={value}>
-                          {t(value)}
-                        </option>
-                      ))}
+                      <option value="teal">{t("teal")}</option>
+                      <option value="amber">{t("amber")}</option>
                     </select>
                   </label>
-                ))}
-                <p className="muted">
-                  {t(state.background === "local" ? "communication" : "xp")}:
-                  +15 XP · {money(500000)}
-                </p>
-                <p className="muted">{t("confirmNew")}</p>
-                {button("start", begin, "primary")}
-                {button("back", () => setScreen("main"))}
-              </>
-            )}
-            {screen === "settings" && (
-              <>
-                <h2>{t("settings")}</h2>
-                {setting}
-                {button("back", () => {
-                  if (started) void persist();
-                  setScreen(started ? "pause" : "main");
-                })}
-              </>
-            )}
-            {screen === "pause" && (
-              <>
-                <h2>{t("pause")}</h2>
-                {button("cloud", () => setScreen("cloud"))}
-                {button("resume", () => setScreen(""), "primary")}
-                {button("save", () => void persist())}
-                {button("loadGame", () => setScreen("load"))}
-                {button("recoverPosition", () => {
-                  world.current?.recoverPosition();
-                  void persist();
-                  setScreen("");
-                })}
-                {button("settings", () => setScreen("settings"))}
-                {button("export", exportSave)}
-                <label className="file">
-                  {t("import")}
-                  <input
-                    type="file"
-                    accept="application/json"
-                    onChange={(e) => void importSave(e.target.files?.[0])}
-                  />
-                </label>
-                {button("backup", () => void restore(true))}
-                {button("pointer", () => {
-                  setScreen("");
-                  void canvas.current?.requestPointerLock();
-                })}
-                <p className="muted">{t("controls")}</p>
-              </>
-            )}
-            {screen === "cloud" && cloudSession.current && (
-              <>
-                <h2>{t("cloud")}</h2>
-                <CloudPanel
-                  playable={started}
-                  session={cloudSession.current}
-                  state={state}
-                  restore={(s) => {
-                    setState(s);
-                    setScreen("pause");
-                  }}
-                />
-                {!started && <p>{t("accountMenuHelp")}</p>}
-                {button("back", () => setScreen(started ? "pause" : "main"))}
-              </>
-            )}
-            {screen === "phone" && (
-              <>
-                <Phone
-                  state={state}
-                  act={act}
-                  changed={() => {
-                    refresh((v) => v + 1);
+                  <select
+                    aria-label="Background"
+                    value={state.background}
+                    onChange={(e) => {
+                      state.background = e.target
+                        .value as GameState["background"];
+                      refresh((v) => v + 1);
+                    }}
+                  >
+                    <option value="traveler">{t("traveler")}</option>
+                    <option value="local">{t("local")}</option>
+                  </select>
+                  {(["skin", "hair"] as const).map((key) => (
+                    <label key={key}>
+                      {t(key)}
+                      <select
+                        value={
+                          state.avatar?.[key] ??
+                          (key === "skin" ? "warm" : "short")
+                        }
+                        onChange={(e) => {
+                          state.avatar = {
+                            skin: "warm",
+                            hair: "short",
+                            ...state.avatar,
+                            [key]: e.target.value,
+                          };
+                          refresh((v) => v + 1);
+                        }}
+                      >
+                        {(key === "skin"
+                          ? (["warm", "deep"] as const)
+                          : (["short", "long"] as const)
+                        ).map((value) => (
+                          <option key={value} value={value}>
+                            {t(value)}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  ))}
+                  <p className="muted">
+                    {t(state.background === "local" ? "communication" : "xp")}:
+                    +15 XP · {money(500000)}
+                  </p>
+                  <p className="muted">{t("confirmNew")}</p>
+                  {button("start", begin, "primary")}
+                  {button("back", () => setScreen("main"))}
+                </>
+              )}
+              {screen === "settings" && (
+                <>
+                  <h2>{t("settings")}</h2>
+                  {setting}
+                  {button("back", () => {
+                    if (started) void persist();
+                    setScreen(started ? "pause" : "main");
+                  })}
+                </>
+              )}
+              {screen === "pause" && (
+                <>
+                  <h2>{t("pause")}</h2>
+                  {button("cloud", () => setScreen("cloud"))}
+                  {button("resume", () => setScreen(""), "primary")}
+                  {button("save", () => void persist())}
+                  {button("loadGame", () => setScreen("load"))}
+                  {button("recoverPosition", () => {
+                    world.current?.recoverPosition();
                     void persist();
-                  }}
-                  settings={() => setScreen("settings")}
-                />
-                {button("close", () => setScreen(""), "primary")}
-              </>
-            )}
-            {screen === "interaction" && near && (
-              <>
-                <small>{t("district")}</small>
-                <h2>{t(near)}</h2>
-                {!isOpen(near, state.seconds) && <p>{t("closedHelp")}</p>}
-                {near === "coffee" && isOpen(near, state.seconds) && (
-                  <>
-                    <h3>{t("intro")}</h3>
-                    <p>{t("dialog")}</p>
-                    {(state.job === "none" || state.job === "delivered") &&
-                      button("apply", () => act("apply"), "primary")}
-                    {state.job === "accepted" &&
-                      button("pickup", () => act("pickup"), "primary")}
-                    {button("food", () => act("food"))}
-                  </>
-                )}
-                {near === "warehouse" && (
-                  <>
-                    <p>{t(objective)}</p>
-                    {state.job === "carrying" &&
-                      button("deliver", () => act("deliver"), "primary")}
-                  </>
-                )}
-                {["warung", "store"].includes(near) &&
-                  isOpen(near, state.seconds) &&
-                  button("food", () => act("food"))}
-                {near === "park" && button("rest", () => act("rest"))}
-                {near === "kos" &&
-                  (state.rentedUntil > state.seconds
-                    ? button("sleep", () => act("sleep"))
-                    : button("rent", () => act("rent"), "primary"))}
-                {button("close", () => setScreen(""))}
-              </>
-            )}
+                    setScreen("");
+                  })}
+                  {button("settings", () => setScreen("settings"))}
+                  {button("export", exportSave)}
+                  <label className="file">
+                    {t("import")}
+                    <input
+                      type="file"
+                      accept="application/json"
+                      onChange={(e) => void importSave(e.target.files?.[0])}
+                    />
+                  </label>
+                  {button("backup", () => void restore(true))}
+                  {button("pointer", () => {
+                    setScreen("");
+                    void canvas.current?.requestPointerLock();
+                  })}
+                  <p className="muted">{t("controls")}</p>
+                </>
+              )}
+              {screen === "cloud" && cloudSession.current && (
+                <>
+                  <h2>{t("cloud")}</h2>
+                  <CloudPanel
+                    onBusy={setBusy}
+                    playable={started}
+                    session={cloudSession.current}
+                    state={state}
+                    restore={(s) => {
+                      adopt(s);
+                    }}
+                  />
+                  {!started && <p>{t("accountMenuHelp")}</p>}
+                  {button("back", () => setScreen(started ? "pause" : "main"))}
+                </>
+              )}
+              {screen === "phone" && (
+                <>
+                  <Phone
+                    state={state}
+                    act={act}
+                    changed={() => {
+                      refresh((v) => v + 1);
+                      void persist();
+                    }}
+                    settings={() => setScreen("settings")}
+                  />
+                  {button("close", () => setScreen(""), "primary")}
+                </>
+              )}
+              {screen === "interaction" && near && (
+                <>
+                  <small>{t("district")}</small>
+                  <h2>{t(near)}</h2>
+                  {!isOpen(near, state.seconds) && <p>{t("closedHelp")}</p>}
+                  {near === "coffee" && isOpen(near, state.seconds) && (
+                    <>
+                      <h3>{t("intro")}</h3>
+                      <p>{t("dialog")}</p>
+                      {(state.job === "none" || state.job === "delivered") &&
+                        button("apply", () => act("apply"), "primary")}
+                      {state.job === "accepted" &&
+                        button("pickup", () => act("pickup"), "primary")}
+                      {button("food", () => act("food"))}
+                    </>
+                  )}
+                  {near === "warehouse" && (
+                    <>
+                      <p>{t(objective)}</p>
+                      {state.job === "carrying" &&
+                        button("deliver", () => act("deliver"), "primary")}
+                    </>
+                  )}
+                  {["warung", "store"].includes(near) &&
+                    isOpen(near, state.seconds) &&
+                    button("food", () => act("food"))}
+                  {near === "park" && button("rest", () => act("rest"))}
+                  {near === "kos" &&
+                    (state.rentedUntil > state.seconds
+                      ? button("sleep", () => act("sleep"))
+                      : button("rent", () => act("rent"), "primary"))}
+                  {button("close", () => setScreen(""))}
+                </>
+              )}
+            </fieldset>
+            {busy && <p role="status">{t("working")}</p>}
           </section>
         </div>
       )}

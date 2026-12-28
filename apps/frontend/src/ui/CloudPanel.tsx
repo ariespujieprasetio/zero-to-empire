@@ -8,11 +8,13 @@ export function CloudPanel({
   state,
   restore,
   playable = true,
+  onBusy = () => {},
 }: {
   session: CloudSession;
   state: GameState;
   restore: (state: GameState) => void;
   playable?: boolean;
+  onBusy?: (busy: boolean) => void;
 }) {
   const t = words[state.settings.language];
   const [email, setEmail] = useState("");
@@ -21,6 +23,7 @@ export function CloudPanel({
   const [busy, setBusy] = useState(false);
   const run = async (fn: () => Promise<unknown>) => {
     setBusy(true);
+    onBusy(true);
     setMessage("");
     try {
       await fn();
@@ -28,6 +31,7 @@ export function CloudPanel({
       setMessage(t.cloudError);
     } finally {
       setBusy(false);
+      onBusy(false);
     }
   };
   if (!cloud.client)
@@ -90,6 +94,22 @@ export function CloudPanel({
         ) : (
           <>
             <p>{t.signedIn}</p>
+            {!playable && (
+              <>
+                <p>{t.loadCloudHelp}</p>
+                <button
+                  onClick={() =>
+                    void run(async () => {
+                      const next = await session.loadCloud();
+                      if (next) restore(next);
+                      else setMessage(t.cloudEmpty);
+                    })
+                  }
+                >
+                  {t.loadCloud}
+                </button>
+              </>
+            )}
             <button
               onClick={() =>
                 void run(async () => {

@@ -1,5 +1,10 @@
 # QA — current monorepo checkpoint, 27 December 2026
 
+## Latest: Phase 1 reliability checkpoint
+
+See [PHASE1_RELIABILITY.md](PHASE1_RELIABILITY.md) for current acceptance results. Older 37/42-test results below are historical. Tests now include a configured cloud UI with intercepted SDK transport at port 5175, plus isolated local gameplay at 5174. No real player account or cloud schema is modified.
+
+
 ## Expanded Phase 1 verification
 
 Latest results and limits are in [PHASE1_DEVELOPMENT_REPORT.md](PHASE1_DEVELOPMENT_REPORT.md). Older 37-test architecture results below predate the expanded gameplay. Browser tests run on isolated port 5174 with cloud disabled, while production uses configured public env in a fresh browser profile. No real player account is modified by automated tests.

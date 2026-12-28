@@ -1,5 +1,10 @@
 # Decisions and audit
 
+## Continuous-development audit, 28 December 2026
+
+Phase 0 exists and prior Phase 1 gameplay tests passed, but audit found nondurable backup restoration and no direct main-menu cloud load. Finish Phase 1 reliability before expanding scope. Backup promotion and cloud installation use atomic IndexedDB transactions. Preserve displaced current/meta in load-recovery/load-recovery-meta; expose valid displaced current through existing backup recovery. Remote load disconnects auto-sync, verifies session generation, uses Web Locks and performs no cloud commit. Loading does not imply permission to upload. Block input/autosave during replacement and delay playable HUD until Babylon scene readiness. Use isolated SDK transport fixtures for browser coverage; do not claim fixture results as live RLS verification.
+
+
 ## Approved architecture amendment, 26–27 December 2026
 
 - User explicitly requested pnpm/Turbo monorepo, NestJS and Supabase Cloud; this supersedes earlier backend deferral and permits updating the master prompt. Gameplay/art and v1 save semantics preserved; initial source archived in .migration-backup/pre-monorepo.zip.

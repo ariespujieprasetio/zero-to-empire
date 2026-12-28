@@ -55,6 +55,43 @@ export async function bindAccount(
     };
   });
 }
+/** Atomically install an explicitly selected remote snapshot and its revision. */
+export async function installCloudSnapshot(
+  state: unknown,
+  meta: unknown,
+  active: () => boolean,
+) {
+  const validated = validateSave(state),
+    validatedMeta = validateSyncMeta(meta);
+  await writeSlots((store) => {
+    const current = store.get("current");
+    current.onsuccess = () => {
+      if (!active()) {
+        store.transaction.abort();
+        return;
+      }
+      if (current.result) {
+        store.put(current.result, "load-recovery");
+        try {
+          store.put(validateSave(current.result), "backup");
+        } catch {
+          /* retain valid backup */
+        }
+      }
+      const metadata = store.get("cloud-meta");
+      metadata.onsuccess = () => {
+        if (!active()) {
+          store.transaction.abort();
+          return;
+        }
+        if (metadata.result) store.put(metadata.result, "load-recovery-meta");
+        store.put(validated, "current");
+        store.put(validatedMeta, "cloud-meta");
+      };
+    };
+  });
+  return validated;
+}
 export function localSyncPort(
   userId: string,
   active: () => boolean = () => true,

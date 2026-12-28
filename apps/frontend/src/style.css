@@ -128,6 +128,15 @@ p {
 .panel > button {
   margin: 4px 5px 4px 0;
 }
+.panel-actions {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.panel-actions > button {
+  margin: 4px 5px 4px 0;
+}
 .title-panel {
   width: min(1100px, 100%);
   background: transparent;

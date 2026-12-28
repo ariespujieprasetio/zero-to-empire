@@ -1,23 +1,32 @@
 # Zero to Empire
 
-Expanded Phase 1 implementation: main-menu Login/Register and guest play, Load Game, appearance choices, NUSA OS apps and virtual savings, park/warung/store, walk/run/sprint, schedules and a procedural PBR pass. See [current development report](docs/PHASE1_DEVELOPMENT_REPORT.md). Earlier validation results below are historical. Supabase base migration and login/save are reported working by the user; the new bank-integrity migration is prepared for review, not applied.
+Playable Phase 1: explore an original tropical 3D district, deliver courier parcels, buy food, rent a kos, manage needs and virtual savings, and save locally or optionally through Supabase.
 
+## Run
 
-Post-architecture validation passed locally: 37 unit/integration tests, four browser scenarios, all workspace builds and offline production smoke. Live Supabase activation remains pending. See [Architecture Validation Report](docs/ARCHITECTURE_VALIDATION.md) for fixes, evidence and setup actions. `pnpm validate:architecture` checks package boundaries and credential patterns; `pnpm test:backend` checks compiled Nest routes. Dev scripts now watch and rebuild shared dependencies automatically.
-
-Playable Phase 0–1 development slice. Original 3D tropical district, courier work, food, kos, needs and local saves. Full product contract: [master prompt](Zero_to_Empire_Master_Prompt_Codex.md).
+Use pnpm 10.34.1 and Node >=22.13. From the repository root:
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open the printed localhost address. WASD / drag mouse / E / C / Tab / Esc, or touch joystick and buttons. Visit Kedai Sela, accept and collect a delivery, walk to Depot Ranting. Upah: Rp65,000. Food and kos work in the world, and progress persists in IndexedDB.
+Open http://127.0.0.1:5173. Optional Nest backend: pnpm dev:backend; both apps: pnpm dev:all. Single-player and frontend Supabase saves do not require Nest to run.
 
-See [run instructions](docs/RELEASE.md), [test evidence](docs/QA.md), [architecture](docs/ARCHITECTURE.md), [roadmap](docs/ROADMAP.md), and [asset status](docs/ASSET_LICENSES.md). Phase 2 requires approval.
+WASD move, Ctrl walk, Shift sprint, drag mouse look, E interact, C camera, Tab phone, Esc pause. Touch controls and pace toggle are available. Courier wages are fictional Rp65,000 per physical delivery; starting wallet Rp500,000.
 
-Architecture: pnpm 10.34.1 Workspaces + Turborepo. Use Node 22.13+ (the current 22.12 environment works with an engine warning). Existing game lives in `apps/frontend`; optional NestJS service in `apps/backend`; `packages/shared`, `packages/game-core` and `packages/database` separate schema, simulation and Supabase integration. `pnpm dev:backend` or `pnpm dev:all` starts backend when needed. Single-player does not require it.
+## Saves and accounts
 
-Supabase Cloud setup is optional: copy app-specific `.env.example` files, fill your project URL and **publishable** key, and review [the setup guide](docs/SUPABASE_SETUP.md). No cloud project has been configured or migration applied. Local IndexedDB v1 saves remain compatible. Cloud conflict detection, snapshot versioning and idempotent sync are implemented and tested with local fixtures; live provider interoperability still needs staging verification.
+Main menu offers New Game, Continue, Load Game, Login/Register and guest play. After login, **Load cloud progress** restores an existing remote save directly; no new character or upload is required. Displaced local progress is backed up. Automatic cloud sync still requires explicit connection in the in-game cloud panel. Local backup recovery repairs the current slot before returning to play.
 
-Checks: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`, `pnpm test:e2e`, `pnpm test:production`. Production frontend output is `apps/frontend/dist`; Nest output is `apps/backend/dist`. See QA for current results and limitations. Development visuals are not final production art. Phase 2 has not started.
+Supabase Cloud env is configured locally. The user manually applied the base migration and reports login/cloud-save success. The assistant verified public Auth connectivity and anonymous table denial; authenticated cross-account RLS/Storage remain unverified. Review the additional bank-integrity migration before applying; its live deployment has not been confirmed. No real env values belong in Git.
+
+## Checks and status
+
+pnpm lint, pnpm typecheck, pnpm test, pnpm build, pnpm test:e2e, pnpm test:production, pnpm test:backend, pnpm validate:architecture.
+
+Browser regression uses isolated ports 5174 (local) and 5175 (mocked SDK transport); it never uses real player accounts. Frontend build: apps/frontend/dist. Backend build: apps/backend/dist.
+
+Latest checkpoint: [Phase 1 reliability](docs/PHASE1_RELIABILITY.md). Prior features/screenshots: [development report](docs/PHASE1_DEVELOPMENT_REPORT.md). See [architecture](docs/ARCHITECTURE.md), [roadmap](docs/ROADMAP.md), [QA](docs/QA.md), [Supabase setup](docs/SUPABASE_SETUP.md) and [master specification](Zero_to_Empire_Master_Prompt_Codex.md).
+
+Development art is not final semi-photorealistic production art. Physical-device QA remains pending. This checkpoint completes Phase 1 reliability fixes; Phase 2 has not started. No publishing or payments.

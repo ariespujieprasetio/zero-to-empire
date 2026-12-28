@@ -1,10 +1,30 @@
 import { beforeEach, it, expect } from "vitest";
 import { IDBFactory } from "fake-indexeddb";
 import { fresh } from "@zte/game-core";
-import { save, load } from "./save";
+import { save, load, restoreBackup } from "./save";
 import { bindAccount, localSyncPort, readSlot, writeSlots } from "./local";
 beforeEach(() => {
   globalThis.indexedDB = new IDBFactory();
+});
+it("backup recovery repairs the durable current slot before a subsequent load", async () => {
+  const original = fresh("Original");
+  await save(original);
+  await save(fresh("Later"));
+  await writeSlots((store) => store.put({ schemaVersion: 99 }, "current"));
+  expect(await restoreBackup()).toEqual(original);
+  expect(await load()).toEqual(original);
+  expect(await load(true)).toEqual(original);
+  expect(await readSlot("load-recovery")).toEqual({ schemaVersion: 99 });
+});
+it("backup recovery keeps displaced valid progress and invalid backups never alter current", async () => {
+  await save(fresh("Older"));
+  await save(fresh("Current"));
+  await restoreBackup();
+  expect((await load())?.name).toBe("Older");
+  expect((await load(true))?.name).toBe("Current");
+  await writeSlots((store) => store.put({ broken: true }, "backup"));
+  await expect(restoreBackup()).rejects.toThrow();
+  expect((await load())?.name).toBe("Older");
 });
 it("reads original v1 database without reset and adds metadata alongside it", async () => {
   const old = fresh("Legacy");

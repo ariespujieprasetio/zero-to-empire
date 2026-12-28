@@ -70,4 +70,7 @@ test("pause stops clock and input; JSON export/import and corrupt save recovery"
   await page.getByRole("button", { name: "Muat permainan" }).click();
   await page.getByRole("button", { name: "Pulihkan cadangan" }).click();
   await expect(page.getByTestId("balance")).toContainText("500.000");
+  await page.reload();
+  await page.getByRole("button", { name: "Lanjutkan", exact: true }).click();
+  await expect(page.getByTestId("balance")).toContainText("500.000");
 });

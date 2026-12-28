@@ -1,5 +1,10 @@
 # Checkpoint plan
 
+## Continuous-development checkpoint
+
+The user authorizes progressing after earlier acceptance gates and asks to stop after one phase. Audit found Phase 1 recovery defects, so this turn closes Phase 1 reliability before Phase 2. See PHASE1_RELIABILITY.md. Subsequent scope is the living-district/career phase; previous statements requiring a separate Phase 2 approval below record earlier instructions. Bank migration deployment and live two-account cloud checks remain external verification items.
+
+
 ## Latest expanded Phase 1 checkpoint
 
 See [development report](PHASE1_DEVELOPMENT_REPORT.md) and [checklist](PHASE1_CHECKLIST.md). Existing Phase 0 foundation retained. Main-menu account/load, phone apps/savings, movement/needs and compact living district extensions implemented. Final regression results are recorded in that report. Base Supabase login/save works according to user verification; optional bank constraint migration still awaits review/application. Phase 2 remains unapproved.

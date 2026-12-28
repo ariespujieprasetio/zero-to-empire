@@ -1,5 +1,11 @@
 export const words = {
   id: {
+    loadCloud: "Muat progres cloud",
+    loadCloudHelp:
+      "Muat save akun ini. Progres lokal yang diganti disimpan sebagai cadangan. Sinkronisasi otomatis tetap perlu dihubungkan secara terpisah.",
+    cloudEmpty:
+      "Akun ini belum memiliki save cloud. Progres lokal tidak diubah.",
+    working: "Memproses penyimpanan…",
     loginMenu: "Masuk / Daftar",
     guest: "Main sebagai tamu",
     loadGame: "Muat permainan",
@@ -166,6 +172,12 @@ export const words = {
     third: "Orang ketiga",
   },
   en: {
+    loadCloud: "Load cloud progress",
+    loadCloudHelp:
+      "Load this account's save. Replaced local progress is backed up. Automatic synchronization still requires a separate connection.",
+    cloudEmpty:
+      "This account has no cloud save. Local progress was not changed.",
+    working: "Processing save…",
     loginMenu: "Login / Register",
     guest: "Play as guest",
     loadGame: "Load game",

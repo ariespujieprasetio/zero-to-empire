@@ -6,7 +6,12 @@ import {
 } from "@zte/database";
 import { CLOUD_SYNC_INTERVAL_MS, type GameState } from "@zte/shared";
 import { SaveSynchronizer } from "@zte/game-core";
-import { bindAccount, localSyncPort, readSlot } from "./local";
+import {
+  bindAccount,
+  localSyncPort,
+  readSlot,
+  installCloudSnapshot,
+} from "./local";
 let client: CloudClient | null = null;
 let configurationError = false;
 try {
@@ -27,10 +32,12 @@ export class CloudSession {
   private interval: ReturnType<typeof setInterval>;
   private disposeAuth: () => void = () => {};
   private disposed = false;
+  private generation = 0;
   constructor(
     private changed: () => void,
     private client: CloudClient | null = cloud.client,
     private locks: LockManager | undefined = navigator.locks,
+    private makePort = cloudSavePort,
   ) {
     if (this.client) {
       const { data } = this.client.auth.onAuthStateChange((_event, session) => {
@@ -71,7 +78,7 @@ export class CloudSession {
         id,
         () => !this.disposed && this.userId === id && this.syncer === syncer,
       ),
-      cloudSavePort(this.client, id),
+      this.makePort(this.client, id),
       this.changed,
     );
     this.syncer = syncer;
@@ -112,6 +119,32 @@ export class CloudSession {
       )) ?? null
     );
   }
+  async loadCloud() {
+    if (!this.client || !this.userId || this.disposed)
+      throw new Error("Login required");
+    this.disconnect();
+    const id = this.userId,
+      generation = this.generation;
+    const active = () =>
+      !this.disposed && this.userId === id && this.generation === generation;
+    const port = this.makePort(this.client, id);
+    const result = await this.locked(async () => {
+      const remote = await port.read();
+      if (!active()) throw new Error("Session changed");
+      if (!remote) return null;
+      return installCloudSnapshot(
+        remote.state,
+        {
+          userId: id,
+          baseRevision: remote.revision,
+          lastSynced: JSON.stringify(remote.state),
+        },
+        active,
+      );
+    });
+    if (result === undefined) throw new Error("Another tab is syncing");
+    return result;
+  }
   async recovery(state: GameState) {
     if (!this.client || !this.userId) throw new Error("Login required");
     return uploadRecovery(this.client, this.userId, state);
@@ -121,6 +154,7 @@ export class CloudSession {
     return raw;
   }
   private disconnect() {
+    this.generation++;
     const previous = this.syncer;
     this.syncer = null;
     this.connected = false;

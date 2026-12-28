@@ -1,5 +1,10 @@
 # Zero to Empire — design contract
 
+## Phase 1 recovery behavior
+
+A signed-in player may load cloud progress directly from the main menu without creating a character. The UI explains local replacement/backup and keeps automatic sync opt-in. Local backup recovery must survive immediate reload. Save/import/cloud operations keep gameplay paused until completion. See PHASE1_RELIABILITY.md.
+
+
 ## Expanded Phase 1 design
 
 The latest approved attachment adds account/guest/load entry points, virtual savings, appearance choices, basic shop hours and four scheduled pedestrians to Phase 1. It does not authorize expanded careers/businesses. Background grants 15 communication XP (local) or 15 driving XP (traveler). Wallet starts at Rp500,000; savings start at zero. Bank transfer entries conserve total virtual funds. Park rest skips 30 virtual minutes and restores energy/happiness. Coffee opens 06:00-22:00; store 07:00-21:00; warung/kos/depot stay available 24h. See PHASE1_DEVELOPMENT_REPORT.md; earlier scope descriptions below are historical where superseded.

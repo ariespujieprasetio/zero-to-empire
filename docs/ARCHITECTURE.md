@@ -1,5 +1,10 @@
 # Architecture
 
+## Phase 1 save/load reliability
+
+restoreBackup promotes backup to current in a single transaction. installCloudSnapshot writes validated state and revision together, preserving displaced state/meta and checking session activity within callbacks. CloudSession.loadCloud performs a verified read under Web Locks and never commits remotely or enables auto-sync. UI replacement guards block inputs and old-state autosaves. Babylon scene readiness gates the playable HUD. Additional E2E server at 5175 uses only mocked provider transport. See PHASE1_RELIABILITY.md.
+
+
 ## Expanded Phase 1
 
 Pure time/schedule/skills/movement helpers now live in game-core/life.ts; bank transfers use the existing immutable wallet ledger and derived savings. Shared validation rejects invalid bank prefixes. The optional avatar extension preserves v1 input compatibility. Phone.tsx owns functional phone apps; livingDistrict.ts owns scene resources and deterministic pedestrian presentation. E2E starts a separate Vite on 5174 with blank provider env, avoiding real cloud accounts. Optional additive bank SQL is in 202612270002_bank_integrity.sql; review before application. See PHASE1_DEVELOPMENT_REPORT.md for scope and evidence.

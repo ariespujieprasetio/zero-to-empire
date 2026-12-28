@@ -2,6 +2,8 @@
 
 Read Zero_to_Empire_Master_Prompt_Codex.md, docs/ROADMAP.md and docs/ARCHITECTURE.md before changing gameplay. The approved 2026-12-26 architecture amendment supersedes the original single-app/backend-deferral defaults. Remain at Phase 1 until the user authorizes Phase 2.
 
+The 28 December continuous-development request authorizes progression after prior acceptance gates, stopping after one phase. The current checkpoint fixes Phase 1 recovery before advancing. See docs/PHASE1_RELIABILITY.md. Browser tests now use 5174 for local and 5175 for intercepted provider fixtures, never real sessions. Keep cloud loading read-only and explicit; it must not enable uploads. Preserve transactional backup promotion and session-checked snapshot installation.
+
 - Use pnpm 10.34.1 workspaces and Turbo. Do not scaffold over the existing game. Preserve world assets, gameplay, saved data and tests.
 - apps/frontend owns React/Vite/Babylon, input, IndexedDB and optional cloud UI. packages/game-core has no DOM/UI/Babylon/Supabase dependency; packages/shared owns schemas/constants. packages/database owns Supabase clients/types. apps/backend is NestJS for secure server operations, optional for single-player.
 - Supabase Cloud PostgreSQL is the remote database. Do not require local PostgreSQL, Docker or MySQL. PGlite is a test-only in-memory engine, not an application database/service.
