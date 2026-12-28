@@ -1,0 +1,16 @@
+# Zero to Empire development contract
+
+Read Zero_to_Empire_Master_Prompt_Codex.md, docs/ROADMAP.md and docs/ARCHITECTURE.md before changing gameplay. The approved 2026-12-26 architecture amendment supersedes the original single-app/backend-deferral defaults. Remain at Phase 1 until the user authorizes Phase 2.
+
+- Use pnpm 10.34.1 workspaces and Turbo. Do not scaffold over the existing game. Preserve world assets, gameplay, saved data and tests.
+- apps/frontend owns React/Vite/Babylon, input, IndexedDB and optional cloud UI. packages/game-core has no DOM/UI/Babylon/Supabase dependency; packages/shared owns schemas/constants. packages/database owns Supabase clients/types. apps/backend is NestJS for secure server operations, optional for single-player.
+- Supabase Cloud PostgreSQL is the remote database. Do not require local PostgreSQL, Docker or MySQL. PGlite is a test-only in-memory engine, not an application database/service.
+- Keep IndexedDB `zero-to-empire` / `slots` and v1 game payload compatible. Save metadata has separate keys. Never merge balances/items or replay commands on sync. CAS revisions, stable retry operation IDs, explicit conflict resolution and recovery copies are mandatory.
+- No service-role/secret/database password in browser env or builds. Only VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY are accepted. Server authentication uses verified Supabase getUser, not unverified token claims. Premium/payment authority must never come from client save.
+- Migration SQL goes in supabase/migrations. Review before applying; this task does not authorize cloud mutation or destructive migration. Do not claim a live connection without testing real configured access. Keep .env files ignored.
+- Verify `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`, `pnpm test:e2e`, `pnpm test:production`. Tests may need process execution permission in sandbox. Do not edit application files while browser scenarios are running. Record limitations and real results in docs/QA.md.
+- Production offline cache contains only static same-origin files. Never cache auth responses, API requests, tokens or private cloud data through a service worker.
+- No deployment, payments, multiplayer, telemetry or Phase 2 gameplay under this architecture refactor.
+- Post-architecture audit: see [validation report](docs/ARCHITECTURE_VALIDATION.md). Also run `pnpm validate:architecture` and `pnpm test:backend`. Root typecheck must include root E2E/config and package test sources. Use Turbo watch to propagate shared-source edits.
+- Pin the verified Auth bearer token to each cloud request. Check session activity/ownership inside IndexedDB write callbacks, validate sync metadata, and save current in-memory progress before conflict resolution. Never silently bypass missing Web Locks.
+- Expanded Phase 1 scope/report: docs/PHASE1_DEVELOPMENT_REPORT.md. Preserve optional v1 avatar compatibility and conserved wallet/bank transfer ledger. Do not apply 202612270002_bank_integrity.sql without review; it is prepared, not deployed. E2E runs isolated on port 5174 with empty Supabase env; never use real player sessions in regression tests.

@@ -1,0 +1,38 @@
+{
+  "name": "zero-to-empire",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.34.1",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "turbo watch dev --filter=@zte/frontend --ui=stream",
+    "dev:all": "turbo watch dev --ui=stream",
+    "dev:backend": "turbo watch dev --filter=@zte/backend --ui=stream",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck && tsc --noEmit -p tsconfig.json",
+    "lint": "eslint .",
+    "test": "turbo run test",
+    "test:e2e": "turbo run build --filter=@zte/game-core --filter=@zte/database && playwright test",
+    "test:production": "node scripts/production-smoke.mjs",
+    "test:backend": "node scripts/backend-smoke.mjs",
+    "validate:architecture": "node scripts/architecture-audit.mjs",
+    "format": "prettier --write apps packages tests scripts docs *.json *.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.2",
+    "@playwright/test": "1.57.0",
+    "@types/node": "22.10.5",
+    "eslint": "9.39.2",
+    "globals": "16.5.0",
+    "prettier": "3.7.4",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.77.0",
+    "vitest": "4.1.12",
+    "turbo": "2.11.17",
+    "vite": "6.4.6",
+    "fake-indexeddb": "6.2.9"
+  }
+}

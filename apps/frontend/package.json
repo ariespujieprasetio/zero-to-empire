@@ -1,0 +1,28 @@
+{
+  "name": "@zte/frontend",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
+    "build": "tsc --noEmit && vite build && node ../../scripts/offline-cache.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@zte/shared": "workspace:*",
+    "@zte/game-core": "workspace:*",
+    "@zte/database": "workspace:*",
+    "@babylonjs/core": "8.45.3",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3",
+    "vite": "6.4.6",
+    "vitest": "4.1.12",
+    "fake-indexeddb": "6.2.9"
+  }
+}

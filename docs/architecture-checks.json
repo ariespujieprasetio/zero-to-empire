@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-27T13:08:03.738Z",
+  "workspaces": [
+    "@zte/frontend",
+    "@zte/backend",
+    "@zte/shared",
+    "@zte/game-core",
+    "@zte/database"
+  ],
+  "importsChecked": 104,
+  "filesScannedForCredentialPatterns": 223,
+  "environmentFilesPresent": [
+    "apps/backend/.env",
+    "apps/frontend/.env"
+  ],
+  "gitHistoryAvailable": false,
+  "issues": [],
+  "note": "Pattern scan only, not a guarantee of absence of every possible secret. Values are never printed. Real provider connectivity is not tested."
+}
