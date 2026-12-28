@@ -1,5 +1,7 @@
 # Architecture change plan — 2026-12-26
 
+> Historical checkpoint. Current status/test counts and remaining gates are maintained in [Development Progress Report](DEVELOPMENT_PROGRESS_REPORT.md) and [QA](QA.md). Earlier unconfigured/provider-pending statements refer to their original date.
+
 ## Audit before edits
 
 Existing root Vite/React/Babylon app; pure domain in src/domain/game.ts; IndexedDB database `zero-to-empire` v1, store `slots`, keys `current` / `backup`. Eight domain tests and three earlier browser scenarios; final Phase 1 browser recheck outstanding. No Git repository, backend, cloud credentials or migrations found. pnpm 10.34.1 available. Preserve old save schema and localhost:5173 origin.

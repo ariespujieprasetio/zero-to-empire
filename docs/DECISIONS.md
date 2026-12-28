@@ -1,5 +1,9 @@
 # Decisions and audit
 
+## Review, 29 December 2026
+
+Measure completed acceptance gates, not code volume; keep live-provider and physical-device verification separate from local vertical-slice completion. Preserve the existing architecture/save schema. Fatigue must never increase the requested pace. Browser route tests use rendered minimap feedback with real keyboard input instead of timing-only travel. Result-toast selectors distinguish completion from busy status. Quality sampling is desktop hardware emulation, not a handset claim. No cloud mutation or next phase.
+
 ## Continuous-development audit, 28 December 2026
 
 Phase 0 exists and prior Phase 1 gameplay tests passed, but audit found nondurable backup restoration and no direct main-menu cloud load. Finish Phase 1 reliability before expanding scope. Backup promotion and cloud installation use atomic IndexedDB transactions. Preserve displaced current/meta in load-recovery/load-recovery-meta; expose valid displaced current through existing backup recovery. Remote load disconnects auto-sync, verifies session generation, uses Web Locks and performs no cloud commit. Loading does not imply permission to upload. Block input/autosave during replacement and delay playable HUD until Babylon scene readiness. Use isolated SDK transport fixtures for browser coverage; do not claim fixture results as live RLS verification.

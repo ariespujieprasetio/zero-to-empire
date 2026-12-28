@@ -44,7 +44,8 @@ export function skills(state: GameState) {
 export type Pace = "walk" | "run" | "sprint";
 export function movementSpeed(state: GameState, pace: Pace) {
   const tired = state.energy < 15 || state.hunger < 10 || state.health < 40;
-  return tired ? 2.4 : pace === "sprint" ? 6 : pace === "walk" ? 2 : 4;
+  const requested = pace === "sprint" ? 6 : pace === "walk" ? 2 : 4;
+  return tired ? Math.min(requested, 2.4) : requested;
 }
 // Schedule uses simulation time only; no offline advancement or wall-clock dependence.
 export function pedestrian(seconds: number, index: number) {

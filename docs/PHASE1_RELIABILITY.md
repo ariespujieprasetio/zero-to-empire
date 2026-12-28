@@ -1,5 +1,7 @@
 # Phase 1 reliability checkpoint — 28 December 2026
 
+> Historical checkpoint. Current status/test counts and remaining gates are maintained in [Development Progress Report](DEVELOPMENT_PROGRESS_REPORT.md) and [QA](QA.md). Earlier unconfigured/provider-pending statements refer to their original date.
+
 Audit: Phase 0 foundation and Phase 1 core gameplay exist. The continuous-development request authorizes progression once earlier gates pass. This checkpoint closes remaining Phase 1 save/load defects before Phase 2; it does not expand careers or publish the game.
 
 Findings and acceptance:

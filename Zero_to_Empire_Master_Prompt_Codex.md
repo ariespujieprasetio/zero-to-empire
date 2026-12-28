@@ -1,5 +1,7 @@
 # ZERO TO EMPIRE — MASTER DEVELOPMENT PROMPT FOR CODEX
 
+> Checkpoint review 29 December 2026: see docs/DEVELOPMENT_PROGRESS_REPORT.md for actual acceptance evidence and limits. Product requirements below remain unchanged. Current user scope is review and stability fixes only; no new phase implementation.
+
 ## 1. Peran dan mandat
 
 Bertindak sebagai lead game developer, game designer, technical artist, UI/UX designer, software architect, QA engineer, dan release engineer. Bangun game original bernama **Zero to Empire** (*Start with Nothing. Build Everything.*), sebuah realistic 3D open-world life, career, and business RPG berbasis web, dengan target utama pemain Indonesia.

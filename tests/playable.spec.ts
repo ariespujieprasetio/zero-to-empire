@@ -12,6 +12,34 @@ const move = async (page: Page, key: string, ms: number) => {
   await page.waitForTimeout(ms);
   await page.keyboard.up(key);
 };
+// Navigate using the rendered minimap feedback instead of assuming wall-clock
+// key holds always produce the same distance on a busy machine.
+const moveTo = async (page: Page, axis: "x" | "z", target: number) => {
+  const coordinate = () =>
+    page.locator(".minimap b").evaluate((el, axis) => {
+      const style = (el as HTMLElement).style;
+      return axis === "x"
+        ? (parseFloat(style.left) - 50) / 2
+        : (parseFloat(style.bottom) - 50) / 1.3;
+    }, axis);
+  const initial = await coordinate();
+  const positive = target > initial;
+  const key = axis === "x" ? (positive ? "d" : "a") : positive ? "w" : "s";
+  await page.keyboard.down(key);
+  try {
+    await expect
+      .poll(
+        async () =>
+          positive
+            ? (await coordinate()) >= target
+            : (await coordinate()) <= target,
+        { timeout: 15000, intervals: [50] },
+      )
+      .toBe(true);
+  } finally {
+    await page.keyboard.up(key);
+  }
+};
 test("desktop real world courier, food, rent, persistence, cameras and collision", async ({
   page,
 }) => {
@@ -19,8 +47,8 @@ test("desktop real world courier, food, rent, persistence, cameras and collision
   page.on("pageerror", (e) => errors.push(e.message));
   await page.setViewportSize({ width: 1366, height: 768 });
   await start(page);
-  await move(page, "w", 1750);
-  await move(page, "a", 850);
+  await moveTo(page, "z", -3);
+  await moveTo(page, "x", -3.4);
   await expect(page.locator(".interact")).toContainText("Kedai Sela");
   await page.keyboard.press("e");
   await page.getByRole("button", { name: "Lamar kurir", exact: true }).click();
@@ -33,8 +61,8 @@ test("desktop real world courier, food, rent, persistence, cameras and collision
   await expect(page.locator(".objective")).toContainText("dijeda");
   await page.getByRole("button", { name: "Jeda / lanjut tugas" }).click();
   await page.getByRole("button", { name: "Tutup", exact: true }).click();
-  await move(page, "d", 1700);
-  await move(page, "w", 5000);
+  await moveTo(page, "x", 3.4);
+  await moveTo(page, "z", 17);
   await expect(page.locator(".interact")).toContainText("Depot Ranting");
   await page.keyboard.press("e");
   await page.getByRole("button", { name: "Serahkan paket" }).click();
@@ -46,7 +74,7 @@ test("desktop real world courier, food, rent, persistence, cameras and collision
   await page.keyboard.press("c");
   await page.screenshot({ path: "docs/screenshots/desktop-first-person.png" });
   await page.keyboard.press("c");
-  await move(page, "s", 6250);
+  await moveTo(page, "z", -8);
   await expect(page.locator(".interact")).toContainText("Kos Teduh");
   await page.keyboard.press("e");
   await page.getByRole("button", { name: "Sewa 7 hari" }).click();

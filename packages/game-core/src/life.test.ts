@@ -48,6 +48,7 @@ describe("Phase 1 life extensions", () => {
     const s = fresh();
     expect(movementSpeed(s, "sprint")).toBe(6);
     s.energy = 10;
+    expect(movementSpeed(s, "walk")).toBe(2);
     expect(movementSpeed(s, "sprint")).toBe(2.4);
     const before = s.seconds;
     expect(command(s, "rest")).toBe(true);

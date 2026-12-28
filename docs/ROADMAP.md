@@ -1,29 +1,19 @@
-# Checkpoint plan
+# Development roadmap - 29 December 2026
 
-## Continuous-development checkpoint
+Current scope: progress/quality review and stability fixes only. No Phase 2 started. [Development Progress Report](DEVELOPMENT_PROGRESS_REPORT.md) explains gate percentages and actual feature limits; the Master Prompt retains all product requirements.
 
-The user authorizes progressing after earlier acceptance gates and asks to stop after one phase. Audit found Phase 1 recovery defects, so this turn closes Phase 1 reliability before Phase 2. See PHASE1_RELIABILITY.md. Subsequent scope is the living-district/career phase; previous statements requiring a separate Phase 2 approval below record earlier instructions. Bank migration deployment and live two-account cloud checks remain external verification items.
+- [x] Phase 0 foundation: app runs, build/smoke pass, scope/device limitations documented (4/4 gates).
+- [x] Phase 1 local slice: exploration/collision, cameras/input/settings, courier, wallet/needs, food/rent, local save/recovery, desktop/touch viewport, build/regression (8/8 gate groups).
+- [x] Architecture foundation: pnpm/Turbo five workspaces, optional Nest, Supabase Cloud integration/SQL, preserved IndexedDB.
+- [x] Expanded local Phase 1: account/load, adult appearance, phone apps/savings, movement modes, park/rest, shop hours and four simple pedestrians.
+- [x] Review fixes: fatigue pace cap, unambiguous toast assertions, position-aware keyboard route tests. Exact rerun results in QA.
+- [ ] Live cloud sign-off: confirm bank migration deployment and independently test authenticated two-account RLS/Storage, session expiry and two-device conflict recovery. User reports base migration/login/save success.
+- [ ] Device sign-off: physical handset/GPU/thermal/long-session and Safari/Firefox QA.
+- [ ] Phase 2: five complete careers, 30 scheduled NPCs, 15 meaningful destinations, stable time/economy and no duplicate wages.
+- [ ] Phase 3: distinct coffee shop/minimarket/laundry operations, stock/cost/revenue consistency and 7/30/90-day recovery scenarios.
+- [ ] Phase 4: social/household/property/vehicle/district progression and regression gates.
+- [ ] Phase 5: legitimate production art, animation/lighting/audio/accessibility and measured desktop/physical-mobile budgets.
+- [ ] Phase 6: release checklist, privacy/rights/support/playtest, rollback and approved deployment.
+- [ ] Phase 7: separate multiplayer evaluation proposal and authorization.
 
-
-## Latest expanded Phase 1 checkpoint
-
-See [development report](PHASE1_DEVELOPMENT_REPORT.md) and [checklist](PHASE1_CHECKLIST.md). Existing Phase 0 foundation retained. Main-menu account/load, phone apps/savings, movement/needs and compact living district extensions implemented. Final regression results are recorded in that report. Base Supabase login/save works according to user verification; optional bank constraint migration still awaits review/application. Phase 2 remains unapproved.
-
-
-- [x] Post-architecture local validation: 37 unit/integration tests, four browser scenarios, complete typecheck/lint/build, backend and offline production smoke. See [Architecture Validation Report](ARCHITECTURE_VALIDATION.md). Live Supabase remains pending; Phase 2 remains unapproved.
-
-Source of truth: ../Zero_to_Empire_Master_Prompt_Codex.md including approved monorepo/Supabase foundation amendment. Only Phase 0–1 gameplay and this architecture refactor are authorized.
-
-- [x] Phase 0: audit, strict TypeScript/Vite/Babylon/React scaffold, module boundaries, licenses, dev/build/test smoke.
-- [x] Phase 1 implementation: menu, adult character, authored tropical block, collision, cameras, raycast interaction, mobile controls, settings, clock/needs, integer ledger, courier delivery, food, kos, IndexedDB save/import/export, desktop/mobile tests.
-- [x] Phase 1 regression closure: 4 desktop/mobile/persistence/local-cloud E2E tests and production offline smoke pass on 27 December. Physical-device and production art limits remain documented.
-- [x] Architecture checkpoint: preserve game/source/save; pnpm Workspaces + Turbo; apps/frontend and optional Nest backend; shared/game-core/database boundaries; versioned SQL/env templates; hybrid sync/conflict/recovery; 37 unit/integration tests and production builds.
-- [ ] Supabase staging activation: configure real project, review/apply additive SQL, verify actual Auth/RLS/Storage and two-device sync. No cloud changes performed; not a dependency for local gameplay.
-- [ ] Phase 2: living district and five careers — requires approval.
-- [ ] Phase 3: business and economy — requires approval.
-- [ ] Phase 4: social, vehicles, property — requires approval.
-- [ ] Phase 5: production art/performance/device QA — requires approval.
-- [ ] Phase 6: release and deployment — requires approval.
-- [ ] Phase 7: multiplayer proposal — requires approval.
-
-Acceptance before checkpoint: render real 3D; move and collide; switch camera; apply/pick up/deliver/pause courier job; exactly-once wages; food changes cash/needs; rent and sleep; save/reload preserves state; touch viewport usable; lint/typecheck/unit/E2E/build verified. Physical handset testing must not be implied by emulation.
+Later phase gates remain incomplete (0% completed); existing reusable prerequisites are not counted twice. Next: close cloud/device evidence, establish performance budgets, then define a bounded Phase 2 increment. This review ends without implementing it.

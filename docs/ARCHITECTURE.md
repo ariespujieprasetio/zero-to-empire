@@ -1,5 +1,9 @@
 # Architecture
 
+## Review, 29 December 2026
+
+Five workspace boundaries retained; 111 imports checked with no audit findings. No local database service required. Fatigue now caps requested movement speed without accelerating walking. Current validation, cloud evidence distinctions and local multi-tab limitation: [review](DEVELOPMENT_PROGRESS_REPORT.md).
+
 ## Phase 1 save/load reliability
 
 restoreBackup promotes backup to current in a single transaction. installCloudSnapshot writes validated state and revision together, preserving displaced state/meta and checking session activity within callbacks. CloudSession.loadCloud performs a verified read under Web Locks and never commits remotely or enables auto-sync. UI replacement guards block inputs and old-state autosaves. Babylon scene readiness gates the playable HUD. Additional E2E server at 5175 uses only mocked provider transport. See PHASE1_RELIABILITY.md.
@@ -57,7 +61,7 @@ Only public Supabase project URL and `sb_publishable_…` key are accepted in fr
 
 Production service worker caches only static same-origin assets after the first successful online load, enabling offline reload/Continue. It never caches Supabase/API responses. IndexedDB remains the save source and no offline income is granted. Browser storage can be cleared/evicted; exported saves remain the portable recovery option.
 
-Supabase Cloud is not configured or verified in this workspace. Tests use fake IndexedDB/cloud ports and PGlite with fixture Supabase Auth/Storage schemas. No local database service or cloud migration is required to develop/play. See SUPABASE_SETUP.md for the staging review gate and live interoperability checks.
+Supabase Cloud environment is configured locally. The user reports base migration/login/save success; authenticated two-account isolation, Storage and bank migration deployment are not independently verified. Tests use fake IndexedDB/cloud ports and PGlite with fixture Supabase Auth/Storage schemas. No local database service or cloud migration is required to develop/play. See SUPABASE_SETUP.md for the staging review gate and live interoperability checks.
 
 ## Historical Phase 1 module design (paths now relocated)
 

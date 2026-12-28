@@ -1,5 +1,7 @@
 # Expanded Phase 1 development checkpoint
 
+> Historical checkpoint. Current status/test counts and remaining gates are maintained in [Development Progress Report](DEVELOPMENT_PROGRESS_REPORT.md) and [QA](QA.md). Earlier unconfigured/provider-pending statements refer to their original date.
+
 Status: playable Phase 1 extension implemented and local regression passed. No Phase 2, publishing or payments.
 
 ## Preserved foundation

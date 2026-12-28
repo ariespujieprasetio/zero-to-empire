@@ -1,5 +1,9 @@
 # Zero to Empire — design contract
 
+## Current review, 29 December 2026
+
+Local Phase 1 gameplay is verified; development art and simple pedestrian routes are not final premium assets or complete NPC AI. Supabase env is configured and the user reports login/save success; live two-account and Storage verification remains pending. See [current report](DEVELOPMENT_PROGRESS_REPORT.md). Older setup-status statements below are historical. No scope expansion.
+
 ## Phase 1 recovery behavior
 
 A signed-in player may load cloud progress directly from the main menu without creating a character. The UI explains local replacement/backup and keeps automatic sync opt-in. Local backup recovery must survive immediate reload. Save/import/cloud operations keep gameplay paused until completion. See PHASE1_RELIABILITY.md.

@@ -1,5 +1,7 @@
 # Architecture Validation Report — 27 December 2026
 
+> Historical checkpoint. Current status/test counts and remaining gates are maintained in [Development Progress Report](DEVELOPMENT_PROGRESS_REPORT.md) and [QA](QA.md). Earlier unconfigured/provider-pending statements refer to their original date.
+
 ## Supabase activation update
 
 User reports manual migration applied; screenshot shows game_saves, save_versions and save_operations. Real app env files now contain user-provided project URL/publishable key (values not recorded here). Read-only live checks: Auth settings HTTP 200, email enabled, signup enabled, email confirmation required; anonymous reads of all three tables return HTTP 401 / PostgreSQL 42501. This confirms connectivity and anonymous read denial, not authenticated owner isolation or full schema correctness. Authenticated save/RPC, two-account conflicts and private Storage remain pending. No cloud data was changed by these checks. Earlier unconfigured/migration-pending statements below describe the prior validation checkpoint.

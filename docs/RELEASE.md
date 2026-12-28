@@ -1,5 +1,9 @@
 # Local release instructions
 
+## Current review, 29 December 2026
+
+Not release-ready: local vertical-slice checks do not replace physical-device/browser/soak QA, production art, authenticated live-cloud isolation or release sign-off. Nothing was deployed. See [review](DEVELOPMENT_PROGRESS_REPORT.md).
+
 Prerequisite: Node.js 22.13+ and pnpm 10.34.1 recommended (workspace 22.12 passed checks with a toolchain engine warning). Run `pnpm install --frozen-lockfile`, then `pnpm dev`. Open http://127.0.0.1:5173, keeping the same origin as previous saves. Backend is optional: `pnpm dev:backend` listens on 127.0.0.1:3001; `pnpm dev:all` starts both. No database server/Docker installation is required. Build with `pnpm build`; serve `apps/frontend/dist/` using a static HTTP server. Nest runs with `pnpm --filter @zte/backend start` after build. Do not open index.html via file://.
 
 Verify with `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`, `pnpm build`. E2E uses installed Google Chrome; alternatively install Playwright browsers and adjust channel. E2E auto-starts dev server. Browser requires WebGL and IndexedDB. Cloud synchronization requires Web Locks on localhost/HTTPS. Database/RLS tests use PGlite in-process memory with fixture Auth/Storage schemas, not a local PostgreSQL server or a live Supabase project.

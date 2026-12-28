@@ -1,5 +1,7 @@
 # Zero to Empire
 
+Current review: [Development Progress Report](docs/DEVELOPMENT_PROGRESS_REPORT.md). Phase 0 and local Phase 1 gates pass; production art, physical-phone QA and independently verified live cloud isolation remain incomplete. No Phase 2 started.
+
 Playable Phase 1: explore an original tropical 3D district, deliver courier parcels, buy food, rent a kos, manage needs and virtual savings, and save locally or optionally through Supabase.
 
 ## Run

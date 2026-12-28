@@ -1,5 +1,7 @@
 # Phase 1 extension checkpoint
 
+> Historical checkpoint. Current status/test counts and remaining gates are maintained in [Development Progress Report](DEVELOPMENT_PROGRESS_REPORT.md) and [QA](QA.md). Earlier unconfigured/provider-pending statements refer to their original date.
+
 User attachment authorizes completing the expanded Phase 1 slice, not Phase 2.
 
 - [x] Audit existing monorepo, game loop and persistence. Preserve source and v1 saves.

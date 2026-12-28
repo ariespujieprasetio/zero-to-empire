@@ -1,5 +1,9 @@
 # Asset and dependency register
 
+## Review, 29 December 2026
+
+No new third-party assets added. New review screenshots are captures of the existing original procedural game. Character capsules, box architecture, generated textures, simple gait and lamp pools remain development art; premium semi-photorealism is not claimed.
+
 Phase 1 extension: original procedural 64x64 material textures, capsule avatars/pedestrians, palms/park, new fictional Warung Pagi/Toko Rukun/Taman Sore signage and CSS dusk skyline. No external image/model/audio download. PBR and quality-scaled shadows added; all anatomy, textures and gait remain development assets to replace/polish for a semi-photorealistic release.
 
 

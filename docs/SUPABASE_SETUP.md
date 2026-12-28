@@ -1,5 +1,9 @@
 # Supabase Cloud setup and migration review
 
+## Current verification boundary, 29 December 2026
+
+Existing local env is configured; do not replace it with example credentials. User reports base migration, email confirmation/login and cloud save working. Confirm additional bank-integrity migration deployment after review, then verify disposable-account ownership isolation, private Storage recovery, session expiry and two-device conflicts. Automated SQL/SDK fixtures do not prove live configuration. No cloud changes were made during this review.
+
 Bank extension: review 202612270002_bank_integrity.sql before manual application. It adds NOT VALID constraints that check new snapshots without rewriting historical rows. In-memory SQL tests pass; this migration has NOT been applied to the cloud by the assistant. Base migration need not be rerun. Current clients validate virtual savings; server bank-specific constraints require this additive migration.
 
 
