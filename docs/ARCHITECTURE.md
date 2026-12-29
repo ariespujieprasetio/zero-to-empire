@@ -1,5 +1,13 @@
 # Architecture
 
+## Living district extension
+
+Shared DISTRICT registry supplies positions/hours/names/colors; game-core owns pure schedules/weather/services/events/social commands. Optional v1 district payload stores daily claims/training/bonds. Renderer reuses 14 NPC models with 6/10/14 visible caps and 2Hz proximity selection. A single rain line mesh avoids per-drop scene allocation. Transport synchronizes state and player transform. No database migration or backend dependency. See PHASE2_DISTRICT_REPORT.md.
+
+## Phase 2 careers extension
+
+Optional `careers` payload in shared schema preserves v1 saves with no career field. game-core/careers.ts owns registry, proximity/hour/needs guards, interviews, deterministic persisted tasks, evaluation, rank and idempotent ledger wages. UI/Careers renders localized venue tasks and a read-only job overview with resignation on the phone. No new backend dependency or cloud migration. Old client builds must not edit extended saves, because they do not preserve new optional fields. Existing snapshot/SQL ledger validation remains in force; career state is offline-editable and not premium authority.
+
 ## Review, 29 December 2026
 
 Five workspace boundaries retained; 111 imports checked with no audit findings. No local database service required. Fatigue now caps requested movement speed without accelerating walking. Current validation, cloud evidence distinctions and local multi-tab limitation: [review](DEVELOPMENT_PROGRESS_REPORT.md).
@@ -90,3 +98,5 @@ flowchart LR
 Save contains character, time, money/ledger, needs, minimal inventory, courier, XP/reputation, tutorial, rent, location and settings. Future business/NPC/social state is absent until implemented. Snapshot cloning occurs before asynchronous IDB operations. Autosave every 30 seconds and important commands; pause/export available. Failed saves are reported in UI. Import capped at 2 MB.
 
 Extension seams: split domain into career/economy/time modules as complexity warrants; introduce data registries for expanded content; renderer reads simulation state. Future seeded events, inventory quantities, payroll and recurring obligations must process crossed intervals, not frame checks. The optional backend/cloud foundation is described above; no gameplay networking or multiplayer was introduced.
+
+Rendering follow-up: the first dense-district CPU4x mobile sample regressed to median50.1/p9583.5 ms. Static architecture matrices are now frozen; outer-venue building/counter visual groups are distance-culled at 18 units (Low) / 28 (Medium), while High retains the full block. Collision definitions, save state and map destinations are preserved. Culling refreshes twice per second, so distant visuals may pop into view; this is a deliberate low-cost tradeoff. The outer-route regression now explicitly runs Low to verify destinations become usable on approach. Before-optimization data: quality-before-distance-culling.json. Final measurements are recorded in PERFORMANCE.md.

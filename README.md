@@ -1,5 +1,9 @@
 # Zero to Empire
 
+Latest Phase 2 world extension: follow the north/south end paths to outer-lane services. Community events run 14:00-16:00; evening neighbour meetings 18:00-21:00. Schedule/map in NUSA OS show locations and progression. See [district report](docs/PHASE2_DISTRICT_REPORT.md).
+
+Phase 2 careers checkpoint is playable: visit coffee (barista), depot (warehouse), store (sales) or warung (cashier), interact, pass the interview and start a shift. Existing courier remains playable. Job board is in NUSA OS. Full Phase 2 world expansion is not complete.
+
 Current review: [Development Progress Report](docs/DEVELOPMENT_PROGRESS_REPORT.md). Phase 0 and local Phase 1 gates pass; production art, physical-phone QA and independently verified live cloud isolation remain incomplete. No Phase 2 started.
 
 Playable Phase 1: explore an original tropical 3D district, deliver courier parcels, buy food, rent a kos, manage needs and virtual savings, and save locally or optionally through Supabase.
@@ -32,3 +36,7 @@ Browser regression uses isolated ports 5174 (local) and 5175 (mocked SDK transpo
 Latest checkpoint: [Phase 1 reliability](docs/PHASE1_RELIABILITY.md). Prior features/screenshots: [development report](docs/PHASE1_DEVELOPMENT_REPORT.md). See [architecture](docs/ARCHITECTURE.md), [roadmap](docs/ROADMAP.md), [QA](docs/QA.md), [Supabase setup](docs/SUPABASE_SETUP.md) and [master specification](Zero_to_Empire_Master_Prompt_Codex.md).
 
 Development art is not final semi-photorealistic production art. Physical-device QA remains pending. This checkpoint completes Phase 1 reliability fixes; Phase 2 has not started. No publishing or payments.
+
+Cloud follow-up: `pnpm validate:supabase` checks public connectivity and anonymous denial without player writes. The owner confirms bank migration applied. See [cloud checkpoint](docs/CLOUD_VALIDATION_CHECKPOINT.md) for read-only schema checks and pending authenticated tests.
+
+Latest implementation and verification: [Phase 2 careers report](docs/PHASE2_CAREERS_REPORT.md). Full living-district Phase 2 remains incomplete.

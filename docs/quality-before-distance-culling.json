@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-29T13:55:35.527Z",
+  "browser": "159.0.8154.113",
+  "method": "Windows headless Chrome, local unthrottled network; 360 requestAnimationFrame intervals per profile. Mobile uses viewport/touch/DPR/CPU emulation on desktop hardware, NOT a physical handset or GPU benchmark. No long-session/thermal claim.",
+  "profiles": [
+    {
+      "name": "desktop-high",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "quality": "high",
+      "mobile": false,
+      "cpu": 1,
+      "dpr": 1,
+      "createToHudMs": 2176,
+      "sampleFrames": 360,
+      "medianFrameMs": 16.699999999999818,
+      "p95FrameMs": 16.900000000001455,
+      "framesOver33ms": 0,
+      "horizontalOverflow": false,
+      "saveReload": true,
+      "errors": []
+    },
+    {
+      "name": "mobile-low-cpu4",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "quality": "low",
+      "mobile": true,
+      "cpu": 4,
+      "dpr": 2,
+      "createToHudMs": 9352,
+      "sampleFrames": 360,
+      "medianFrameMs": 50.10000000000218,
+      "p95FrameMs": 83.5,
+      "framesOver33ms": 321,
+      "horizontalOverflow": false,
+      "saveReload": true,
+      "errors": []
+    }
+  ]
+}

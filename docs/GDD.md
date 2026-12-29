@@ -1,5 +1,13 @@
 # Zero to Empire — design contract
 
+## Living district increment
+
+See [district report](PHASE2_DISTRICT_REPORT.md) for the 15 locations, 30 scheduled residents, bounded render population, service costs/time, daily limits, basic friendship choices, event windows and weather. Transit is paid fast travel, not drivable vehicles. Finance/technical training is persisted but broader skill unlocks are pending. Original courier and career loops remain unchanged.
+
+## Phase 2 careers checkpoint
+
+Four venue-bound professions extend the courier: barista recipes at coffee, warehouse sorting at depot, sales recommendations at store, cashier change at warung. Interview precedes employment; one regular profession at a time. An active courier contract blocks starting a shift, and an active shift blocks a new courier contract. Three manual tasks each advance 20 virtual minutes and cost 3 energy plus natural decay. Wrong answers reduce wages. Two poor shifts terminate employment; reapplication remains possible. At 6 mastery trained routine work unlocks: 2 virtual hours, 18 energy plus decay, 2/3 performance. Mastery has diminishing gains after 12; rank caps at 3 and adds 20% wage per rank. Jobs resume from saved steps; no offline completion. This is a careers increment, not full Phase 2 completion.
+
 ## Current review, 29 December 2026
 
 Local Phase 1 gameplay is verified; development art and simple pedestrian routes are not final premium assets or complete NPC AI. Supabase env is configured and the user reports login/save success; live two-account and Storage verification remains pending. See [current report](DEVELOPMENT_PROGRESS_REPORT.md). Older setup-status statements below are historical. No scope expansion.

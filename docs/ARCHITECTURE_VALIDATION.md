@@ -1,5 +1,7 @@
 # Architecture Validation Report — 27 December 2026
 
+> Follow-up cloud checkpoint: owner confirms bank migration applied; live public Auth and anonymous-denial checks pass. Authenticated isolation/Storage/two-device verification remains pending. See [Cloud Validation Checkpoint](CLOUD_VALIDATION_CHECKPOINT.md) for the read-only SQL and next actions. Earlier deployment-unknown statements below describe the prior review.
+
 > Historical checkpoint. Current status/test counts and remaining gates are maintained in [Development Progress Report](DEVELOPMENT_PROGRESS_REPORT.md) and [QA](QA.md). Earlier unconfigured/provider-pending statements refer to their original date.
 
 ## Supabase activation update

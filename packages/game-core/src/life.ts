@@ -1,19 +1,8 @@
-import type { GameState } from "@zte/shared";
-export type Venue =
-  | "coffee"
-  | "kos"
-  | "warehouse"
-  | "warung"
-  | "store"
-  | "park";
-export const hours: Record<Venue, readonly [number, number]> = {
-  coffee: [6, 22],
-  kos: [0, 24],
-  warehouse: [0, 24],
-  warung: [0, 24],
-  store: [7, 21],
-  park: [0, 24],
-};
+import { DISTRICT, type GameState, type Venue } from "@zte/shared";
+export type { Venue } from "@zte/shared";
+export const hours = Object.fromEntries(
+  Object.entries(DISTRICT).map(([id, d]) => [id, d.hours]),
+) as Record<Venue, readonly [number, number]>;
 export function isOpen(venue: Venue, seconds: number) {
   const hour = (seconds % 3600) / 150;
   return hour >= hours[venue][0] && hour < hours[venue][1];

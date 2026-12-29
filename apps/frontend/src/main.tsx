@@ -13,6 +13,8 @@ import { World, places, type Place } from "./game/world";
 import { load, save, restoreBackup } from "./persistence/save";
 import { CloudSession } from "./persistence/cloud";
 import { Phone } from "./ui/Phone";
+import { Careers } from "./ui/Careers";
+import { DistrictPanel, DistrictStatus } from "./ui/District";
 import { CloudPanel } from "./ui/CloudPanel";
 import { words, type Word } from "./ui/i18n";
 import "./style.css";
@@ -357,6 +359,7 @@ function App() {
               </strong>
             </div>
             <div className="cash">
+              <DistrictStatus state={state} />
               <small>{t("balance")}</small>
               <strong data-testid="balance">{money(state.balance)}</strong>
             </div>
@@ -717,6 +720,31 @@ function App() {
                     (state.rentedUntil > state.seconds
                       ? button("sleep", () => act("sleep"))
                       : button("rent", () => act("rent"), "primary"))}
+                  {Math.abs(places[near].x) > 20 && (
+                    <DistrictPanel
+                      state={state}
+                      venue={near}
+                      changed={() => {
+                        world.current?.syncPosition();
+                        if (near === "busSouth" || near === "busNorth")
+                          setScreen("");
+                        refresh((v) => v + 1);
+                        void persist();
+                      }}
+                    />
+                  )}
+                  {["coffee", "warehouse", "store", "warung"].includes(
+                    near,
+                  ) && (
+                    <Careers
+                      state={state}
+                      venue={near}
+                      changed={() => {
+                        refresh((v) => v + 1);
+                        void persist();
+                      }}
+                    />
+                  )}
                   {button("close", () => setScreen(""))}
                 </>
               )}

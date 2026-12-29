@@ -1,5 +1,13 @@
 # Decisions and audit
 
+## Living district
+
+Use analytic simulation-time schedules and capped pooled rendering instead of simulating 30 detailed agents every frame. Weather and schedules reconstruct from time; only player progression/social claims persist. Add exterior destinations along outer lanes to preserve existing job routes/collisions. Transit uses explicit paid/time-cost travel, not a placeholder vehicle button. Social/event rewards are daily-gated and checked at the physical venue.
+
+## Phase 2 careers
+
+Keep legacy courier state and optional v1 extension; do not reset saves or require a cloud migration. Tasks use persisted shift id/step and deterministic variants. Payments succeed before completion/progression mutation; duplicate ledger ids prevent replay. Task handlers bind rendered step snapshots to reject stale actions. Workplace access is validated in pure simulation by position, not only by UI. New career copy is in a dedicated ID/EN dictionary. Routine work uses explicit simulation time skip; no wall-clock/offline income.
+
 ## Review, 29 December 2026
 
 Measure completed acceptance gates, not code volume; keep live-provider and physical-device verification separate from local vertical-slice completion. Preserve the existing architecture/save schema. Fatigue must never increase the requested pace. Browser route tests use rendered minimap feedback with real keyboard input instead of timing-only travel. Result-toast selectors distinguish completion from busy status. Quality sampling is desktop hardware emulation, not a handset claim. No cloud mutation or next phase.
@@ -30,3 +38,5 @@ Phase 0 exists and prior Phase 1 gameplay tests passed, but audit found nondurab
 - No music, voice, volume setting or subtitle toggle for absent audio. Dialog is readable text. Reduced motion setting is saved; presentation currently has no camera shake/bob or UI animation in either mode.
 - Current one-time rent is seven days; expiration prevents sleep and allows renewal. No automatic debit. Recovery courier remains available at zero funds. More complex business accounting belongs to Phase 3.
 - No deployment created. Static `dist/` is the eventual hosting artifact. Publication requires user approval at the release checkpoint.
+
+Rendering follow-up: the first dense-district CPU4x mobile sample regressed to median50.1/p9583.5 ms. Static architecture matrices are now frozen; outer-venue building/counter visual groups are distance-culled at 18 units (Low) / 28 (Medium), while High retains the full block. Collision definitions, save state and map destinations are preserved. Culling refreshes twice per second, so distant visuals may pop into view; this is a deliberate low-cost tradeoff. The outer-route regression now explicitly runs Low to verify destinations become usable on approach. Before-optimization data: quality-before-distance-culling.json. Final measurements are recorded in PERFORMANCE.md.

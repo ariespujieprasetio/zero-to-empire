@@ -1,5 +1,15 @@
 # Development roadmap - 29 December 2026
 
+## Latest: living district increment
+
+15 destination registry, 30 scheduled resident roster with capped rendering, daily services/events, basic persistent friendships, weather and paid stop-to-stop travel are implemented; 65 unit/integration tests and 14 browser scenarios pass. See [district report](PHASE2_DISTRICT_REPORT.md). Full eight-skill/career unlocks, richer dialogue/navigation and production-device validation remain open. No Phase 3. Earlier six-destination/four-pedestrian statements refer to prior checkpoints.
+
+## Active: Phase 2 careers increment
+
+User authorized continuation. Four additional workplace professions are implemented and tested alongside the existing courier. See [checkpoint](PHASE2_CHECKLIST.md). Phase 2 overall remains incomplete; 30 NPCs, 15 destinations, events/weather/transport/relationships remain outstanding. Supplied live screenshot confirms all seven structural cloud checks pass; behavioral two-account/device checks remain pending. Prior review-only text below is historical.
+
+> Follow-up cloud checkpoint: owner confirms bank migration applied; live public Auth and anonymous-denial checks pass. Authenticated isolation/Storage/two-device verification remains pending. See [Cloud Validation Checkpoint](CLOUD_VALIDATION_CHECKPOINT.md) for the read-only SQL and next actions. Earlier deployment-unknown statements below describe the prior review.
+
 Current scope: progress/quality review and stability fixes only. No Phase 2 started. [Development Progress Report](DEVELOPMENT_PROGRESS_REPORT.md) explains gate percentages and actual feature limits; the Master Prompt retains all product requirements.
 
 - [x] Phase 0 foundation: app runs, build/smoke pass, scope/device limitations documented (4/4 gates).

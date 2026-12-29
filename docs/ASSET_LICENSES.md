@@ -1,5 +1,13 @@
 # Asset and dependency register
 
+## Living district assets
+
+New exterior service buildings/signs, procedural rain lines and reused resident pool are original generated geometry; no downloaded assets, fonts or music. Development art only. New district screenshots capture actual runtime.
+
+## Phase 2 careers
+
+No external assets, music, fonts or dependencies added. Workplace task UI/text is original; screenshots phase2-*.png capture the actual game. Existing procedural character/environment art remains development quality.
+
 ## Review, 29 December 2026
 
 No new third-party assets added. New review screenshots are captures of the existing original procedural game. Character capsules, box architecture, generated textures, simple gait and lamp pools remain development art; premium semi-photorealism is not claimed.

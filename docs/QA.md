@@ -1,5 +1,15 @@
 # QA - Development review, 29 December 2026
 
+## Living district checkpoint
+
+65 unit/integration tests pass (36 game-core, 15 frontend, 11 database, 3 backend). New browser fixture initially had an unresolved root workspace import; corrected to the built package path. The first completed browser run passed 13/14 and exposed a real blocked north connector: the decorative house at z24 intersected z26 traversal. Its center moved to z22, preserving the house and clearing the path; final full rerun: **14/14 browser scenarios passed in 3.5 minutes**. Final-source lint/typecheck/build and backend smoke pass. Architecture: 140 imports, no findings.
+
+## Phase 2 careers checkpoint
+
+59 unit/integration tests pass: game-core 30, frontend 15, database 11, backend 3. Full browser run: 11/11 pass in 2.9 minutes; additional touch-workplace test: 1/1 pass in 30.9 seconds. Four careers were physically reached and saved/reloaded after the first task before receiving the correct wages. Mobile task buttons used tap events at 844x390 (travel in that extra test used keyboard; existing joystick regression passed separately). No page errors in tested career scenarios. Labels use the existing localized venue dictionary. See PHASE2_CAREERS_REPORT.md for scope and limits; earlier review-only scope/test counts below are historical.
+
+> Follow-up cloud checkpoint: owner confirms bank migration applied; live public Auth and anonymous-denial checks pass. Authenticated isolation/Storage/two-device verification remains pending. See [Cloud Validation Checkpoint](CLOUD_VALIDATION_CHECKPOINT.md) for the read-only SQL and next actions. Earlier deployment-unknown statements below describe the prior review.
+
 Current evidence supersedes [historical QA](QA_HISTORY.md). Scope and limitations: [Development Progress Report](DEVELOPMENT_PROGRESS_REPORT.md).
 
 | Check                      | Result                                                                                                             |
@@ -27,3 +37,15 @@ Physical phones, Safari/Firefox, long-session/thermal/load testing remain unveri
 - pnpm test:production: passed, offline reload/Continue true, no captured console errors. Boot to HUD 2,943 ms.
 - node scripts/quality-review.mjs: both desktop High and mobile Low/CPU4x profiles passed save/reload and layout/error checks. 360 rAF intervals each; median/p95 16.7/16.8 ms desktop, 33.3/50.1 ms mobile emulation. See PERFORMANCE.md for limits and screenshots.
 - git diff --check: passed. No live-cloud mutation, phase expansion or publishing.
+
+## Follow-up test results
+
+50 unit/integration tests pass (including 11 database tests); lint, typecheck, production build and architecture audit pass. Public cloud checks: 4/4 pass. Browser gameplay source was not changed; the prior 7/7 browser run remains the latest browser evidence and was not rerun for these diagnostic tools. Node/chunk warnings remain as documented.
+
+Final-source checks: lint, typecheck and all five production workspace builds pass. Backend smoke and architecture audit pass. Production offline reload/Continue passes with no captured console errors; boot-to-HUD 3,232 ms, short desktop rAF sample median16.7/p9516.8 ms (179 intervals), not a physical-device benchmark. Main JS 1,988.36 KB / 525.56 KB gzip. Final label-only correction uses the existing venue translations. No cloud mutations or Phase 3 work.
+
+Post-optimization regression: outer-route Low, transit, social and 11 other scenarios passed; the old park test failed because a fixed 850ms key hold did not reach interaction range under variable frame pacing. Updated only that test to wait on the real interaction indicator and minimap sprint position, with key release in finally. Gameplay behavior and assertions remain intact. Final full-run result follows.
+
+Final post-optimization full browser run: **14/14 passed in 3.4 minutes**. This includes Low-quality outer-district traversal, transit save/reload, social persistence, four professions, touch task controls, original courier/park/bank/save recovery and cloud transport fixtures. Lint and root/workspace typecheck pass after the timing-independent park-test correction. Production build: 756 modules, main JS 2,004.13 KB / 530.92 KB gzip; existing large-chunk/Zod/Node warnings remain.
+
+Optimized production verification: offline reload/Continue passed; no captured console errors. Quality profiles passed save/reload and horizontal-layout checks. Desktop High median16.7/p9517.0 ms; mobile Low CPU4x median33.5/p9566.8 ms (360 rAF samples each). Mobile median improved from50.1 ms before optimization but steady30FPS and physical-handset performance are not established. See PERFORMANCE.md and quality-review.json.

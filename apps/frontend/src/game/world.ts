@@ -2,7 +2,13 @@ import { PBRMaterial } from "@babylonjs/core/Materials/PBR/pbrMaterial";
 import { ShadowGenerator } from "@babylonjs/core/Lights/Shadows/shadowGenerator";
 import "@babylonjs/core/Lights/Shadows/shadowGeneratorSceneComponent";
 import { livingDistrict } from "./livingDistrict";
-import { movementSpeed, type Pace } from "@zte/game-core";
+import {
+  DISTRICT,
+  weatherAt,
+  type Venue,
+  movementSpeed,
+  type Pace,
+} from "@zte/game-core";
 import { Engine } from "@babylonjs/core/Engines/engine";
 import { Scene } from "@babylonjs/core/scene";
 import { Vector3 } from "@babylonjs/core/Maths/math.vector";
@@ -19,21 +25,8 @@ import { Mesh } from "@babylonjs/core/Meshes/mesh";
 import "@babylonjs/core/Culling/ray";
 import { advance, FixedClock, type GameState } from "../domain/game";
 
-export type Place =
-  | "coffee"
-  | "kos"
-  | "warehouse"
-  | "warung"
-  | "store"
-  | "park";
-export const places: Record<Place, { x: number; z: number; color: string }> = {
-  park: { x: -5, z: -12, color: "#6f997a" },
-  warung: { x: -5, z: 10, color: "#c78652" },
-  store: { x: 5, z: -21, color: "#86aa9d" },
-  coffee: { x: -5, z: -3, color: "#dfaa70" },
-  kos: { x: 5, z: -8, color: "#8bbcae" },
-  warehouse: { x: 5, z: 17, color: "#e2bc60" },
-};
+export type Place = Venue;
+export const places = DISTRICT;
 export class World {
   engine: Engine;
   scene: Scene;
@@ -53,6 +46,8 @@ export class World {
   private mats = new Map<string, PBRMaterial>();
   private solids: { x: number; z: number; w: number; d: number }[] = [];
   private targets: Mesh[] = [];
+  private annexVisuals: { x: number; z: number; meshes: Mesh[] }[] = [];
+  private visualBudgetElapsed = 1;
   private limbs: Mesh[] = [];
   private gait = 0;
   private elapsed = 0;
@@ -94,7 +89,9 @@ export class World {
     this.camera.inputs.clear();
     sun.position.set(15, 25, -12);
     this.build();
-    this.animateDistrict = livingDistrict(this.scene);
+    // Authored architecture never moves; avoid repeated world-matrix work.
+    this.scene.meshes.forEach((mesh) => mesh.freezeWorldMatrix());
+    this.animateDistrict = livingDistrict(this.scene, this.state);
     this.player = new TransformNode("adult-player", this.scene);
     this.box(
       "shirt",
@@ -287,6 +284,7 @@ export class World {
     }
     for (let z = -26; z < 29; z += 4)
       this.box("road-stripe", 0, 0.045, z, 0.1, 0.02, 1.8, "#ede1af");
+    this.buildAnnex();
     this.building("sela", -10, -2, 8, 8, "#d1ab81", "#9a5741");
     this.building("kos", 10, -8, 8, 9, "#a9b5a0", "#526e64");
     this.building("store", 10, -21, 8, 6, "#b8c7aa", "#657b70");
@@ -338,7 +336,8 @@ export class World {
       crown.position.set(-4.7, 3.6, z);
       crown.material = this.material("#597f55");
     }
-    for (const z of [12, 24, -20])
+    // Keep the north connector at z=26 clear of this legacy decorative house.
+    for (const z of [12, 22, -20])
       this.building(
         "house",
         -11,
@@ -349,6 +348,7 @@ export class World {
         "#9d6a50",
       );
     for (const [id, p] of Object.entries(places)) {
+      const visualStart = this.scene.meshes.length;
       this.box(
         "awning",
         p.x + (p.x < 0 ? -1.2 : 1.2),
@@ -386,6 +386,10 @@ export class World {
       );
       h.position.set(npc.position.x, 1.8, p.z);
       h.material = this.material("#ab7657");
+      if (Math.abs(p.x) > 20)
+        this.annexVisuals
+          .find((g) => g.x === p.x && g.z === p.z)
+          ?.meshes.push(...(this.scene.meshes.slice(visualStart) as Mesh[]));
     }
     for (let z = -24; z < 29; z += 9)
       for (const x of [-17, 17]) {
@@ -413,6 +417,36 @@ export class World {
       this.box("boundary", x, 1, 0, 0.5, 2, 58, "#748773", true);
     for (const z of [-28, 28])
       this.box("boundary", 0, 1, z, 56, 2, 0.5, "#748773", true);
+  }
+  syncPosition() {
+    this.player.position.x = this.state.position.x;
+    this.player.position.z = this.state.position.z;
+    this.clearInput();
+  }
+  private buildAnnex() {
+    for (const x of [-19.5, 19.5])
+      this.box("outer-lane", x, 0.03, 0, 3, 0.1, 53, "#b5aa8f");
+    for (const z of [-26, 26])
+      this.box("cross-lane", 0, 0.03, z, 41, 0.1, 2, "#b5aa8f");
+    for (const [id, d] of Object.entries(DISTRICT)) {
+      if (Math.abs(d.x) < 20) continue;
+      const visualStart = this.scene.meshes.length;
+      const side = Math.sign(d.x);
+      this.building(id, d.x + side * 2.5, d.z, 3.5, 5, d.color, "#526e64");
+      this.sign(
+        d.id.toUpperCase(),
+        d.x + side * 0.8,
+        3.3,
+        d.z,
+        (side * Math.PI) / 2,
+        "#f3dec0",
+      );
+      this.annexVisuals.push({
+        x: d.x,
+        z: d.z,
+        meshes: this.scene.meshes.slice(visualStart) as Mesh[],
+      });
+    }
   }
   private sign(
     text: string,
@@ -527,6 +561,24 @@ export class World {
   private frame(sky: HemisphericLight, sun: DirectionalLight) {
     const rawDelta = this.engine.getDeltaTime() / 1000;
     const dt = Math.min(rawDelta, 0.05);
+    this.visualBudgetElapsed += dt;
+    if (this.visualBudgetElapsed >= 0.5) {
+      this.visualBudgetElapsed = 0;
+      const radius =
+        this.state.settings.quality === "low"
+          ? 18
+          : this.state.settings.quality === "medium"
+            ? 28
+            : 100;
+      for (const group of this.annexVisuals) {
+        const visible =
+          Math.hypot(
+            group.x - this.state.position.x,
+            group.z - this.state.position.z,
+          ) < radius;
+        group.meshes.forEach((mesh) => mesh.setEnabled(visible));
+      }
+    }
     const paused = this.paused || document.hidden;
     this.clock.update(rawDelta, paused, () => advance(this.state, 0.1));
     if (!paused) {
@@ -616,12 +668,15 @@ export class World {
       0.15,
       Math.sin(((this.state.seconds % 3600) / 3600 - 0.25) * Math.PI * 2),
     );
-    sky.intensity = 0.3 + daylight * 0.6;
-    sun.intensity = daylight * 1.2;
+    const weather = weatherAt(this.state.seconds);
+    const cloud = weather === "rain" ? 0.55 : weather === "overcast" ? 0.78 : 1;
+    this.scene.fogDensity = weather === "rain" ? 0.016 : 0.009;
+    sky.intensity = (0.3 + daylight * 0.6) * cloud;
+    sun.intensity = daylight * 1.2 * cloud;
     this.scene.clearColor = new Color4(
-      0.08 + daylight * 0.58,
-      0.12 + daylight * 0.68,
-      0.2 + daylight * 0.61,
+      0.08 + daylight * 0.58 * cloud,
+      0.12 + daylight * 0.68 * cloud,
+      0.2 + daylight * 0.61 * cloud,
       1,
     );
     this.scene.fogColor = new Color3(

@@ -12,6 +12,8 @@ import {
 } from "@zte/game-core";
 import { words, type Word } from "./i18n";
 import { places } from "../game/world";
+import { Careers } from "./Careers";
+import { DistrictPanel } from "./District";
 export function Phone({
   state,
   act,
@@ -131,6 +133,7 @@ export function Phone({
       )}
       {app === "jobBoard" && (
         <>
+          <Careers state={state} changed={changed} />
           <h3>{t("job")}</h3>
           <p>{t("dialog")}</p>
           <p>
@@ -190,6 +193,7 @@ export function Phone({
       )}
       {app === "schedule" && (
         <>
+          <DistrictPanel state={state} changed={changed} />
           <h3>{t("schedule")}</h3>
           <p>
             {t("day")} {date.day} · {date.date}/{date.month} · {date.time}
@@ -228,14 +232,16 @@ export function Phone({
                   r="6"
                   fill={p.color}
                 />
-                <text
-                  x={p.x < 0 ? 6 : 190}
-                  y={160 - p.z * 5 - 10}
-                  fill="#fff"
-                  fontSize="11"
-                >
-                  {t(id as Venue)}
-                </text>
+                {Math.abs(p.x) < 20 && (
+                  <text
+                    x={p.x < 0 ? 6 : 190}
+                    y={160 - p.z * 5 - 10}
+                    fill="#fff"
+                    fontSize="11"
+                  >
+                    {t(id as Venue)}
+                  </text>
+                )}
               </g>
             ))}
             <circle
@@ -248,6 +254,15 @@ export function Phone({
             />
           </svg>
           <p>{t("mapHelp")}</p>
+          <ul>
+            {Object.entries(places)
+              .filter(([, p]) => Math.abs(p.x) > 20)
+              .map(([id, p]) => (
+                <li key={id}>
+                  {t(id as Venue)} · x {p.x}, z {p.z}
+                </li>
+              ))}
+          </ul>
         </>
       )}
     </>

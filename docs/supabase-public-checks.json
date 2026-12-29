@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-28T23:25:39.877Z",
+  "mode": "read-only-public",
+  "checks": [
+    {
+      "check": "public-auth-connectivity",
+      "passed": true,
+      "httpStatus": 200
+    },
+    {
+      "check": "anonymous-read-denied:game_saves",
+      "passed": true,
+      "httpStatus": 401
+    },
+    {
+      "check": "anonymous-read-denied:save_versions",
+      "passed": true,
+      "httpStatus": 401
+    },
+    {
+      "check": "anonymous-read-denied:save_operations",
+      "passed": true,
+      "httpStatus": 401
+    }
+  ],
+  "limitations": "No authenticated ownership, bank migration, Storage, session expiry or cross-device behavior verified. Run supabase/checks/phase1_readiness.sql separately and complete the manual account matrix."
+}

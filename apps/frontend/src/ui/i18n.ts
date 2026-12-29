@@ -1,5 +1,7 @@
+import { districtNames } from "@zte/game-core";
 export const words = {
   id: {
+    ...districtNames("id"),
     loadCloud: "Muat progres cloud",
     loadCloudHelp:
       "Muat save akun ini. Progres lokal yang diganti disimpan sebagai cadangan. Sinkronisasi otomatis tetap perlu dihubungkan secara terpisah.",
@@ -172,6 +174,7 @@ export const words = {
     third: "Orang ketiga",
   },
   en: {
+    ...districtNames("en"),
     loadCloud: "Load cloud progress",
     loadCloudHelp:
       "Load this account's save. Replaced local progress is backed up. Automatic synchronization still requires a separate connection.",

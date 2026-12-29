@@ -1,5 +1,9 @@
 # ZERO TO EMPIRE — MASTER DEVELOPMENT PROMPT FOR CODEX
 
+> Phase 2 living-district checkpoint: docs/PHASE2_DISTRICT_REPORT.md records the actual 15-destination/30-resident foundation and remaining depth/device requirements. Counts alone do not certify full phase completion. No Phase 3 authorized by this checkpoint.
+
+> Current checkpoint: Phase 2 local careers authorized by the user after cloud structural screenshot review (7/7 pass). See docs/PHASE2_CHECKLIST.md. Full Phase 2 world-density/event/transport/social requirements remain required; a careers increment is not full phase completion. Earlier review-only scope notes are historical.
+
 > Checkpoint review 29 December 2026: see docs/DEVELOPMENT_PROGRESS_REPORT.md for actual acceptance evidence and limits. Product requirements below remain unchanged. Current user scope is review and stability fixes only; no new phase implementation.
 
 ## 1. Peran dan mandat

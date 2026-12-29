@@ -636,3 +636,33 @@ button:disabled {
     margin: 8px 0;
   }
 }
+/* Workplace tasks stay within the existing paused, touch-scrollable dialog. */
+.career-card {
+  border-top: 1px solid #ffffff26;
+  margin-top: 1rem;
+  padding-top: 0.6rem;
+}
+.career-card h4 {
+  margin: 0.4rem 0;
+  color: #eab96a;
+}
+.work-task {
+  padding: 0.8rem;
+  margin: 0.7rem 0;
+  border: 1px solid #eab96a66;
+  border-radius: 0.75rem;
+  background: #092b2a;
+}
+.work-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.work-options button {
+  min-height: 44px;
+}
+.career-result {
+  border-left: 3px solid #eab96a;
+  padding: 0.7rem;
+  background: #ffffff09;
+}

@@ -1,5 +1,11 @@
 # Development Progress & Quality Review — 29 December 2026
 
+> Latest continuation: [living district report](PHASE2_DISTRICT_REPORT.md). Fifteen destinations, thirty scheduled residents with capped rendering, weather, services, basic social/event systems and stop-to-stop travel are now implemented. 65 unit/integration and 14 browser scenarios pass. Earlier counts in this historical review are superseded.
+
+> Superseded progress checkpoint: Phase 2 career implementation is now underway with four added workplace professions. See [career report](PHASE2_CAREERS_REPORT.md) and [QA](QA.md). Phase 2 overall is still incomplete; prior 0%/not-started statements below describe the earlier review.
+
+> Follow-up cloud checkpoint: owner confirms bank migration applied; live public Auth and anonymous-denial checks pass. Authenticated isolation/Storage/two-device verification remains pending. See [Cloud Validation Checkpoint](CLOUD_VALIDATION_CHECKPOINT.md) for the read-only SQL and next actions. Earlier deployment-unknown statements below describe the prior review.
+
 ## Scope and evidence
 
 Review of the existing implementation, not a new development phase. Sources: Master Prompt roadmap/gates, GDD, architecture amendment recorded in the Master Prompt and monorepo migration report, AGENTS, roadmap, prior QA, frontend renderer/UI/persistence, pure simulation, shared schemas, database migrations and backend boundary. No CLAUDE.md exists in the repository. No project rewrite, cloud mutation, deployment or Phase 2 implementation was performed.

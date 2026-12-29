@@ -158,3 +158,25 @@ it("private Storage policies isolate owner paths", async () => {
     0,
   );
 });
+
+it("read-only readiness SQL reports bank constraint drift without reading saves", async () => {
+  await db.exec("reset role");
+  const sql = await readFile(
+    new URL("../../../supabase/checks/phase1_readiness.sql", import.meta.url),
+    "utf8",
+  );
+  const results = await db.exec(sql);
+  expect(results[0].rows).toHaveLength(7);
+  expect(results[0].rows.every((row) => row.passed === true)).toBe(true);
+  await db.exec(
+    "begin; alter table public.game_saves drop constraint game_bank_ledger_valid;",
+  );
+  try {
+    const drift = await db.exec(sql);
+    expect(
+      drift[0].rows.find((row) => row.check_name === "bank:game_saves")?.passed,
+    ).toBe(false);
+  } finally {
+    await db.exec("rollback");
+  }
+});

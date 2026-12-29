@@ -2,6 +2,8 @@ import { BALANCE, type GameState } from "@zte/shared";
 import { bankBalance, isOpen } from "./life.js";
 export * from "./life.js";
 export * from "./sync.js";
+export * from "./careers.js";
+export * from "./district.js";
 export {
   BALANCE,
   stateSchema,
@@ -101,6 +103,7 @@ export function command(s: GameState, action: Action): boolean {
       s.happiness = Math.min(100, s.happiness + 8);
       return true;
     case "apply":
+      if (s.careers?.active) return false;
       if (!isOpen("coffee", s.seconds)) return false;
       if (s.job !== "none" && s.job !== "delivered") return false;
       s.job = "accepted";

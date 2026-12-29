@@ -1,5 +1,23 @@
 # Performance review - 29 December 2026
 
+## Latest living-district measurements - 29 December 2026
+
+Production build after frozen static matrices and distance-culling outer venues. Windows headless Chrome 159.0.8154.113; local network, no competing browser suite. These are short observations, not controlled statistical or physical-phone benchmarks.
+
+| Profile | Create-to-HUD | Median rAF | p95 | Intervals >33.34ms |
+| --- | --- | --- | --- | --- |
+| Desktop High 1366x768 DPR1 | 1,351 ms | 16.7 ms | 17.0 ms | 0/360 |
+| Mobile Low 844x390 DPR2 CPU4x emulation | 8,372 ms | 33.5 ms | 66.8 ms | 298/360 |
+
+Both profiles: manual save/reload pass, no horizontal overflow, no captured page/console errors. Before optimization the mobile sample was median50.1/p9583.5 ms; raw data retained in quality-before-distance-culling.json. Latest data: quality-review.json. The observed median improved, but the 30FPS frame budget is still exceeded and p95 indicates noticeable stutter. No guarantee of steady 30FPS, physical-handset GPU/thermal/battery results or long-session stability.
+
+Production offline reload/Continue passes, boot-to-HUD 3,106 ms, no console errors; raw production-smoke.json. This boot metric includes page navigation/menu clicks; quality-profile create-to-HUD excludes initial page/settings load. Main JS 2,004.13 KB / 530.92 KB gzip plus shader chunks, 756 modules. Static venue visuals cull beyond 18 units Low / 28 Medium; High retains the block. Physics and map definitions remain active. New route E2E verifies all nine destinations on Low and transit/reload. Visible NPCs capped at 6/10/14 with fourteen allocated models. Earlier measurements below are historical.
+
+
+## Phase 2 careers
+
+No new world meshes or textures. New schema/domain/UI increased main JS to approximately 1.99 MB / 526 KB gzip. Production smoke is rerun, but previous mobile CPU4x numbers below belong to the review build, not a new sustained benchmark. Four original pedestrians and six venues remain; world-density increases require profiling.
+
 Measured on Windows, installed headless Chrome 159.0.8154.113, local production build, unthrottled network. Raw results: [quality-review.json](quality-review.json) and [production-smoke.json](production-smoke.json). Reproduce after pnpm build with pnpm test:production and node scripts/quality-review.mjs; run sequentially without competing browser/build tasks.
 
 | Profile                                             | Create to playable HUD | Median rAF interval | p95     | Intervals >33.34 ms |

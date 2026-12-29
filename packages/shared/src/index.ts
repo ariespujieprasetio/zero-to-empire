@@ -1,4 +1,7 @@
 import { z } from "zod";
+import { careersSchema } from "./careers.js";
+export { type Profession } from "./careers.js";
+export * from "./district.js";
 
 export const BALANCE = {
   food: 18000,
@@ -15,6 +18,23 @@ export const stateSchema = z.object({
   background: z.enum(["local", "traveler"]),
   avatar: z
     .object({ skin: z.enum(["warm", "deep"]), hair: z.enum(["short", "long"]) })
+    .optional(),
+  careers: careersSchema.optional(),
+  district: z
+    .object({
+      training: z.object({
+        finance: z.number().int().min(0).max(10000),
+        technical: z.number().int().min(0).max(10000),
+      }),
+      visits: z.record(
+        z.string().max(40),
+        z.number().int().min(0).max(1000000),
+      ),
+      bonds: z.record(
+        z.string().regex(/^resident-([0-9]|[12][0-9])$/),
+        z.number().int().min(0).max(100),
+      ),
+    })
     .optional(),
   seconds: z.number().min(0).max(1e9),
   balance: amount,
@@ -106,6 +126,16 @@ export function validateSyncMeta(raw: unknown): SyncMeta {
 }
 export function validateSave(raw: unknown): GameState {
   const s = stateSchema.parse(raw);
+  if (s.careers?.active) {
+    const { active, employed, serial } = s.careers;
+    if (
+      active.profession !== employed ||
+      active.id !== serial ||
+      active.mistakes > active.step ||
+      s.ledger.some((t) => t.id === `career-${active.id}`)
+    )
+      throw new Error("Invalid active shift");
+  }
   if (
     new Set(s.ledger.map((t) => t.id)).size !== s.ledger.length ||
     s.ledger.reduce((a, t) => a + t.amount, 0) !== s.balance

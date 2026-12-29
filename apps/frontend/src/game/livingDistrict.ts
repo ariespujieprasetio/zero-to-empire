@@ -3,9 +3,15 @@ import { MeshBuilder } from "@babylonjs/core/Meshes/meshBuilder";
 import { TransformNode } from "@babylonjs/core/Meshes/transformNode";
 import { StandardMaterial } from "@babylonjs/core/Materials/standardMaterial";
 import { Color3 } from "@babylonjs/core/Maths/math.color";
-import { pedestrian } from "@zte/game-core";
+import {
+  visibleResidents,
+  residentAt,
+  weatherAt,
+  type GameState,
+} from "@zte/game-core";
+import { Vector3 } from "@babylonjs/core/Maths/math.vector";
 /** Original procedural street details. All meshes/materials owned by the scene. */
-export function livingDistrict(scene: Scene) {
+export function livingDistrict(scene: Scene, state: GameState) {
   const material = (name: string, color: string) => {
     const m = new StandardMaterial(name, scene);
     m.diffuseColor = Color3.FromHexString(color);
@@ -16,12 +22,12 @@ export function livingDistrict(scene: Scene) {
     pants = material("pedestrian-trousers", "#283d45");
   const nodes: TransformNode[] = [];
   const legs: TransformNode[][] = [];
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 14; i++) {
     const root = new TransformNode(`pedestrian-${i}`, scene);
     nodes.push(root);
     const shirt = material(
       `pedestrian-shirt-${i}`,
-      ["#b66d4b", "#558e83", "#d3b777", "#82929f"][i],
+      ["#b66d4b", "#558e83", "#d3b777", "#82929f"][i % 4],
     );
     const body = MeshBuilder.CreateCapsule(
       "pedestrian-body",
@@ -107,15 +113,52 @@ export function livingDistrict(scene: Scene) {
     pool.material = glow;
     pool.isPickable = false;
   }
+  const rain = MeshBuilder.CreateLineSystem(
+    "rain-streaks",
+    {
+      lines: Array.from({ length: 64 }, (_, i) => {
+        const x = ((i * 17) % 31) - 15,
+          z = ((i * 13) % 29) - 14,
+          y = i % 8;
+        return [new Vector3(x, y, z), new Vector3(x - 0.08, y - 0.45, z)];
+      }),
+    },
+    scene,
+  );
+  rain.color = new Color3(0.65, 0.77, 0.82);
+  rain.isPickable = false;
+  let sample = -1;
+  let residents: ReturnType<typeof visibleResidents> = [];
   return (seconds: number) => {
+    if (Math.floor(seconds * 2) !== sample) {
+      sample = Math.floor(seconds * 2);
+      residents = visibleResidents(
+        seconds,
+        state.position,
+        state.settings.quality,
+      );
+    }
+    rain.setEnabled(
+      weatherAt(seconds) === "rain" && !state.settings.reducedMotion,
+    );
+    rain.position.set(
+      state.position.x,
+      6 - ((seconds * 8) % 6),
+      state.position.z,
+    );
     nodes.forEach((node, i) => {
-      const p = pedestrian(seconds, i);
-      node.setEnabled(p.active);
+      const selected = residents[i];
+      node.setEnabled(!!selected);
+      if (!selected) return;
+      const p = residentAt(seconds, selected.index);
       node.position.set(p.x, 0, p.z);
       node.rotation.y = p.facing;
       legs[i].forEach(
         (leg, j) =>
-          (leg.rotation.x = Math.sin(seconds * 5 + j * Math.PI) * 0.3),
+          (leg.rotation.x =
+            p.activity === "walk"
+              ? Math.sin(seconds * 5 + j * Math.PI) * 0.3
+              : 0),
       );
     });
     const night = Math.max(

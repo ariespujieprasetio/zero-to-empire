@@ -1,5 +1,7 @@
 # Supabase Cloud setup and migration review
 
+> Follow-up cloud checkpoint: owner confirms bank migration applied; live public Auth and anonymous-denial checks pass. Authenticated isolation/Storage/two-device verification remains pending. See [Cloud Validation Checkpoint](CLOUD_VALIDATION_CHECKPOINT.md) for the read-only SQL and next actions. Earlier deployment-unknown statements below describe the prior review.
+
 ## Current verification boundary, 29 December 2026
 
 Existing local env is configured; do not replace it with example credentials. User reports base migration, email confirmation/login and cloud save working. Confirm additional bank-integrity migration deployment after review, then verify disposable-account ownership isolation, private Storage recovery, session expiry and two-device conflicts. Automated SQL/SDK fixtures do not prove live configuration. No cloud changes were made during this review.
@@ -12,7 +14,7 @@ Bank extension: review 202612270002_bank_integrity.sql before manual application
 User reports manual migration applied; screenshot shows game_saves, save_versions and save_operations. Real app env files now contain user-provided project URL/publishable key (values not recorded here). Read-only live checks: Auth settings HTTP 200, email enabled, signup enabled, email confirmation required; anonymous reads of all three tables return HTTP 401 / PostgreSQL 42501. This confirms connectivity and anonymous read denial, not authenticated owner isolation or full schema correctness. Authenticated save/RPC, two-account conflicts and private Storage remain pending. No cloud data was changed by these checks. Earlier unconfigured/migration-pending statements below describe the prior validation checkpoint.
 
 
-Status: integration code and SQL prepared; no real project credentials supplied, no live Auth/Database/Storage call verified, and no cloud migration applied. Realtime is intentionally deferred. Local gameplay works without a project or backend.
+Historical initial status (superseded): integration code and SQL were prepared before real project configuration. Current owner-reported migrations and live public checks are recorded above. Realtime is intentionally deferred. Local gameplay works without a project or backend.
 
 1. Use your own Supabase Cloud project. Obtain Project URL (`https://<project-ref>.supabase.co`) and the **publishable** key (`sb_publishable_…`). Do not share a secret/service-role key or database password with the frontend. Legacy anon JWT keys are intentionally not accepted by this foundation.
 2. Copy `apps/frontend/.env.example` to `.env` in that same directory and fill its two public values. Backend's optional `.env` uses SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY; no elevated key needed for the current account route. Restart dev/build after changes. Never commit .env.
