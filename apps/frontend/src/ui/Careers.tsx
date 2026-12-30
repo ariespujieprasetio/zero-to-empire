@@ -15,6 +15,7 @@ import {
 } from "@zte/game-core";
 import { careerText, type CareerWord } from "./careerText";
 import { words } from "./i18n";
+import { SpecialistRequirements } from "./Skills";
 
 export function Careers({
   state,
@@ -74,6 +75,7 @@ export function Careers({
                 {p.mastery} · {t("shifts")}: {p.shifts} · {t("strikes")}:{" "}
                 {p.strikes}/2
               </p>
+              <SpecialistRequirements state={state} job={job} />
               {venue && (
                 <>
                   {!c.employed && (

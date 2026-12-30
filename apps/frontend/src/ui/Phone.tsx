@@ -5,12 +5,12 @@ import {
   calendar,
   hours,
   isOpen,
-  skills,
   type GameState,
   type Action,
   type Venue,
 } from "@zte/game-core";
 import { words, type Word } from "./i18n";
+import { SkillProfile } from "./Skills";
 import { places } from "../game/world";
 import { Careers } from "./Careers";
 import { DistrictPanel } from "./District";
@@ -176,10 +176,7 @@ export function Phone({
         <>
           <h3>{t("profile")}</h3>
           <p>{t(state.background)} · 21+</p>
-          <p>
-            {t("communication")}: {skills(state).communication} XP · {t("xp")}:{" "}
-            {skills(state).driving}
-          </p>
+          <SkillProfile state={state} />
           {(
             ["health", "energy", "hunger", "happiness", "reputation"] as const
           ).map((n) => (

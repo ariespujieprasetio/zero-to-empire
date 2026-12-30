@@ -23,13 +23,7 @@ export function bankBalance(state: GameState) {
     0,
   );
 }
-export function skills(state: GameState) {
-  return {
-    communication:
-      (state.background === "local" ? 15 : 0) + state.deliveries * 2,
-    driving: (state.background === "traveler" ? 15 : 0) + state.xp,
-  };
-}
+export { skills } from "./skills.js";
 export type Pace = "walk" | "run" | "sprint";
 export function movementSpeed(state: GameState, pace: Pace) {
   const tired = state.energy < 15 || state.hunger < 10 || state.health < 40;

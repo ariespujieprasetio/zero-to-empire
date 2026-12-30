@@ -1,3 +1,5 @@
+Skill integration (30 December): game-core/skills.ts is a pure projection of existing v1 state; no extra mutable XP balances, schema change or database migration. Skills.tsx presents the projection and specialization requirements. Qualification is checked before award; wages use integer percentage arithmetic and the existing ledger idempotency boundary. Reading, reloading and syncing cannot award XP. See PHASE2_SKILLS_REPORT.md.
+
 # Architecture
 
 ## Living district extension

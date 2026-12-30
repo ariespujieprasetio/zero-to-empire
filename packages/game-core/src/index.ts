@@ -1,5 +1,7 @@
 import { BALANCE, type GameState } from "@zte/shared";
 import { bankBalance, isOpen } from "./life.js";
+import { specialistQualified } from "./skills.js";
+export * from "./skills.js";
 export * from "./life.js";
 export * from "./sync.js";
 export * from "./careers.js";
@@ -116,7 +118,16 @@ export function command(s: GameState, action: Action): boolean {
       return true;
     case "deliver":
       if (s.job !== "carrying" || s.jobPaused) return false;
-      if (!transact(s, `wage-${s.deliveries}`, BALANCE.wage, "wage"))
+      if (
+        !transact(
+          s,
+          `wage-${s.deliveries}`,
+          Math.floor(
+            (BALANCE.wage * (specialistQualified(s, "courier") ? 110 : 100)) / 100,
+          ),
+          "wage",
+        )
+      )
         return false;
       s.job = "delivered";
       s.deliveries++;

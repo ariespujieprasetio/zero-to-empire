@@ -1,3 +1,5 @@
+30 December - derive skills from existing awarded progress instead of introducing another mutable XP ledger. This credits old saves exactly once by projection and keeps failed/replayed payouts from granting skills. Preserve prior rank/routine gates; add specialization as a separate qualified wage opportunity. Offline skills are gameplay progression, never server entitlement authority.
+
 # Decisions and audit
 
 ## Living district

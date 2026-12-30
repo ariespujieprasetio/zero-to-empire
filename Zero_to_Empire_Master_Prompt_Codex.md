@@ -1,3 +1,5 @@
+Implementation checkpoint, 30 December 2026: Phase 2 eight-skill/career integration is documented in docs/PHASE2_SKILLS_REPORT.md. Original product requirements below remain authoritative. This increment preserves existing rank, entry jobs and v1 save data; specialty wages are skill-gated. Full Phase 2 and premium visual/device/cloud validation are not claimed complete. Phase 3 has not started.
+
 # ZERO TO EMPIRE — MASTER DEVELOPMENT PROMPT FOR CODEX
 
 > Phase 2 living-district checkpoint: docs/PHASE2_DISTRICT_REPORT.md records the actual 15-destination/30-resident foundation and remaining depth/device requirements. Counts alone do not certify full phase completion. No Phase 3 authorized by this checkpoint.

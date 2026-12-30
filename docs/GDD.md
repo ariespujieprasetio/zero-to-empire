@@ -1,3 +1,5 @@
+Skill integration (30 December): all eight skills have activity-derived XP and levels (20 XP per level). Good career mastery and library/workshop training supply skills with their existing diminishing returns. Specialist qualification requires 12 job mastery (courier: six deliveries) and 20 XP in both job-specific skills. Qualified wages add 10% of base pay before performance scaling. Entry access, mastery ranks and routine-work requirements remain unchanged. Qualification uses pre-payout progress; newly earned thresholds apply to the next shift. See PHASE2_SKILLS_REPORT.md for exact mappings.
+
 # Zero to Empire — design contract
 
 ## Living district increment

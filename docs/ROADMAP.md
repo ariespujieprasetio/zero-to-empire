@@ -1,3 +1,5 @@
+30 December skills increment: eight skills now derive from persisted activity and qualify specialist wage bonuses across five jobs. Existing rank/entry jobs/routine work preserved. Remaining Phase 2 work: richer interviews, NPC dialogue/navigation, economy soak and physical-phone validation. Phase 3 has not started. See [skills report](PHASE2_SKILLS_REPORT.md).
+
 # Development roadmap - 29 December 2026
 
 ## Latest: living district increment

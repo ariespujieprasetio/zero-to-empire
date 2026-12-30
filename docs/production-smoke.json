@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-29T14:06:01.648Z",
+  "date": "2026-12-30T12:35:29.466Z",
   "browser": "159.0.8154.113",
   "environment": "Windows local headless Chrome, desktop viewport, no network throttling; not a phone benchmark",
   "offlineReloadAndContinue": true,
-  "bootToHudMs": 3106,
+  "bootToHudMs": 2423,
   "sampleFrames": 179,
-  "medianFrameMs": 16.700000000000045,
-  "p95FrameMs": 17,
+  "medianFrameMs": 16.699999999999818,
+  "p95FrameMs": 16.800000000000182,
   "consoleErrors": []
 }

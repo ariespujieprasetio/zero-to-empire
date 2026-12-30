@@ -1,3 +1,11 @@
+# Skills/career validation - 30 December 2026
+
+Final production verification also passes: all five workspace builds; offline reload/Continue true; desktop boot-to-HUD 2,423 ms, median rAF 16.7 ms / p95 16.8 ms over 179 samples, consoleErrors empty. Main bundle 2,007.74 KB / 532.24 KB gzip. See [skills report](PHASE2_SKILLS_REPORT.md) and production-smoke.json. No real-phone or new authenticated-cloud claim is made.
+
+Phase 2 skill increment: `pnpm lint` and `pnpm typecheck` pass. `pnpm test`: 71 tests pass (42 core, 15 frontend, 11 database, 3 backend; unchanged database/backend results reused from Turbo cache). Full `pnpm test:e2e`: 16/16 pass in 3.6 minutes, including desktop and touch specialist payout/IndexedDB reload, original four workplace loops plus courier, district traversal/services, recovery, and mocked cloud flow. No page errors or horizontal overflow in the new skill scenarios. Browser fixtures import a prepared local save; they do not represent real Supabase sessions.
+
+`pnpm validate:architecture`: 150 imports, 264 scanned files, no findings. `pnpm test:backend`: health/401/unconfigured503/absent-payment404 pass. Initial restricted test execution failed with worker spawn EPERM; reviewed execution passed. Node engine mismatch and prior Zod/large-chunk warnings remain. Production results are recorded in PHASE2_SKILLS_REPORT.md after completion. Screenshots: screenshots/phase2-skills-desktop.png and screenshots/phase2-skills-mobile.png. Prior checkpoint counts below are historical.
+
 # QA - Development review, 29 December 2026
 
 ## Living district checkpoint

@@ -1,3 +1,5 @@
+Active continuation, 30 December 2026: Phase 2 skills/career increment. Eight skills are derived from existing mastery, training, courier XP and background; never store or replay a second XP balance. Preserve rank and routine-work gates. Specialist qualification adds 10 percentage points of base wages, scaled by performance, inside the existing exactly-once payout. See docs/PHASE2_SKILLS_REPORT.md. Stop before Phase 3.
+
 # Zero to Empire development contract
 
 Active continuation: Phase 2 living district increment, see docs/PHASE2_DISTRICT_REPORT.md. Preserve the 15-venue shared registry, bounded resident renderer, deterministic schedules and optional v1 district data. Do not claim drivable vehicles, rich NPC AI or physical-phone verification. Stop before Phase 3.

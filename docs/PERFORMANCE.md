@@ -1,5 +1,9 @@
 # Performance review - 29 December 2026
 
+## Skills checkpoint - 30 December 2026
+
+No rendering/mesh changes. Production smoke on Windows headless Chrome 159: offline reload/Continue pass, boot-to-HUD 2,423 ms, 179 rAF intervals median 16.7 ms / p95 16.8 ms, no console errors. Main JS 2,007.74 KB / 532.24 KB gzip, 758 modules. New desktop/touch skill-profile regression found no horizontal overflow; long content uses the scrolling modal. This is a short smoke sample, not a sustained benchmark. Mobile CPU4x measurements below remain from the prior district build; physical-phone/thermal validation remains outstanding.
+
 ## Latest living-district measurements - 29 December 2026
 
 Production build after frozen static matrices and distance-culling outer venues. Windows headless Chrome 159.0.8154.113; local network, no competing browser suite. These are short observations, not controlled statistical or physical-phone benchmarks.

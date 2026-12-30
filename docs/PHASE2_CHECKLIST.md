@@ -1,5 +1,13 @@
 # Phase 2 — careers checkpoint
 
+## Skills integration, 30 December
+
+- [x] Eight activity-derived skills with ID/EN XP/level/source display.
+- [x] Skill-qualified specialist wages for all five jobs, preserving old entry/rank/routine progression.
+- [x] Existing v1 progress credited without schema migration or duplicate XP balances.
+- [x] Final regression: 71 unit/integration tests, 16 browser scenarios, lint/typecheck/build, backend/architecture checks and production offline smoke pass; see PHASE2_SKILLS_REPORT.md.
+- [ ] Richer interviews/dialogue/navigation and physical-device/soak validation remain open; no Phase 3.
+
 User explicitly authorizes Phase 2 after the review. Cloud structural checks supplied by screenshot: 7/7 pass; authenticated multi-device/account and handset evidence remain pending, not a blocker to local gameplay development.
 
 Acceptance for this increment:

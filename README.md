@@ -1,3 +1,5 @@
+Latest Phase 2 increment: eight activity-derived skills and specialist wage qualification. Open NUSA OS > Profil pemain to see XP, levels and activity sources; workplace/job-board cards show bonus requirements. Run `pnpm dev` for frontend; backend remains optional. See [skills report](docs/PHASE2_SKILLS_REPORT.md).
+
 # Zero to Empire
 
 Latest Phase 2 world extension: follow the north/south end paths to outer-lane services. Community events run 14:00-16:00; evening neighbour meetings 18:00-21:00. Schedule/map in NUSA OS show locations and progression. See [district report](docs/PHASE2_DISTRICT_REPORT.md).

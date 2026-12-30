@@ -1,5 +1,7 @@
 # Local release instructions
 
+30 December checkpoint: skill integration passes local regression and production offline smoke; see [report](PHASE2_SKILLS_REPORT.md). No additional Supabase migration/configuration is needed. View skills through Ponsel > Profil pemain and specialist requirements at workplaces/job board. Full Phase 2 and release/device/cloud gates remain open; nothing deployed.
+
 ## Current review, 29 December 2026
 
 Not release-ready: local vertical-slice checks do not replace physical-device/browser/soak QA, production art, authenticated live-cloud isolation or release sign-off. Nothing was deployed. See [review](DEVELOPMENT_PROGRESS_REPORT.md).
