@@ -1,3 +1,5 @@
+Current status, 31 December 2026: this document is a historical review. The consolidated current result is [Phase 2 completion](PHASE2_COMPLETION_REPORT.md): 4/4 local functional gate groups, 80 unit/integration tests and 18 browser scenarios pass. Phase 3 remains unstarted; mobile 30 FPS, physical-device/soak/final-art and live cloud isolation are still unverified or unmet release-quality gates.
+
 # Development Progress & Quality Review — 29 December 2026
 
 > Latest continuation: [living district report](PHASE2_DISTRICT_REPORT.md). Fifteen destinations, thirty scheduled residents with capped rendering, weather, services, basic social/event systems and stop-to-stop travel are now implemented. 65 unit/integration and 14 browser scenarios pass. Earlier counts in this historical review are superseded.

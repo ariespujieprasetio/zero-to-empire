@@ -2,6 +2,8 @@ import { BALANCE, type GameState } from "@zte/shared";
 import { bankBalance, isOpen } from "./life.js";
 import { specialistQualified } from "./skills.js";
 export * from "./skills.js";
+export * from "./interviews.js";
+export * from "./navigation.js";
 export * from "./life.js";
 export * from "./sync.js";
 export * from "./careers.js";
@@ -88,6 +90,7 @@ export function advance(s: GameState, seconds: number) {
   s.health = Math.max(25, s.health - starvingSeconds * 0.002);
 }
 export type Action =
+  | "routineCourier"
   | "apply"
   | "pickup"
   | "deliver"
@@ -99,6 +102,39 @@ export type Action =
   | "sleep";
 export function command(s: GameState, action: Action): boolean {
   switch (action) {
+    case "routineCourier":
+      if (
+        s.job !== "accepted" ||
+        s.jobPaused ||
+        s.careers?.active ||
+        s.deliveries < 6 ||
+        s.energy < 30 ||
+        s.hunger < 15 ||
+        !isOpen("coffee", s.seconds) ||
+        Math.hypot(s.position.x + 5, s.position.z + 3) > 2.8
+      )
+        return false;
+      if (
+        !transact(
+          s,
+          `wage-${s.deliveries}`,
+          Math.floor(
+            (BALANCE.wage *
+              (specialistQualified(s, "courier") ? 110 : 100) *
+              2) /
+              300,
+          ),
+          "wage",
+        )
+      )
+        return false;
+      advance(s, 300);
+      s.energy = Math.max(0, s.energy - 18);
+      s.job = "delivered";
+      s.deliveries++;
+      s.xp += Math.max(5, 20 - s.deliveries);
+      s.reputation = Math.min(100, s.reputation + 1);
+      return true;
     case "rest":
       advance(s, 75);
       s.energy = Math.min(100, s.energy + 12);
@@ -123,7 +159,8 @@ export function command(s: GameState, action: Action): boolean {
           s,
           `wage-${s.deliveries}`,
           Math.floor(
-            (BALANCE.wage * (specialistQualified(s, "courier") ? 110 : 100)) / 100,
+            (BALANCE.wage * (specialistQualified(s, "courier") ? 110 : 100)) /
+              100,
           ),
           "wage",
         )

@@ -1,3 +1,7 @@
+# Current phase status - 31 December 2026
+
+Phase 2 functional scope is complete and its four Master Prompt gate groups pass local validation: five careers, scheduled residents, stable economy/time and duplicate-income prevention. 80 unit/integration tests and 18 browser scenarios pass. See [completion report](PHASE2_COMPLETION_REPORT.md). Phase 3 has not started. Next: review this checkpoint, prioritize mobile optimization (CPU4x median 50 ms), then plan Phase 3 only with authorization. Physical-handset/thermal/long-session, final art and live authenticated cloud evidence remain release gates. All earlier incomplete Phase 2 statements below are historical checkpoints.
+
 30 December skills increment: eight skills now derive from persisted activity and qualify specialist wage bonuses across five jobs. Existing rank/entry jobs/routine work preserved. Remaining Phase 2 work: richer interviews, NPC dialogue/navigation, economy soak and physical-phone validation. Phase 3 has not started. See [skills report](PHASE2_SKILLS_REPORT.md).
 
 # Development roadmap - 29 December 2026

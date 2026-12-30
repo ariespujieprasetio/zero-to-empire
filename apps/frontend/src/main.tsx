@@ -160,7 +160,7 @@ function App() {
       action === "pauseJob" ||
       (near === "coffee" &&
         isOpen("coffee", state.seconds) &&
-        ["apply", "pickup", "food"].includes(action)) ||
+        ["apply", "pickup", "food", "routineCourier"].includes(action)) ||
       (near === "kos" && ["rent", "sleep"].includes(action)) ||
       (near === "warehouse" && action === "deliver");
     if (!allowed || !command(state, action)) {
@@ -702,6 +702,16 @@ function App() {
                         button("apply", () => act("apply"), "primary")}
                       {state.job === "accepted" &&
                         button("pickup", () => act("pickup"), "primary")}
+                      {state.job === "accepted" && (
+                        <button
+                          disabled={state.deliveries < 6}
+                          onClick={() => act("routineCourier")}
+                        >
+                          {state.settings.language === "id"
+                            ? "Rute kurir terlatih · perlu 6 pengiriman · 2 jam · energi 18 · upah 2/3"
+                            : "Trained courier route · requires 6 deliveries · 2 hours · 18 energy · 2/3 wages"}
+                        </button>
+                      )}
                       {button("food", () => act("food"))}
                     </>
                   )}

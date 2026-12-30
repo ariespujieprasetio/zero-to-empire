@@ -19,11 +19,7 @@ test("touch workplace recipe and wage panel fit landscape mobile", async ({
     await walk(page, "z", -3);
     await walk(page, "x", -3.4);
     await page.locator(".interact").tap();
-    await page
-      .getByRole("button", {
-        name: "Periksa catatan dan konfirmasi ke pelanggan",
-      })
-      .tap();
+    await page.getByTestId("interview-careful").tap();
     await page.getByRole("button", { name: "Mulai shift manual" }).tap();
     await page.locator(".work-task").scrollIntoViewIfNeeded();
     await page.screenshot({ path: "docs/screenshots/phase2-mobile-task.png" });
@@ -114,11 +110,12 @@ for (const job of careers)
     await walk(page, "z", job.z);
     await walk(page, "x", job.x);
     await page.locator(".interact").click();
-    await page
-      .getByRole("button", {
-        name: "Periksa catatan dan konfirmasi ke pelanggan",
-      })
-      .click();
+    await page.getByTestId("interview-careless").click();
+    await expect(page.locator(".career-notice")).not.toBeEmpty();
+    await expect(
+      page.getByRole("button", { name: "Mulai shift manual" }),
+    ).toHaveCount(0);
+    await page.getByTestId("interview-careful").click();
     await page.getByRole("button", { name: "Mulai shift manual" }).click();
     for (let i = 0; i < 3; i++) {
       if (job.name === "cashier") {

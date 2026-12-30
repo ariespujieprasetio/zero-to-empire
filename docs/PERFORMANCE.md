@@ -1,3 +1,19 @@
+# Phase 2 final measurement - 31 December 2026
+
+
+Final verification: **80 unit/integration tests and 18/18 browser scenarios pass (4.0 minutes)**. Lint, typecheck, all five workspace builds, architecture audit (156 imports/273 scanned files, no findings) and optional backend smoke pass. Frontend: 760 modules, main JS 2,014.60 KB / 535.17 KB gzip. Offline reload/Continue passes; production boot-to-HUD 3266 ms, no console errors.
+
+| Measured profile | Create to HUD | Median rAF | p95 rAF | Intervals >33.34 ms |
+| --- | --- | --- | --- | --- |
+| desktop-high | 1740 ms | 16.7 ms | 17.1 ms | 0/360 |
+| mobile-low-cpu4 | 7745 ms | 50.0 ms | 83.5 ms | 281/360 |
+
+Both quality profiles passed save/reload with no page/console errors or horizontal overflow. These are short headless Chrome samples on desktop hardware, not handset or thermal benchmarks. Mobile CPU4x median 50 ms (~20 FPS) does **not** meet stable 30 FPS; optimization remains a documented quality/release gate. Raw artifacts: quality-review.json and production-smoke.json (UTC timestamps are 30 December; local Asia/Jakarta date is 31 December).
+
+Screenshots: [dialogue](screenshots/phase2-dialogue.png), [desktop gameplay](screenshots/review-desktop-high.png), [mobile emulation](screenshots/review-mobile-low-cpu4.png). Dialogue capture visually inspected; no final premium art claim. Node 22.12 remains below declared >=22.13; large-chunk and Zod annotation warnings remain nonfatal.
+
+Earlier samples below are historical and are not controlled A/B comparisons. No claim of a mobile performance improvement is made.
+
 # Performance review - 29 December 2026
 
 ## Skills checkpoint - 30 December 2026

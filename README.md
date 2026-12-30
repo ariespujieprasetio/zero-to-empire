@@ -1,3 +1,5 @@
+Phase 2 consolidation (31 December 2026): five manual/routine careers, distinct workplace interviews, eight skills, 15 destinations, 30 scheduled residents, contextual friendship dialogue, events/weather and transport. See [completion review](docs/PHASE2_COMPLETION_REPORT.md) for current acceptance evidence and limits. Run `pnpm dev`; backend remains optional.
+
 Latest Phase 2 increment: eight activity-derived skills and specialist wage qualification. Open NUSA OS > Profil pemain to see XP, levels and activity sources; workplace/job-board cards show bonus requirements. Run `pnpm dev` for frontend; backend remains optional. See [skills report](docs/PHASE2_SKILLS_REPORT.md).
 
 # Zero to Empire

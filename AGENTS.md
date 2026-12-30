@@ -1,3 +1,5 @@
+Current scope, 31 December 2026: finish all Phase 2 gameplay and validate its four Master Prompt gates. See docs/PHASE2_COMPLETION_REPORT.md. Preserve lane-graph NPC routes, identity-stable pooling, contextual daily-gated dialogue, profession-specific interviews and accepted-contract courier routines. Do not enter Phase 3. Physical-device/live-cloud verification remains separate and must not be claimed from local tests.
+
 Active continuation, 30 December 2026: Phase 2 skills/career increment. Eight skills are derived from existing mastery, training, courier XP and background; never store or replay a second XP balance. Preserve rank and routine-work gates. Specialist qualification adds 10 percentage points of base wages, scaled by performance, inside the existing exactly-once payout. See docs/PHASE2_SKILLS_REPORT.md. Stop before Phase 3.
 
 # Zero to Empire development contract

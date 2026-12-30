@@ -1,3 +1,5 @@
+Phase 2 functional checkpoint, 31 December: complete locally, not production release-ready. [Completion report](PHASE2_COMPLETION_REPORT.md) records all checks and pending quality/device/cloud gates. No Supabase migration required, no deployment and no Phase 3 work.
+
 # Local release instructions
 
 30 December checkpoint: skill integration passes local regression and production offline smoke; see [report](PHASE2_SKILLS_REPORT.md). No additional Supabase migration/configuration is needed. View skills through Ponsel > Profil pemain and specialist requirements at workplaces/job board. Full Phase 2 and release/device/cloud gates remain open; nothing deployed.

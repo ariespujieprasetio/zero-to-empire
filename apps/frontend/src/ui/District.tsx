@@ -8,6 +8,7 @@ import {
   cityEvent,
   visitDistrict,
   greetResident,
+  residentDialogue,
   joinEvent,
   type GameState,
   type Venue,
@@ -139,24 +140,44 @@ export function DistrictPanel({
       {venue === "community" && (
         <>
           <h4>{t.meet}</h4>
-          {gathering(state.seconds).map((n) => (
-            <article className="career-card" key={n.id}>
-              <strong>
-                {n.name} · {t.bond}: {d.bonds[n.id] ?? 0}/100
-              </strong>
-              <p>{t.story}</p>
-              <button
-                onClick={() => run(() => greetResident(state, n.id, "listen"))}
-              >
-                {t.listen} · {n.name}
-              </button>
-              <button
-                onClick={() => run(() => greetResident(state, n.id, "rush"))}
-              >
-                {t.rush} · {n.name}
-              </button>
-            </article>
-          ))}
+          {gathering(state.seconds).map((n) => {
+            const dialogue = residentDialogue(state, n.id)!;
+            const talk = (topic: "listen" | "rush" | "encourage" | "work") => {
+              if (greetResident(state, n.id, topic)) {
+                setNotice(`${n.name}: ${dialogue.replies[topic]}`);
+                changed();
+              } else setNotice(t.failed);
+            };
+            return (
+              <article className="career-card" key={n.id}>
+                <strong>
+                  {n.name} · {t.bond}: {d.bonds[n.id] ?? 0}/100
+                </strong>
+                <p>{dialogue.prompt}</p>
+                <button onClick={() => talk("listen")}>
+                  {t.listen} · {n.name}
+                </button>
+                <button onClick={() => talk("rush")}>
+                  {t.rush} · {n.name}
+                </button>
+                <button onClick={() => talk("encourage")}>
+                  {state.settings.language === "id"
+                    ? "Beri semangat"
+                    : "Encourage"}{" "}
+                  · {n.name}
+                </button>
+                <button
+                  disabled={!dialogue.workUnlocked}
+                  onClick={() => talk("work")}
+                >
+                  {state.settings.language === "id"
+                    ? "Minta saran kerja · kedekatan 10"
+                    : "Ask for career advice · friendship 10"}{" "}
+                  · {n.name}
+                </button>
+              </article>
+            );
+          })}
         </>
       )}
       {!venue && (

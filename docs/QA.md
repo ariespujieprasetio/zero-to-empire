@@ -1,3 +1,7 @@
+# Phase 2 consolidated QA - 31 December 2026
+
+80 tests pass: 51 core, 15 frontend, 11 database and 3 backend; unchanged database/backend results reused from Turbo cache. Full browser regression 18/18 in 4.0 minutes, including wrong interview feedback, contextual friendship advice, courier routine replay denial, original physical tasks, local save/recovery and cloud fixtures. Lint/typecheck, five-workspace build, architecture audit and backend smoke pass. Five 90-day domain scenarios exercise 900 completed jobs plus food/rent/bank/reload; these are accelerated simulations, not real-time browser soak. Initial test-draft failures correctly detected rent expiry during shifts; the simulated player now renews before sleeping. No game guard was relaxed. Production/offline/quality evidence and limitations: [completion report](PHASE2_COMPLETION_REPORT.md). Mobile CPU4x median 50 ms misses the stable 30 FPS target. Earlier results below are historical.
+
 # Skills/career validation - 30 December 2026
 
 Final production verification also passes: all five workspace builds; offline reload/Continue true; desktop boot-to-HUD 2,423 ms, median rAF 16.7 ms / p95 16.8 ms over 179 samples, consoleErrors empty. Main bundle 2,007.74 KB / 532.24 KB gzip. See [skills report](PHASE2_SKILLS_REPORT.md) and production-smoke.json. No real-phone or new authenticated-cloud claim is made.

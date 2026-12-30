@@ -21,6 +21,8 @@ export function livingDistrict(scene: Scene, state: GameState) {
   const skin = material("pedestrian-skin", "#aa7754"),
     pants = material("pedestrian-trousers", "#283d45");
   const nodes: TransformNode[] = [];
+  const shirts: StandardMaterial[] = [];
+  const slots: (number | null)[] = Array(14).fill(null);
   const legs: TransformNode[][] = [];
   for (let i = 0; i < 14; i++) {
     const root = new TransformNode(`pedestrian-${i}`, scene);
@@ -29,6 +31,7 @@ export function livingDistrict(scene: Scene, state: GameState) {
       `pedestrian-shirt-${i}`,
       ["#b66d4b", "#558e83", "#d3b777", "#82929f"][i % 4],
     );
+    shirts.push(shirt);
     const body = MeshBuilder.CreateCapsule(
       "pedestrian-body",
       { height: 0.85, radius: 0.25, tessellation: 8, subdivisions: 1 },
@@ -137,6 +140,19 @@ export function livingDistrict(scene: Scene, state: GameState) {
         state.position,
         state.settings.quality,
       );
+      const selected = new Set(residents.map((r) => r.index));
+      slots.forEach((id, slot) => {
+        if (id !== null && !selected.has(id)) slots[slot] = null;
+      });
+      for (const resident of residents) {
+        if (slots.includes(resident.index)) continue;
+        const slot = slots.indexOf(null);
+        if (slot < 0) break;
+        slots[slot] = resident.index;
+        shirts[slot].diffuseColor = Color3.FromHexString(
+          ["#b66d4b", "#558e83", "#d3b777", "#82929f"][resident.index % 4],
+        );
+      }
     }
     rain.setEnabled(
       weatherAt(seconds) === "rain" && !state.settings.reducedMotion,
@@ -147,10 +163,11 @@ export function livingDistrict(scene: Scene, state: GameState) {
       state.position.z,
     );
     nodes.forEach((node, i) => {
-      const selected = residents[i];
-      node.setEnabled(!!selected);
-      if (!selected) return;
-      const p = residentAt(seconds, selected.index);
+      const selected = slots[i];
+      node.setEnabled(selected !== null);
+      if (selected === null) return;
+      const p = residentAt(seconds, selected);
+      node.setEnabled(p.active);
       node.position.set(p.x, 0, p.z);
       node.rotation.y = p.facing;
       legs[i].forEach(

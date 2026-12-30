@@ -1,6 +1,7 @@
 import { useState } from "react";
 import {
   CAREERS,
+  INTERVIEWS,
   careerState,
   careerRank,
   shiftTask,
@@ -59,6 +60,7 @@ export function Careers({
         .filter((job) => !venue || CAREERS[job].venue === venue)
         .map((job) => {
           const d = CAREERS[job],
+            scenario = INTERVIEWS[state.settings.language][job],
             p = c.progress[job],
             a = c.active?.profession === job ? { ...c.active } : null;
           return (
@@ -81,15 +83,18 @@ export function Careers({
                   {!c.employed && (
                     <>
                       <h4>{t("interview")}</h4>
-                      <p>{t("question")}</p>
+                      <p>{scenario.question}</p>
                       {["careful", "careless"].map((option) => (
                         <button
                           key={option}
-                          onClick={() =>
-                            run(() => interview(state, job, option))
-                          }
+                          data-testid={`interview-${option}`}
+                          onClick={() => {
+                            run(() => interview(state, job, option));
+                            if (option === "careless")
+                              setNotice(scenario.feedback);
+                          }}
                         >
-                          {t(option)}
+                          {scenario[option as "careful" | "careless"]}
                         </button>
                       ))}
                     </>

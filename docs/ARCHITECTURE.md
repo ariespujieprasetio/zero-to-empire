@@ -1,3 +1,5 @@
+Phase 2 consolidation (31 December): navigation.ts owns deterministic lane-graph routes; district.ts owns continuous schedules and daily-gated contextual dialogue; livingDistrict.ts preserves resident identity when reusing 14 render slots. interviews.ts owns bilingual profession scenarios. Courier routine is an accepted-contract command using the same ledger ID as manual delivery, with payment validation before time/progress mutation. No schema or Supabase migration. See PHASE2_COMPLETION_REPORT.md.
+
 Skill integration (30 December): game-core/skills.ts is a pure projection of existing v1 state; no extra mutable XP balances, schema change or database migration. Skills.tsx presents the projection and specialization requirements. Qualification is checked before award; wages use integer percentage arithmetic and the existing ledger idempotency boundary. Reading, reloading and syncing cannot award XP. See PHASE2_SKILLS_REPORT.md.
 
 # Architecture
