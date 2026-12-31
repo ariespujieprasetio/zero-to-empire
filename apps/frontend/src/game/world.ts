@@ -2,6 +2,8 @@ import { PBRMaterial } from "@babylonjs/core/Materials/PBR/pbrMaterial";
 import { ShadowGenerator } from "@babylonjs/core/Lights/Shadows/shadowGenerator";
 import "@babylonjs/core/Lights/Shadows/shadowGeneratorSceneComponent";
 import { livingDistrict } from "./livingDistrict";
+import { batchStaticMeshes } from "./staticBatch";
+import { materialQualitySwitcher } from "./materialQuality";
 import {
   DISTRICT,
   weatherAt,
@@ -48,6 +50,7 @@ export class World {
   private targets: Mesh[] = [];
   private annexVisuals: { x: number; z: number; meshes: Mesh[] }[] = [];
   private visualBudgetElapsed = 1;
+  private switchMaterials?: (low: boolean) => void;
   private limbs: Mesh[] = [];
   private gait = 0;
   private elapsed = 0;
@@ -65,6 +68,10 @@ export class World {
       stencil: true,
     });
     this.scene = new Scene(this.engine);
+    // Input uses explicit camera/interaction rays; pointer-move scene picking is redundant.
+    this.scene.skipPointerMovePicking = true;
+    this.scene.skipPointerDownPicking = true;
+    this.scene.skipPointerUpPicking = true;
     this.scene.clearColor = new Color4(0.66, 0.8, 0.81, 1);
     this.scene.collisionsEnabled = true;
     this.scene.fogMode = Scene.FOGMODE_EXP2;
@@ -89,9 +96,20 @@ export class World {
     this.camera.inputs.clear();
     sun.position.set(15, 25, -12);
     this.build();
-    // Authored architecture never moves; avoid repeated world-matrix work.
-    this.scene.meshes.forEach((mesh) => mesh.freezeWorldMatrix());
     this.animateDistrict = livingDistrict(this.scene, this.state);
+    const annexMeshes = new Set(
+      this.annexVisuals.flatMap((group) => group.meshes),
+    );
+    batchStaticMeshes(
+      (this.scene.meshes as Mesh[]).filter((mesh) => !annexMeshes.has(mesh)),
+    );
+    // Each annex retains independent distance visibility and its original colliders.
+    for (const group of this.annexVisuals)
+      group.meshes = batchStaticMeshes(group.meshes);
+    this.scene.meshes.forEach((mesh) => {
+      if (!mesh.parent && mesh.name !== "rain-streaks")
+        mesh.freezeWorldMatrix();
+    });
     this.player = new TransformNode("adult-player", this.scene);
     this.box(
       "shirt",
@@ -536,6 +554,8 @@ export class World {
     this.clearInput();
   }
   applyQuality() {
+    this.switchMaterials ??= materialQualitySwitcher(this.scene);
+    this.switchMaterials(this.state.settings.quality === "low");
     this.scene.shadowsEnabled = this.state.settings.quality !== "low";
     const map = this.shadows?.getShadowMap();
     if (map) map.resize(this.state.settings.quality === "high" ? 1024 : 512);

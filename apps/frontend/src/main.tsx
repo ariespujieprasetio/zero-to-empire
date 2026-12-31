@@ -37,7 +37,12 @@ function App() {
   };
   const [started, setStarted] = useState(false);
   const [near, setNear] = useState<Place | null>(null);
-  const [notice, setNotice] = useState("");
+  const [notice, setNoticeText] = useState("");
+  const [noticeRevision, setNoticeRevision] = useState(0);
+  const setNotice = (message: string) => {
+    setNoticeText(message);
+    setNoticeRevision((revision) => revision + 1);
+  };
   const [fatal, setFatal] = useState(false);
   const [ready, setReady] = useState(false);
   const cloudSession = useRef<CloudSession | null>(null);
@@ -146,9 +151,9 @@ function App() {
   }, [started]);
   useEffect(() => {
     if (!notice) return;
-    const id = setTimeout(() => setNotice(""), 3500);
+    const id = setTimeout(() => setNoticeText(""), 3500);
     return () => clearTimeout(id);
-  }, [notice]);
+  }, [notice, noticeRevision]);
   const act = (action: Action) => {
     const allowed =
       (action === "rest" && near === "park") ||

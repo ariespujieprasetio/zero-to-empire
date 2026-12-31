@@ -21,7 +21,11 @@ export default defineConfig({
     {
       command:
         "pnpm exec vite apps/frontend --host 127.0.0.1 --port 5174 --strictPort",
-      env: { VITE_SUPABASE_URL: "", VITE_SUPABASE_PUBLISHABLE_KEY: "" },
+      env: {
+        VITE_SUPABASE_URL: "",
+        VITE_SUPABASE_PUBLISHABLE_KEY: "",
+        ZTE_TEST_CACHE_SCOPE: "local",
+      },
       url: "http://127.0.0.1:5174",
       reuseExistingServer: false,
       timeout: 120000,
@@ -30,6 +34,7 @@ export default defineConfig({
       command:
         "pnpm exec vite apps/frontend --host 127.0.0.1 --port 5175 --strictPort",
       env: {
+        ZTE_TEST_CACHE_SCOPE: "cloud-fixture",
         VITE_SUPABASE_URL: "https://zte-fixture.supabase.co",
         VITE_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_fixture",
       },

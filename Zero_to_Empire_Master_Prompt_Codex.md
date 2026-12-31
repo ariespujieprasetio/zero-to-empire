@@ -1,3 +1,5 @@
+31 December mobile optimization follow-up: user authorizes a performance checkpoint before Phase 3. See docs/MOBILE_OPTIMIZATION_REPORT.md for implementation and evidence. This is not completion of the entire Phase 5 art/release scope; physical handset and sustained-frame targets remain open.
+
 31 December 2026 implementation checkpoint: user authorizes completion of all Phase 2 gameplay. Consolidated acceptance evidence is in docs/PHASE2_COMPLETION_REPORT.md. Original phase definitions below remain authoritative; no Phase 3 work or production-release claim. Physical-device and live authenticated cloud testing are explicitly separate from local validation.
 
 Implementation checkpoint, 30 December 2026: Phase 2 eight-skill/career integration is documented in docs/PHASE2_SKILLS_REPORT.md. Original product requirements below remain authoritative. This increment preserves existing rank, entry jobs and v1 save data; specialty wages are skill-gated. Full Phase 2 and premium visual/device/cloud validation are not claimed complete. Phase 3 has not started.

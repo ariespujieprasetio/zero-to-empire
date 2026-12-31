@@ -1,3 +1,5 @@
+Latest performance follow-up, 31 December 2026: see [mobile optimization](MOBILE_OPTIMIZATION_REPORT.md). 82 unit/integration tests and 19 browser scenarios pass. Low median improves in CPU4x emulation, but p95 50.1 ms and physical-device/soak/cloud gates remain unresolved. No Phase 3 started.
+
 Current status, 31 December 2026: this document is a historical review. The consolidated current result is [Phase 2 completion](PHASE2_COMPLETION_REPORT.md): 4/4 local functional gate groups, 80 unit/integration tests and 18 browser scenarios pass. Phase 3 remains unstarted; mobile 30 FPS, physical-device/soak/final-art and live cloud isolation are still unverified or unmet release-quality gates.
 
 # Development Progress & Quality Review — 29 December 2026

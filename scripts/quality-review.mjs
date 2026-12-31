@@ -7,6 +7,7 @@ const server = await preview({
 });
 let browser;
 const results = [];
+const profileCpu = process.argv.includes("--cpu-profile");
 try {
   browser = await chromium.launch({ channel: "chrome", headless: true });
   for (const profile of [
@@ -50,6 +51,10 @@ try {
     await page.getByRole("button", { name: "Masuki Kampung" }).click();
     await page.locator(".hud").waitFor();
     const createToHudMs = Date.now() - start;
+    if (profileCpu) {
+      await cdp.send("Profiler.enable");
+      await cdp.send("Profiler.start");
+    }
     // Sample active rendering and scripted camera movement, not only an idle menu.
     const frames = page.evaluate(
       () =>
@@ -77,6 +82,21 @@ try {
     );
     await page.mouse.up();
     const samples = await frames;
+    let cpuHotspots;
+    if (profileCpu) {
+      const { profile: cpu } = await cdp.send("Profiler.stop");
+      const nodes = new Map(cpu.nodes.map((n) => [n.id, n.callFrame]));
+      const totals = new Map();
+      cpu.samples?.forEach((id, i) => {
+        const frame = nodes.get(id);
+        const name = `${frame.functionName || "anonymous"}:${frame.lineNumber}:${frame.columnNumber}`;
+        totals.set(name, (totals.get(name) ?? 0) + (cpu.timeDeltas?.[i] ?? 0));
+      });
+      cpuHotspots = [...totals]
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 25)
+        .map(([name, us]) => ({ name, ms: Math.round(us / 1000) }));
+    }
     samples.sort((a, b) => a - b);
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > innerWidth,
@@ -103,18 +123,20 @@ try {
       horizontalOverflow: overflow,
       saveReload: true,
       errors,
+      ...(profileCpu ? { cpuHotspots } : {}),
     });
     await context.close();
   }
   const report = {
     date: new Date().toISOString(),
+    cpuProfiling: profileCpu,
     browser: browser.version(),
     method:
       "Windows headless Chrome, local unthrottled network; 360 requestAnimationFrame intervals per profile. Mobile uses viewport/touch/DPR/CPU emulation on desktop hardware, NOT a physical handset or GPU benchmark. No long-session/thermal claim.",
     profiles: results,
   };
   fs.writeFileSync(
-    "docs/quality-review.json",
+    profileCpu ? "docs/cpu-profile.json" : "docs/quality-review.json",
     JSON.stringify(report, null, 2) + "\n",
   );
   console.log(JSON.stringify(report, null, 2));

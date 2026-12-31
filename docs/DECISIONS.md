@@ -1,3 +1,5 @@
+31 December mobile follow-up: profile before optimizing. Reduce render submission through static batching while preserving collision/interaction identities and annex culling. Simplify only Low lighting and cache reversible material variants; retain original assets and Medium/High PBR. Use p95 and slow-frame counts, not median alone, for target assessment.
+
 31 December - keep NPC simulation analytic/deterministic and route through the existing lane graph instead of introducing a navmesh dependency. Stable pool slot ownership prevents distance-order swaps from changing apparent resident identity. Use existing daily claims/bonds for dialogue and the accepted courier contract plus wage ledger ID for routine completion; no extra save flags or cloud migrations.
 
 30 December - derive skills from existing awarded progress instead of introducing another mutable XP ledger. This credits old saves exactly once by projection and keeps failed/replayed payouts from granting skills. Preserve prior rank/routine gates; add specialization as a separate qualified wage opportunity. Offline skills are gameplay progression, never server entitlement authority.

@@ -84,7 +84,7 @@ test("desktop real world courier, food, rent, persistence, cameras and collision
   await move(page, "d", 3000);
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Simpan progres" }).click();
-  await expect(page.getByRole("status")).toContainText("tersimpan");
+  await expect(page.locator(".toast")).toContainText("tersimpan");
   const saved = await page.evaluate(
     () =>
       new Promise<Record<string, unknown>>((resolve) => {

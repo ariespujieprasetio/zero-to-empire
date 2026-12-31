@@ -1,3 +1,7 @@
+# Latest mobile optimization - 31 December 2026
+
+CPU4x/Low observation: median rAF improved from 50.0 ms to 16.7 ms after spatial static batching and lighter diffuse materials; p95 remains 50.1 ms, 101/360 intervals exceed 33.34 ms. **Stable 30 FPS is not yet established.** These are sequential short desktop-emulation observations, not controlled A/B or handset benchmarks. Medium/High retain original PBR. Both profiles passed save/reload with no errors/overflow. Final-source desktop production offline smoke passes: boot-to-HUD 4,168 ms, median 16.7/p95 16.8 ms, no console errors. Raw evidence and full methodology: [mobile report](MOBILE_OPTIMIZATION_REPORT.md). Historical measurements below are superseded only by the explicitly identified new samples.
+
 # Phase 2 final measurement - 31 December 2026
 
 

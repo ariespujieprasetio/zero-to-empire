@@ -1,0 +1,249 @@
+{
+  "date": "2026-12-30T21:02:50.619Z",
+  "browser": "159.0.8154.113",
+  "method": "Windows headless Chrome, local unthrottled network; 360 requestAnimationFrame intervals per profile. Mobile uses viewport/touch/DPR/CPU emulation on desktop hardware, NOT a physical handset or GPU benchmark. No long-session/thermal claim.",
+  "profiles": [
+    {
+      "name": "desktop-high",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "quality": "high",
+      "mobile": false,
+      "cpu": 1,
+      "dpr": 1,
+      "createToHudMs": 2072,
+      "sampleFrames": 360,
+      "medianFrameMs": 16.699999999999818,
+      "p95FrameMs": 16.899999999999636,
+      "framesOver33ms": 0,
+      "horizontalOverflow": false,
+      "saveReload": true,
+      "errors": [],
+      "cpuHotspots": [
+        {
+          "name": "(idle):-1:-1",
+          "ms": 3325
+        },
+        {
+          "name": "(program):-1:-1",
+          "ms": 458
+        },
+        {
+          "name": "isInFrustum:669:662",
+          "ms": 114
+        },
+        {
+          "name": "render:662:159197",
+          "ms": 103
+        },
+        {
+          "name": "_evaluateActiveMeshes:142:322609",
+          "ms": 101
+        },
+        {
+          "name": "_getInstanceDataStorage:662:144395",
+          "ms": 91
+        },
+        {
+          "name": "updateUniform:142:217598",
+          "ms": 77
+        },
+        {
+          "name": "bindVertexArray:-1:-1",
+          "ms": 70
+        },
+        {
+          "name": "uniformMatrix4fv:-1:-1",
+          "ms": 56
+        },
+        {
+          "name": "bindForSubMesh:152:87296",
+          "ms": 55
+        },
+        {
+          "name": "getLOD:662:140033",
+          "ms": 53
+        },
+        {
+          "name": "drawElements:-1:-1",
+          "ms": 45
+        },
+        {
+          "name": "_getDrawWrapper:144:9594",
+          "ms": 41
+        },
+        {
+          "name": "_getInstancesRenderList:662:150963",
+          "ms": 41
+        },
+        {
+          "name": "_bindLight:152:122231",
+          "ms": 40
+        },
+        {
+          "name": "_setDefaultAutoExtendShadowProjectionMatrix:671:51291",
+          "ms": 39
+        },
+        {
+          "name": "isReady:662:142714",
+          "ms": 37
+        },
+        {
+          "name": "cR:144:32740",
+          "ms": 36
+        },
+        {
+          "name": "isReadyForSubMesh:152:70963",
+          "ms": 34
+        },
+        {
+          "name": "PainterSortCompare:135:14815",
+          "ms": 33
+        },
+        {
+          "name": "_RenderSorted:135:13774",
+          "ms": 32
+        },
+        {
+          "name": "_update:144:1385",
+          "ms": 30
+        },
+        {
+          "name": "get hasAZeroComponent:105:73596",
+          "ms": 26
+        },
+        {
+          "name": "_evaluateSubMesh:142:318948",
+          "ms": 25
+        },
+        {
+          "name": "needAlphaBlendingForMesh:144:55610",
+          "ms": 24
+        }
+      ]
+    },
+    {
+      "name": "mobile-low-cpu4",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "quality": "low",
+      "mobile": true,
+      "cpu": 4,
+      "dpr": 2,
+      "createToHudMs": 7835,
+      "sampleFrames": 360,
+      "medianFrameMs": 50.099999999998545,
+      "p95FrameMs": 66.89999999999782,
+      "framesOver33ms": 320,
+      "horizontalOverflow": false,
+      "saveReload": true,
+      "errors": [],
+      "cpuHotspots": [
+        {
+          "name": "(program):-1:-1",
+          "ms": 3483
+        },
+        {
+          "name": "render:662:159197",
+          "ms": 857
+        },
+        {
+          "name": "_evaluateActiveMeshes:142:322609",
+          "ms": 647
+        },
+        {
+          "name": "bindVertexArray:-1:-1",
+          "ms": 632
+        },
+        {
+          "name": "bindForSubMesh:152:87296",
+          "ms": 577
+        },
+        {
+          "name": "uniformMatrix4fv:-1:-1",
+          "ms": 576
+        },
+        {
+          "name": "updateUniform:142:217598",
+          "ms": 483
+        },
+        {
+          "name": "drawElements:-1:-1",
+          "ms": 386
+        },
+        {
+          "name": "_getInstancesRenderList:662:150963",
+          "ms": 360
+        },
+        {
+          "name": "_RenderSorted:135:13774",
+          "ms": 343
+        },
+        {
+          "name": "_getInstanceDataStorage:662:144395",
+          "ms": 342
+        },
+        {
+          "name": "bindUniformBuffer:124:1756",
+          "ms": 307
+        },
+        {
+          "name": "_getDrawWrapper:144:9594",
+          "ms": 304
+        },
+        {
+          "name": "cR:144:32740",
+          "ms": 280
+        },
+        {
+          "name": "isReadyForSubMesh:152:70963",
+          "ms": 256
+        },
+        {
+          "name": "_prepareDefines:152:79132",
+          "ms": 192
+        },
+        {
+          "name": "bindTexture:-1:-1",
+          "ms": 188
+        },
+        {
+          "name": "_evaluateSubMesh:142:318948",
+          "ms": 158
+        },
+        {
+          "name": "bindBufferBase:-1:-1",
+          "ms": 146
+        },
+        {
+          "name": "_isReadyForSubMesh:152:7875",
+          "ms": 143
+        },
+        {
+          "name": "isInFrustum:144:4170",
+          "ms": 140
+        },
+        {
+          "name": "needAlphaBlendingForMesh:144:55610",
+          "ms": 138
+        },
+        {
+          "name": "ER:144:42773",
+          "ms": 138
+        },
+        {
+          "name": "_bind:662:52102",
+          "ms": 135
+        },
+        {
+          "name": "mR:144:39579",
+          "ms": 135
+        }
+      ]
+    }
+  ]
+}

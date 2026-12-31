@@ -1,3 +1,7 @@
+# Current optimization checkpoint - 31 December 2026
+
+Phase 2 gameplay remains complete locally. Mobile optimization implemented: static batching, lighter Low shading, stable quality switching, isolated test caches and reliable repeated save confirmations. 82 tests and 19 browser scenarios pass. Median CPU4x rAF is now 16.7 ms, but p95 50.1 ms still misses a stable 30 FPS budget. Next: sustained slow-frame profiling and physical-handset validation; Phase 3 and deployment remain deferred. See [mobile report](MOBILE_OPTIMIZATION_REPORT.md). Older pending/completion statements below describe earlier checkpoints.
+
 # Current phase status - 31 December 2026
 
 Phase 2 functional scope is complete and its four Master Prompt gate groups pass local validation: five careers, scheduled residents, stable economy/time and duplicate-income prevention. 80 unit/integration tests and 18 browser scenarios pass. See [completion report](PHASE2_COMPLETION_REPORT.md). Phase 3 has not started. Next: review this checkpoint, prioritize mobile optimization (CPU4x median 50 ms), then plan Phase 3 only with authorization. Physical-handset/thermal/long-session, final art and live authenticated cloud evidence remain release gates. All earlier incomplete Phase 2 statements below are historical checkpoints.
