@@ -14,6 +14,7 @@ import { SkillProfile } from "./Skills";
 import { places } from "../game/world";
 import { Careers } from "./Careers";
 import { DistrictPanel } from "./District";
+import { Businesses } from "./Businesses";
 export function Phone({
   state,
   act,
@@ -55,7 +56,11 @@ export function Phone({
           </button>
         ))}
         <button onClick={settings}>{t("settings")}</button>
+        <button onClick={() => setApp("business")}>
+          {state.settings.language === "id" ? "Usaha" : "Businesses"}
+        </button>
       </nav>
+      {app === "business" && <Businesses state={state} changed={changed} />}
       {app === "home" && (
         <>
           <p>{t("phoneHelp")}</p>

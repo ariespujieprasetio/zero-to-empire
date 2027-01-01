@@ -1,3 +1,7 @@
+Phase 3 local functional gates complete, 1 January 2027: three distinct owner businesses, reconciled inventory/accounting, failure/recovery and 7/30/90-day simulations verified. 93 unit/integration tests, 22 browser tests, lint, typecheck, all production builds, offline/backend smoke and architecture audit pass. See docs/PHASE3_DEVELOPMENT_REPORT.md for evidence and limits. Phase 4 is not started; physical-device, live authenticated cloud and final art/release gates remain open. All earlier phase-status entries below are historical checkpoints.
+
+Current scope, 1 January 2027: user explicitly authorizes Phase 3 business/economy. See docs/PHASE3_CHECKLIST.md and docs/PHASE3_DEVELOPMENT_REPORT.md. Earlier no-Phase-3 statements below are historical. Preserve prior gameplay and v1 saves; no Phase 4, deployment or cloud mutation. Business funds must reconcile through balanced journals and paired wallet/equity transfers.
+
 # Mobile optimization final QA - 31 December 2026
 
 82 unit/integration tests and 19/19 full browser scenarios pass (4.0 minutes). Final lint/typecheck/build, architecture audit, backend smoke and production offline reload/Continue pass. Corrected a repeated-save notice timer bug and isolated Vite caches after a Windows EPERM optimizer-cache race. A new test was corrected to leave the pause menu before using the camera; no forced clicks/retries hide failures. Full evidence, intermediate failures and measurement limitations: [mobile report](MOBILE_OPTIMIZATION_REPORT.md). Earlier checkpoint counts below are historical.

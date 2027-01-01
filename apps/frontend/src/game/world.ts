@@ -2,6 +2,7 @@ import { PBRMaterial } from "@babylonjs/core/Materials/PBR/pbrMaterial";
 import { ShadowGenerator } from "@babylonjs/core/Lights/Shadows/shadowGenerator";
 import "@babylonjs/core/Lights/Shadows/shadowGeneratorSceneComponent";
 import { livingDistrict } from "./livingDistrict";
+import { businessWorld } from "./businessWorld";
 import { batchStaticMeshes } from "./staticBatch";
 import { materialQualitySwitcher } from "./materialQuality";
 import {
@@ -38,6 +39,7 @@ export class World {
   pace: Pace = "run";
   private shadows?: ShadowGenerator;
   private animateDistrict: (seconds: number) => void = () => {};
+  private animateBusinesses: () => void = () => {};
   keys = new Set<string>();
   joystick = { x: 0, y: 0 };
   yaw = 0;
@@ -97,6 +99,7 @@ export class World {
     sun.position.set(15, 25, -12);
     this.build();
     this.animateDistrict = livingDistrict(this.scene, this.state);
+    this.animateBusinesses = businessWorld(this.scene, this.state);
     const annexMeshes = new Set(
       this.annexVisuals.flatMap((group) => group.meshes),
     );
@@ -643,6 +646,7 @@ export class World {
       this.state.position = { x: p.x, z: p.z };
     }
     this.animateDistrict(this.state.seconds);
+    this.animateBusinesses();
     const target = this.player.position.add(new Vector3(0, 1.5, 0));
     const direction = new Vector3(
       Math.sin(this.yaw) * Math.cos(this.pitch),

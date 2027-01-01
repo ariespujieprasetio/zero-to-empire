@@ -14,6 +14,7 @@ import { load, save, restoreBackup } from "./persistence/save";
 import { CloudSession } from "./persistence/cloud";
 import { Phone } from "./ui/Phone";
 import { Careers } from "./ui/Careers";
+import { Businesses } from "./ui/Businesses";
 import { DistrictPanel, DistrictStatus } from "./ui/District";
 import { CloudPanel } from "./ui/CloudPanel";
 import { words, type Word } from "./ui/i18n";
@@ -731,6 +732,14 @@ function App() {
                     isOpen(near, state.seconds) &&
                     button("food", () => act("food"))}
                   {near === "park" && button("rest", () => act("rest"))}
+                  <Businesses
+                    state={state}
+                    venue={near}
+                    changed={() => {
+                      refresh((v) => v + 1);
+                      void persist();
+                    }}
+                  />
                   {near === "kos" &&
                     (state.rentedUntil > state.seconds
                       ? button("sleep", () => act("sleep"))

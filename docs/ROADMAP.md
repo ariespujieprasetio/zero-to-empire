@@ -1,3 +1,7 @@
+Phase 3 local functional gates complete, 1 January 2027: three distinct owner businesses, reconciled inventory/accounting, failure/recovery and 7/30/90-day simulations verified. 93 unit/integration tests, 22 browser tests, lint, typecheck, all production builds, offline/backend smoke and architecture audit pass. See docs/PHASE3_DEVELOPMENT_REPORT.md for evidence and limits. Phase 4 is not started; physical-device, live authenticated cloud and final art/release gates remain open. All earlier phase-status entries below are historical checkpoints.
+
+Current scope, 1 January 2027: user explicitly authorizes Phase 3 business/economy. See docs/PHASE3_CHECKLIST.md and docs/PHASE3_DEVELOPMENT_REPORT.md. Earlier no-Phase-3 statements below are historical. Preserve prior gameplay and v1 saves; no Phase 4, deployment or cloud mutation. Business funds must reconcile through balanced journals and paired wallet/equity transfers.
+
 # Current optimization checkpoint - 31 December 2026
 
 Phase 2 gameplay remains complete locally. Mobile optimization implemented: static batching, lighter Low shading, stable quality switching, isolated test caches and reliable repeated save confirmations. 82 tests and 19 browser scenarios pass. Median CPU4x rAF is now 16.7 ms, but p95 50.1 ms still misses a stable 30 FPS budget. Next: sustained slow-frame profiling and physical-handset validation; Phase 3 and deployment remain deferred. See [mobile report](MOBILE_OPTIMIZATION_REPORT.md). Older pending/completion statements below describe earlier checkpoints.

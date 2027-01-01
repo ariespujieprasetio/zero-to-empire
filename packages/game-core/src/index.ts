@@ -4,6 +4,8 @@ import { specialistQualified } from "./skills.js";
 export * from "./skills.js";
 export * from "./interviews.js";
 export * from "./navigation.js";
+export * from "./business.js";
+import { businessBusy } from "./business.js";
 export * from "./life.js";
 export * from "./sync.js";
 export * from "./careers.js";
@@ -101,6 +103,8 @@ export type Action =
   | "rest"
   | "sleep";
 export function command(s: GameState, action: Action): boolean {
+  if ((action === "apply" || action === "routineCourier") && businessBusy(s))
+    return false;
   switch (action) {
     case "routineCourier":
       if (

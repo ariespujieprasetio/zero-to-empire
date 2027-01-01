@@ -1,3 +1,7 @@
+Phase 3: shared/business.ts owns the optional v1 schema and journal invariants; game-core/business.ts owns atomic revision-checked commands and report projections; Businesses.tsx presents venue/phone operations; businessWorld.ts adds bounded original props excluded from static batching. No DOM/provider dependency enters core, no new backend requirement or cloud SQL migration. See PHASE3_DEVELOPMENT_REPORT.md for accounting and old-client compatibility limits.
+
+Current scope, 1 January 2027: user explicitly authorizes Phase 3 business/economy. See docs/PHASE3_CHECKLIST.md and docs/PHASE3_DEVELOPMENT_REPORT.md. Earlier no-Phase-3 statements below are historical. Preserve prior gameplay and v1 saves; no Phase 4, deployment or cloud mutation. Business funds must reconcile through balanced journals and paired wallet/equity transfers.
+
 Mobile renderer checkpoint: staticBatch.ts groups eligible opaque root meshes by material/spatial cell and preserves separate colliders/targets/animated effects. Annex visibility groups batch independently. materialQuality.ts caches Low diffuse variants and restores original PBR on Medium/High; no state/schema or game-core changes. Pointer-event auto-picking is disabled; explicit gameplay/camera rays remain. See MOBILE_OPTIMIZATION_REPORT.md.
 
 Vite optimizer caches are isolated for app/local-E2E/cloud-fixture-E2E through a whitelisted server-only ZTE_TEST_CACHE_SCOPE. Concurrent test servers no longer share the dependency-cache rename target; frontend environment allowlisting stays unchanged.

@@ -1,3 +1,9 @@
+# Phase 3 final sample - 1 January 2027
+
+Final build: desktop High median/p95 rAF 16.7/17.1 ms, boot 1,638 ms, 0/360 intervals above 33.34 ms. Mobile Low CPU4x median/p95 33.3/50.1 ms, boot 7,251 ms, 158/360 slow intervals. Fresh-game camera movement, headless Chrome on desktop hardware; not physical-phone, thermal or active-business-only measurements. Both profiles save/reload without errors or overflow. The mobile median is worse than the prior checkpoint sample; these are not controlled A/B results. Stable 30 FPS remains unverified. Business props now update enabled state only on business revision changes.
+
+Final production offline reload/Continue passes: boot 3,040 ms, median/p95 16.7/17.0 ms, no console errors. Main JS 2,035.63 kB / 542.47 kB gzip. See [Phase 3 report](PHASE3_DEVELOPMENT_REPORT.md), quality-review.json and production-smoke.json. Earlier measurements below are historical.
+
 # Latest mobile optimization - 31 December 2026
 
 CPU4x/Low observation: median rAF improved from 50.0 ms to 16.7 ms after spatial static batching and lighter diffuse materials; p95 remains 50.1 ms, 101/360 intervals exceed 33.34 ms. **Stable 30 FPS is not yet established.** These are sequential short desktop-emulation observations, not controlled A/B or handset benchmarks. Medium/High retain original PBR. Both profiles passed save/reload with no errors/overflow. Final-source desktop production offline smoke passes: boot-to-HUD 4,168 ms, median 16.7/p95 16.8 ms, no console errors. Raw evidence and full methodology: [mobile report](MOBILE_OPTIMIZATION_REPORT.md). Historical measurements below are superseded only by the explicitly identified new samples.

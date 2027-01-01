@@ -1,5 +1,7 @@
 import { z } from "zod";
 import { careersSchema } from "./careers.js";
+import { businessesSchema, validateBusiness } from "./business.js";
+export * from "./business.js";
 export { type Profession } from "./careers.js";
 export * from "./district.js";
 
@@ -20,6 +22,7 @@ export const stateSchema = z.object({
     .object({ skin: z.enum(["warm", "deep"]), hair: z.enum(["short", "long"]) })
     .optional(),
   careers: careersSchema.optional(),
+  businesses: businessesSchema.optional(),
   district: z
     .object({
       training: z.object({
@@ -126,6 +129,42 @@ export function validateSyncMeta(raw: unknown): SyncMeta {
 }
 export function validateSave(raw: unknown): GameState {
   const s = stateSchema.parse(raw);
+  const transfers = new Set<string>();
+  let activeBusinesses = 0;
+  for (const b of Object.values(s.businesses ?? {})) {
+    validateBusiness(b);
+    if (b.active) activeBusinesses++;
+    for (const j of b.journal) {
+      const equity = j.lines
+        .filter((l) => l.account === "equity")
+        .reduce((v, l) => v + l.amount, 0);
+      if (equity !== 0 || j.walletId) {
+        const wallet = s.ledger.find((l) => l.id === j.walletId);
+        if (
+          !wallet ||
+          transfers.has(wallet.id) ||
+          wallet.amount !== equity ||
+          wallet.reason !== (equity < 0 ? "business:fund" : "business:withdraw")
+        )
+          throw new Error("Invalid business transfer");
+        transfers.add(wallet.id);
+      }
+    }
+  }
+  if (
+    s.ledger.some(
+      (l) =>
+        ["business:fund", "business:withdraw"].includes(l.reason) &&
+        !transfers.has(l.id),
+    )
+  )
+    throw new Error("Unmatched business transfer");
+  if (
+    activeBusinesses > 1 ||
+    (activeBusinesses &&
+      (s.careers?.active || ["accepted", "carrying"].includes(s.job)))
+  )
+    throw new Error("Conflicting work");
   if (s.careers?.active) {
     const { active, employed, serial } = s.careers;
     if (

@@ -1,6 +1,7 @@
 import type { GameState, Profession } from "@zte/shared";
 import { advance, transact } from "./index.js";
 import { specialistQualified } from "./skills.js";
+import { businessBusy } from "./business.js";
 export type { Profession } from "@zte/shared";
 export const CAREERS = {
   barista: { venue: "coffee", x: -5, z: -3, opens: 6, closes: 22, wage: 45000 },
@@ -62,6 +63,7 @@ export function resign(s: GameState) {
   return true;
 }
 export function beginShift(s: GameState, job: Profession, automatic = false) {
+  if (businessBusy(s)) return false;
   const c = careerState(s);
   if (
     c.employed !== job ||
@@ -168,11 +170,11 @@ export function finishShift(s: GameState, shiftId: number) {
   const correct = a.automatic ? 2 : 3 - a.mistakes;
   const wage = Math.floor(
     (CAREERS[a.profession].wage *
-        (100 +
-          careerRank(s, a.profession) * 20 +
-          (specialistQualified(s, a.profession) ? 10 : 0)) *
+      (100 +
+        careerRank(s, a.profession) * 20 +
+        (specialistQualified(s, a.profession) ? 10 : 0)) *
       correct) /
-        300,
+      300,
   );
   // All fallible validation/payment occurs before progress/time mutation.
   if (!transact(s, `career-${a.id}`, wage, `career:${a.profession}`))
