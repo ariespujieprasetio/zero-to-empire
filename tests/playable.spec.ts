@@ -50,7 +50,7 @@ test("desktop real world courier, food, rent, persistence, cameras and collision
   await moveTo(page, "z", -3);
   await moveTo(page, "x", -3.4);
   await expect(page.locator(".interact")).toContainText("Kedai Sela");
-  await page.keyboard.press("e");
+  await page.keyboard.press("f");
   await page.getByRole("button", { name: "Lamar kurir", exact: true }).click();
   await page.getByRole("button", { name: "Ambil paket", exact: true }).click();
   await page.getByRole("button", { name: "Beli nasi" }).click();
@@ -64,7 +64,7 @@ test("desktop real world courier, food, rent, persistence, cameras and collision
   await moveTo(page, "x", 3.4);
   await moveTo(page, "z", 17);
   await expect(page.locator(".interact")).toContainText("Depot Ranting");
-  await page.keyboard.press("e");
+  await page.keyboard.press("f");
   await page.getByRole("button", { name: "Serahkan paket" }).click();
   await expect(page.getByTestId("balance")).toContainText("547.000");
   await expect(
@@ -76,7 +76,7 @@ test("desktop real world courier, food, rent, persistence, cameras and collision
   await page.keyboard.press("c");
   await moveTo(page, "z", -8);
   await expect(page.locator(".interact")).toContainText("Kos Teduh");
-  await page.keyboard.press("e");
+  await page.keyboard.press("f");
   await page.getByRole("button", { name: "Sewa 7 hari" }).click();
   await page.getByRole("button", { name: "Tidur 8 jam" }).click();
   await expect(page.getByTestId("balance")).toContainText("397.000");

@@ -11,7 +11,7 @@ test("park rest and sprint work in the physical district", async ({ page }) => {
     await page.keyboard.up("a");
   }
   await expect(page.locator(".interact")).toContainText("Taman Sore");
-  await page.keyboard.press("e");
+  await page.keyboard.press("f");
   await page.getByRole("button", { name: "Istirahat 30 menit" }).click();
   await page.getByRole("button", { name: "Tutup", exact: true }).click();
   await page.keyboard.press("Escape");

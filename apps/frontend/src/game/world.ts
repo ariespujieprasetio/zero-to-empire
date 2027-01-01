@@ -2,6 +2,7 @@ import { PBRMaterial } from "@babylonjs/core/Materials/PBR/pbrMaterial";
 import { ShadowGenerator } from "@babylonjs/core/Lights/Shadows/shadowGenerator";
 import "@babylonjs/core/Lights/Shadows/shadowGeneratorSceneComponent";
 import { livingDistrict } from "./livingDistrict";
+import { followHeading } from "./cameraFollow";
 import { businessWorld } from "./businessWorld";
 import { batchStaticMeshes } from "./staticBatch";
 import { materialQualitySwitcher } from "./materialQuality";
@@ -43,6 +44,8 @@ export class World {
   keys = new Set<string>();
   joystick = { x: 0, y: 0 };
   yaw = 0;
+  private movementYaw = 0;
+  private lookGrace = 0;
   pitch = 0.18;
   paused = true;
   disposed = false;
@@ -201,6 +204,8 @@ export class World {
       const dx = locked ? p.movementX : p.clientX - this.drag!.x;
       const dy = locked ? p.movementY : p.clientY - this.drag!.y;
       this.yaw += dx * 0.004 * state.settings.sensitivity;
+      this.movementYaw = this.yaw;
+      this.lookGrace = 1.5;
       this.pitch = Math.max(
         -0.6,
         Math.min(
@@ -605,6 +610,19 @@ export class World {
     const paused = this.paused || document.hidden;
     this.clock.update(rawDelta, paused, () => advance(this.state, 0.1));
     if (!paused) {
+      this.lookGrace = Math.max(0, this.lookGrace - dt);
+      const turn = Number(this.keys.has("e")) - Number(this.keys.has("q"));
+      if (turn) {
+        this.yaw += turn * 1.6 * dt * this.state.settings.sensitivity;
+        this.movementYaw = this.yaw;
+        this.lookGrace = 1.5;
+      }
+      const freeLook =
+        this.first ||
+        this.state.settings.cameraFollow === false ||
+        this.state.settings.reducedMotion ||
+        document.pointerLockElement === this.canvas;
+      if (freeLook) this.movementYaw = this.yaw;
       let x =
         (this.keys.has("d") ? 1 : 0) -
         (this.keys.has("a") ? 1 : 0) +
@@ -626,14 +644,33 @@ export class World {
       const speed = movementSpeed(this.state, pace) * dt;
       if (len > 0.05 && pace === "sprint" && this.state.energy >= 15)
         this.state.energy = Math.max(0, this.state.energy - dt * 0.8);
-      const dx = (x * Math.cos(this.yaw) + z * Math.sin(this.yaw)) * speed;
-      const dz = (z * Math.cos(this.yaw) - x * Math.sin(this.yaw)) * speed;
+      // Auto-follow must never feed its rotation back into the movement vector.
+      const dx =
+        (x * Math.cos(this.movementYaw) + z * Math.sin(this.movementYaw)) *
+        speed;
+      const dz =
+        (z * Math.cos(this.movementYaw) - x * Math.sin(this.movementYaw)) *
+        speed;
       const p = this.player.position;
+      const oldX = p.x,
+        oldZ = p.z;
       if (!this.blocked(p.x + dx, p.z)) p.x += dx;
       if (!this.blocked(p.x, p.z + dz)) p.z += dz;
       p.x = Math.max(-27, Math.min(27, p.x));
       p.z = Math.max(-27, Math.min(27, p.z));
       if (len > 0.05) this.player.rotation.y = Math.atan2(dx, dz);
+      if (
+        !freeLook &&
+        !this.drag &&
+        this.lookGrace === 0 &&
+        Math.hypot(p.x - oldX, p.z - oldZ) > 0.0001
+      ) {
+        this.yaw = followHeading(
+          this.yaw,
+          Math.atan2(p.x - oldX, p.z - oldZ),
+          dt,
+        );
+      }
       this.gait += dt * 9;
       this.limbs.forEach((limb, i) => {
         limb.rotation.x =

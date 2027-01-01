@@ -125,7 +125,7 @@ function App() {
       if (k === "escape" && started) setScreen((s) => (s ? "" : "pause"));
       if (k === "c" && currentScreen.current === "")
         world.current?.toggleCamera();
-      if (k === "e" && near && currentScreen.current === "")
+      if (k === "f" && near && currentScreen.current === "")
         setScreen("interaction");
     };
     window.addEventListener("keydown", key);
@@ -308,6 +308,17 @@ function App() {
           }}
         />
       </label>
+      <label>
+        {t("cameraFollow")}
+        <input
+          type="checkbox"
+          checked={state.settings.cameraFollow !== false}
+          onChange={(e) => {
+            state.settings.cameraFollow = e.target.checked;
+            refresh((v) => v + 1);
+          }}
+        />
+      </label>
       {(["invert", "reducedMotion"] as const).map((key) => (
         <label key={key}>
           {t(key === "invert" ? "invert" : "motion")}
@@ -329,7 +340,9 @@ function App() {
           onChange={(e) => {
             if (
               /^[a-z]$/i.test(e.target.value) &&
-              !["a", "s", "d", "e", "c"].includes(e.target.value.toLowerCase())
+              !["a", "s", "d", "e", "c", "q", "f"].includes(
+                e.target.value.toLowerCase(),
+              )
             )
               state.settings.forward = e.target.value.toLowerCase();
             refresh((v) => v + 1);
@@ -337,6 +350,7 @@ function App() {
         />
       </label>
       <p className="muted">{t("controls")}</p>
+      <p className="muted">{t("cameraHelp")}</p>
     </>
   );
   return (
@@ -445,7 +459,7 @@ function App() {
                   className="interact"
                   onClick={() => setScreen("interaction")}
                 >
-                  E · {t("interact")} · {t(near)}
+                  F · {t("interact")} · {t(near)}
                 </button>
               )}
               <div

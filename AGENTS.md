@@ -1,3 +1,5 @@
+Keyboard comfort update, 1 January 2027: third-person auto-follow, Q/E camera rotation, F interaction and saved follow preference. Drag/touch/mouse-lock preserved; reduced motion disables auto-follow. See docs/CONTROLS_REVIEW.md. No Phase 4 work.
+
 Current scope, 1 January 2027: user explicitly authorizes Phase 3 business/economy. See docs/PHASE3_CHECKLIST.md and docs/PHASE3_DEVELOPMENT_REPORT.md. Earlier no-Phase-3 statements below are historical. Preserve prior gameplay and v1 saves; no Phase 4, deployment or cloud mutation. Business funds must reconcile through balanced journals and paired wallet/equity transfers.
 
 Current scope, 31 December 2026: user authorizes mobile optimization before Phase 3. See docs/MOBILE_OPTIMIZATION_REPORT.md. Preserve static-batching exclusions (colliders, interaction metadata, animated/transparent effects), independent annex visibility and reversible Low diffuse / Medium-High PBR materials. Do not claim stable 30 FPS from median alone. No Phase 3 or deployment.

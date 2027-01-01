@@ -97,6 +97,8 @@ export const words = {
     pause: "Jeda",
     phone: "Ponsel",
     camera: "Kamera",
+    cameraFollow: "Kamera mengikuti arah berjalan",
+    cameraHelp: "Kamera otomatis mengikuti gerak. Drag untuk melihat sekitar; Q/E atau drag mengubah acuan arah berjalan. Kurangi gerakan menonaktifkan kamera otomatis. Mode kunci mouse tersedia di menu jeda; Esc melepasnya.",
     interact: "Interaksi",
     save: "Simpan progres",
     export: "Ekspor save",
@@ -134,7 +136,7 @@ export const words = {
     objectiveDone: "Upah diterima. Beli makanan atau sewa tempat beristirahat.",
     pausedJob: "Tugas dijeda. Lanjutkan lewat ponsel.",
     controls:
-      "WASD jalan · drag/mouse lihat · E interaksi · C kamera · Tab ponsel · Esc jeda",
+      "WASD jalan · Q/E putar · F interaksi · C kamera · Tab ponsel · Esc jeda",
     tutorial:
       "Selamat datang. Ikuti penanda di jalan. Pengantaran tidak memiliki batas waktu; kamu boleh menjelajah.",
     skip: "Sembunyikan panduan",
@@ -269,6 +271,8 @@ export const words = {
     pause: "Pause",
     phone: "Phone",
     camera: "Camera",
+    cameraFollow: "Camera follows walking direction",
+    cameraHelp: "Camera follows movement automatically. Drag to look around; Q/E or dragging changes the movement reference. Reduced motion disables auto-follow. Mouse lock is available in the pause menu; Esc releases it.",
     interact: "Interact",
     save: "Save progress",
     export: "Export save",
@@ -306,7 +310,7 @@ export const words = {
     objectiveDone: "Wages received. Buy food or rent a place to rest.",
     pausedJob: "Job paused. Resume from your phone.",
     controls:
-      "WASD move · drag/mouse look · E interact · C camera · Tab phone · Esc pause",
+      "WASD move · Q/E turn · F interact · C camera · Tab phone · Esc pause",
     tutorial:
       "Welcome. Follow the street markers. Deliveries have no time limit; take time to explore.",
     skip: "Hide guide",

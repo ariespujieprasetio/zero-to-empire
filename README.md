@@ -1,3 +1,5 @@
+Keyboard comfort update, 1 January 2027: third-person auto-follow, Q/E camera rotation, F interaction and saved follow preference. Drag/touch/mouse-lock preserved; reduced motion disables auto-follow. See docs/CONTROLS_REVIEW.md. No Phase 4 work.
+
 Phase 3 local functional gates complete, 1 January 2027: three distinct owner businesses, reconciled inventory/accounting, failure/recovery and 7/30/90-day simulations verified. 93 unit/integration tests, 22 browser tests, lint, typecheck, all production builds, offline/backend smoke and architecture audit pass. See docs/PHASE3_DEVELOPMENT_REPORT.md for evidence and limits. Phase 4 is not started; physical-device, live authenticated cloud and final art/release gates remain open. All earlier phase-status entries below are historical checkpoints.
 
 Current scope, 1 January 2027: user explicitly authorizes Phase 3 business/economy. See docs/PHASE3_CHECKLIST.md and docs/PHASE3_DEVELOPMENT_REPORT.md. Earlier no-Phase-3 statements below are historical. Preserve prior gameplay and v1 saves; no Phase 4, deployment or cloud mutation. Business funds must reconcile through balanced journals and paired wallet/equity transfers.
@@ -29,7 +31,7 @@ pnpm dev
 
 Open http://127.0.0.1:5173. Optional Nest backend: pnpm dev:backend; both apps: pnpm dev:all. Single-player and frontend Supabase saves do not require Nest to run.
 
-WASD move, Ctrl walk, Shift sprint, drag mouse look, E interact, C camera, Tab phone, Esc pause. Touch controls and pace toggle are available. Courier wages are fictional Rp65,000 per physical delivery; starting wallet Rp500,000.
+WASD move, Ctrl walk, Shift sprint, Q/E rotate camera, optional drag mouse look, F interact, C camera, Tab phone, Esc pause. Touch controls and pace toggle are available. Courier wages are fictional Rp65,000 per physical delivery; starting wallet Rp500,000.
 
 ## Saves and accounts
 

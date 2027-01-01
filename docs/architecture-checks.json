@@ -1,5 +1,5 @@
 {
-  "date": "2027-01-01T07:17:23.716Z",
+  "date": "2027-01-01T11:57:28.876Z",
   "workspaces": [
     "@zte/frontend",
     "@zte/backend",
@@ -7,8 +7,8 @@
     "@zte/game-core",
     "@zte/database"
   ],
-  "importsChecked": 200,
-  "filesScannedForCredentialPatterns": 294,
+  "importsChecked": 204,
+  "filesScannedForCredentialPatterns": 298,
   "environmentFilesPresent": [
     "apps/backend/.env",
     "apps/frontend/.env"

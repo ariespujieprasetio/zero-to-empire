@@ -73,6 +73,7 @@ export const stateSchema = z.object({
     sensitivity: z.number().min(0.2).max(3),
     invert: z.boolean(),
     reducedMotion: z.boolean(),
+    cameraFollow: z.boolean().optional(),
     forward: z.string().length(1),
   }),
 });
@@ -129,6 +130,9 @@ export function validateSyncMeta(raw: unknown): SyncMeta {
 }
 export function validateSave(raw: unknown): GameState {
   const s = stateSchema.parse(raw);
+  // Earlier saves could assign Q/F to forward; these now have dedicated actions.
+  if (["q", "e", "f"].includes(s.settings.forward.toLowerCase()))
+    s.settings.forward = "w";
   const transfers = new Set<string>();
   let activeBusinesses = 0;
   for (const b of Object.values(s.businesses ?? {})) {
