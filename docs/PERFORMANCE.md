@@ -1,3 +1,9 @@
+# Phase 4 final sample - 2 January 2027
+
+Production offline reload/Continue passes (boot 3,591 ms; median/p95 frame interval 16.7/17.0 ms; no console errors). Final short performance sample: desktop High boot 1,380 ms, median/p95 16.7/17.0 ms, 0/360 intervals above 33.34 ms; mobile Low CPU4x boot 7,040 ms, median/p95 33.4/50.1 ms, 229/360 slow intervals. Both profiles save/reload successfully without runtime errors or horizontal overflow. Mobile is desktop CPU/touch emulation, not a physical handset. This fresh-game camera sample does not benchmark active harbour driving or long-session thermal behaviour. Stable mobile 30 FPS remains unverified. Main JS is 2,061.07 kB / 551.27 kB gzip.
+
+The prior checkpoint reported 158/360 slow mobile intervals; the current sample has 229/360. These short sequential samples are not controlled A/B evidence, but mobile frame pacing remains a priority for Phase 5. Raw measurements: quality-review.json and production-smoke.json. See [Phase 4 report](PHASE4_DEVELOPMENT_REPORT.md). Historical measurements follow.
+
 # Phase 3 final sample - 1 January 2027
 
 Final build: desktop High median/p95 rAF 16.7/17.1 ms, boot 1,638 ms, 0/360 intervals above 33.34 ms. Mobile Low CPU4x median/p95 33.3/50.1 ms, boot 7,251 ms, 158/360 slow intervals. Fresh-game camera movement, headless Chrome on desktop hardware; not physical-phone, thermal or active-business-only measurements. Both profiles save/reload without errors or overflow. The mobile median is worse than the prior checkpoint sample; these are not controlled A/B results. Stable 30 FPS remains unverified. Business props now update enabled state only on business revision changes.

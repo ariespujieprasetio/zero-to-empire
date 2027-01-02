@@ -36,6 +36,7 @@ export const RESIDENTS = [
 ].map((name, index) => ({
   id: `resident-${index}`,
   name,
+  age: 24 + (index % 20),
   shift: index % 3,
   personality: ["careful", "curious", "friendly"][index % 3],
 }));
@@ -126,6 +127,7 @@ function available(s: GameState, venue: Venue) {
     h = (s.seconds % 3600) / 150;
   return (
     !s.careers?.active &&
+    !s.progression?.driving &&
     Math.hypot(s.position.x - d.x, s.position.z - d.z) <= 2.8 &&
     h >= d.hours[0] &&
     h < d.hours[1]

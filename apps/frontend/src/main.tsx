@@ -15,6 +15,8 @@ import { CloudSession } from "./persistence/cloud";
 import { Phone } from "./ui/Phone";
 import { Careers } from "./ui/Careers";
 import { Businesses } from "./ui/Businesses";
+import { ProgressionPanel } from "./ui/Progression";
+import { progression, isDriving } from "@zte/game-core";
 import { DistrictPanel, DistrictStatus } from "./ui/District";
 import { CloudPanel } from "./ui/CloudPanel";
 import { words, type Word } from "./ui/i18n";
@@ -125,8 +127,10 @@ function App() {
       if (k === "escape" && started) setScreen((s) => (s ? "" : "pause"));
       if (k === "c" && currentScreen.current === "")
         world.current?.toggleCamera();
-      if (k === "f" && near && currentScreen.current === "")
-        setScreen("interaction");
+      if (k === "f" && currentScreen.current === "")
+        setScreen(
+          isDriving(stateRef.current) || !near ? "life" : "interaction",
+        );
     };
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
@@ -361,7 +365,13 @@ function App() {
         <>
           <header className="hud">
             <div>
-              <small>{t("district")}</small>
+              <small>
+                {progression(state).region === "town"
+                  ? t("district")
+                  : progression(state).region === "harbor"
+                    ? "TELUK RANTING"
+                    : "RUMAH / HOME"}
+              </small>
               <strong>
                 {t("day")} {Math.floor(state.seconds / 3600) + 1}{" "}
                 <span>
@@ -385,9 +395,38 @@ function App() {
             </div>
           </header>
           <aside className="objective">
-            <small>01 / NUSANTARA CITY</small>
-            <p>{t(objective)}</p>
-            {state.tutorial && (
+            {state.progression?.driving && (
+              <p data-testid="driving-status">
+                {state.progression.driving} ·{" "}
+                {state.settings.language === "id" ? "Bahan bakar" : "Fuel"}{" "}
+                {state.progression.vehicles[
+                  state.progression.driving
+                ]!.fuel.toFixed(0)}
+                % · F /{" "}
+                {state.settings.language === "id"
+                  ? "Kehidupan untuk turun"
+                  : "Life to dismount"}
+              </p>
+            )}
+            <small>
+              {progression(state).region === "town"
+                ? "01 / NUSANTARA CITY"
+                : progression(state).region === "harbor"
+                  ? "02 / TELUK RANTING"
+                  : "RUMAH / HOME"}
+            </small>
+            <p>
+              {progression(state).region === "town"
+                ? t(objective)
+                : progression(state).region === "harbor"
+                  ? state.settings.language === "id"
+                    ? "Dermaga (70,-10): pulang gratis melalui Kehidupan. Apartemen (76,-3)."
+                    : "Dock (70,-10): return free through Life. Apartment (76,-3)."
+                  : state.settings.language === "id"
+                    ? "F / Kehidupan: istirahat, keluarga, dan keluar rumah."
+                    : "F / Life: rest, family time and exit home."}
+            </p>
+            {state.tutorial && progression(state).region === "town" && (
               <>
                 <p className="muted">{t("tutorial")}</p>
                 {button("skip", () => {
@@ -407,21 +446,22 @@ function App() {
           </div>
           <div className="minimap" aria-label={t("map")}>
             <div className="map-road" />
-            {Object.entries(places).map(([id, p]) => (
-              <i
-                key={id}
-                style={{
-                  left: `${50 + p.x * 2}%`,
-                  bottom: `${50 + p.z * 1.3}%`,
-                }}
-                title={t(id as Place)}
-              >
-                {id === "coffee" ? "☕" : id === "kos" ? "⌂" : "▣"}
-              </i>
-            ))}
+            {progression(state).region === "town" &&
+              Object.entries(places).map(([id, p]) => (
+                <i
+                  key={id}
+                  style={{
+                    left: `${50 + p.x * 2}%`,
+                    bottom: `${50 + p.z * 1.3}%`,
+                  }}
+                  title={t(id as Place)}
+                >
+                  {id === "coffee" ? "☕" : id === "kos" ? "⌂" : "▣"}
+                </i>
+              ))}
             <b
               style={{
-                left: `${50 + state.position.x * 2}%`,
+                left: `${50 + (state.position.x - (progression(state).region === "harbor" ? 70 : progression(state).region === "home" ? 140 : 0)) * 2}%`,
                 bottom: `${50 + state.position.z * 1.3}%`,
               }}
             >
@@ -430,6 +470,9 @@ function App() {
             <small>N ↑</small>
           </div>
           <nav className="toolbar">
+            <button onClick={() => setScreen("life")}>
+              {state.settings.language === "id" ? "Kehidupan" : "Life"}
+            </button>
             {button("phone", () => setScreen("phone"))}
             {button("camera", () => {
               world.current?.toggleCamera();
@@ -454,7 +497,7 @@ function App() {
           {!screen && (
             <>
               <div className="crosshair">·</div>
-              {near && (
+              {near && !isDriving(state) && (
                 <button
                   className="interact"
                   onClick={() => setScreen("interaction")}
@@ -695,12 +738,26 @@ function App() {
                   {button("back", () => setScreen(started ? "pause" : "main"))}
                 </>
               )}
+              {screen === "life" && (
+                <>
+                  <ProgressionPanel
+                    state={state}
+                    changed={() => {
+                      world.current?.syncPosition();
+                      refresh((v) => v + 1);
+                      void persist();
+                    }}
+                  />
+                  {button("close", () => setScreen(""), "primary")}
+                </>
+              )}
               {screen === "phone" && (
                 <>
                   <Phone
                     state={state}
                     act={act}
                     changed={() => {
+                      world.current?.syncPosition();
                       refresh((v) => v + 1);
                       void persist();
                     }}
@@ -713,6 +770,21 @@ function App() {
                 <>
                   <small>{t("district")}</small>
                   <h2>{t(near)}</h2>
+                  <details>
+                    <summary>
+                      {state.settings.language === "id"
+                        ? "Properti, hubungan & kendaraan"
+                        : "Property, relationships & vehicles"}
+                    </summary>
+                    <ProgressionPanel
+                      state={state}
+                      changed={() => {
+                        world.current?.syncPosition();
+                        refresh((v) => v + 1);
+                        void persist();
+                      }}
+                    />
+                  </details>
                   {!isOpen(near, state.seconds) && <p>{t("closedHelp")}</p>}
                   {near === "coffee" && isOpen(near, state.seconds) && (
                     <>

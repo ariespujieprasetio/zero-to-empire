@@ -1,3 +1,9 @@
+Phase 4 local functional checkpoint complete, 2 January 2027: social/household, enterable owned homes, five drivable vehicle types and Teluk Ranting exploration implemented. Verification: 108 unit/integration tests, 29 browser scenarios plus five affected scenarios rerun after final visual fixes, lint, typecheck, five workspace builds, architecture/backend and production offline smoke pass. See docs/PHASE4_DEVELOPMENT_REPORT.md. Physical-device, live authenticated cloud and final-art release gates remain open. Phase 5 has not started; Vercel remains postponed. Earlier scope/status entries below are historical.
+
+Active scope, 2 January 2027: user postpones Vercel deployment and explicitly authorizes Phase 4. Preserve uncommitted deployment preparation without publishing. Implement social/household/property/vehicle/district progression and validate existing gameplay. No Phase 5, cloud mutations or deployment. See docs/PHASE4_CHECKLIST.md.
+
+Vercel test deployment authorized, 1 January 2027. Root vercel.json builds only @zte/frontend and its workspace dependencies, output apps/frontend/dist. Keep Vercel Root Directory at repository root. Deployment access is pending CLI login; no live URL or remote upload is claimed. See docs/VERCEL_DEPLOYMENT.md. Earlier no-deployment entries describe previous scopes; Phase 4 remains deferred.
+
 Keyboard comfort update, 1 January 2027: third-person auto-follow, Q/E camera rotation, F interaction and saved follow preference. Drag/touch/mouse-lock preserved; reduced motion disables auto-follow. See docs/CONTROLS_REVIEW.md. No Phase 4 work.
 
 Current scope, 1 January 2027: user explicitly authorizes Phase 3 business/economy. See docs/PHASE3_CHECKLIST.md and docs/PHASE3_DEVELOPMENT_REPORT.md. Earlier no-Phase-3 statements below are historical. Preserve prior gameplay and v1 saves; no Phase 4, deployment or cloud mutation. Business funds must reconcile through balanced journals and paired wallet/equity transfers.

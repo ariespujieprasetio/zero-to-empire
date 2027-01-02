@@ -1,3 +1,9 @@
+Phase 4 local functional checkpoint complete, 2 January 2027: social/household, enterable owned homes, five drivable vehicle types and Teluk Ranting exploration implemented. Verification: 108 unit/integration tests, 29 browser scenarios plus five affected scenarios rerun after final visual fixes, lint, typecheck, five workspace builds, architecture/backend and production offline smoke pass. See docs/PHASE4_DEVELOPMENT_REPORT.md. Physical-device, live authenticated cloud and final-art release gates remain open. Phase 5 has not started; Vercel remains postponed. Earlier scope/status entries below are historical.
+
+Active scope, 2 January 2027: user postpones Vercel deployment and explicitly authorizes Phase 4. Preserve uncommitted deployment preparation without publishing. Implement social/household/property/vehicle/district progression and validate existing gameplay. No Phase 5, cloud mutations or deployment. See docs/PHASE4_CHECKLIST.md.
+
+Vercel test deployment authorized, 1 January 2027. Root vercel.json builds only @zte/frontend and its workspace dependencies, output apps/frontend/dist. Keep Vercel Root Directory at repository root. Deployment access is pending CLI login; no live URL or remote upload is claimed. See docs/VERCEL_DEPLOYMENT.md. Earlier no-deployment entries describe previous scopes; Phase 4 remains deferred.
+
 Keyboard comfort update, 1 January 2027: third-person auto-follow, Q/E camera rotation, F interaction and saved follow preference. Drag/touch/mouse-lock preserved; reduced motion disables auto-follow. See docs/CONTROLS_REVIEW.md. No Phase 4 work.
 
 Phase 3 local functional gates complete, 1 January 2027: three distinct owner businesses, reconciled inventory/accounting, failure/recovery and 7/30/90-day simulations verified. 93 unit/integration tests, 22 browser tests, lint, typecheck, all production builds, offline/backend smoke and architecture audit pass. See docs/PHASE3_DEVELOPMENT_REPORT.md for evidence and limits. Phase 4 is not started; physical-device, live authenticated cloud and final art/release gates remain open. All earlier phase-status entries below are historical checkpoints.
@@ -37,7 +43,7 @@ Current scope: progress/quality review and stability fixes only. No Phase 2 star
 - [ ] Device sign-off: physical handset/GPU/thermal/long-session and Safari/Firefox QA.
 - [ ] Phase 2: five complete careers, 30 scheduled NPCs, 15 meaningful destinations, stable time/economy and no duplicate wages.
 - [ ] Phase 3: distinct coffee shop/minimarket/laundry operations, stock/cost/revenue consistency and 7/30/90-day recovery scenarios.
-- [ ] Phase 4: social/household/property/vehicle/district progression and regression gates.
+- [x] Phase 4: local social/household/property/vehicle/district progression and regression gates; release limits in PHASE4_DEVELOPMENT_REPORT.md.
 - [ ] Phase 5: legitimate production art, animation/lighting/audio/accessibility and measured desktop/physical-mobile budgets.
 - [ ] Phase 6: release checklist, privacy/rights/support/playtest, rollback and approved deployment.
 - [ ] Phase 7: separate multiplayer evaluation proposal and authorization.

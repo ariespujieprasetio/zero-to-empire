@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { careersSchema } from "./careers.js";
 import { businessesSchema, validateBusiness } from "./business.js";
+import { progressionSchema } from "./progression.js";
+export * from "./progression.js";
 export * from "./business.js";
 export { type Profession } from "./careers.js";
 export * from "./district.js";
@@ -23,6 +25,7 @@ export const stateSchema = z.object({
     .optional(),
   careers: careersSchema.optional(),
   businesses: businessesSchema.optional(),
+  progression: progressionSchema.optional(),
   district: z
     .object({
       training: z.object({
@@ -63,7 +66,7 @@ export const stateSchema = z.object({
   deliveries: z.number().int().min(0),
   xp: z.number().int().min(0),
   position: z.object({
-    x: z.number().min(-28).max(28),
+    x: z.number().min(-28).max(160),
     z: z.number().min(-28).max(28),
   }),
   tutorial: z.boolean(),
@@ -130,6 +133,49 @@ export function validateSyncMeta(raw: unknown): SyncMeta {
 }
 export function validateSave(raw: unknown): GameState {
   const s = stateSchema.parse(raw);
+  const p = s.progression;
+  const region = p?.region ?? "town";
+  const bounds =
+    region === "town"
+      ? [-28, 28, 28]
+      : region === "harbor"
+        ? [43, 97, 27]
+        : [134, 146, 6];
+  if (
+    s.position.x < bounds[0] ||
+    s.position.x > bounds[1] ||
+    Math.abs(s.position.z) > bounds[2]
+  )
+    throw new Error("Position outside district");
+  if (p) {
+    if (
+      (p.region === "home") !== (p.interior !== null) ||
+      (p.interior && !p.homes[p.interior])
+    )
+      throw new Error("Invalid home access");
+    if (p.region === "harbor" && !p.visitedHarbor)
+      throw new Error("Invalid district unlock");
+    if (p.driving) {
+      const v = p.vehicles[p.driving];
+      if (
+        !v ||
+        v.region !== p.region ||
+        Math.hypot(v.x - s.position.x, v.z - s.position.z) > 0.01 ||
+        s.careers?.active ||
+        Object.values(s.businesses ?? {}).some((b) => b.active)
+      )
+        throw new Error("Invalid driving state");
+    }
+    for (const v of Object.values(p.vehicles))
+      if (v.region === "town" ? Math.abs(v.x) > 28 : v.x < 43 || v.x > 97)
+        throw new Error("Invalid parked vehicle");
+    if (
+      p.partner &&
+      (p.partner.married !== p.partner.marriedDay >= 0 ||
+        p.partner.since > Math.floor(s.seconds / 3600))
+    )
+      throw new Error("Invalid relationship");
+  }
   // Earlier saves could assign Q/F to forward; these now have dedicated actions.
   if (["q", "e", "f"].includes(s.settings.forward.toLowerCase()))
     s.settings.forward = "w";

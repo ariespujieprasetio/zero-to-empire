@@ -4,6 +4,7 @@ import { specialistQualified } from "./skills.js";
 export * from "./skills.js";
 export * from "./interviews.js";
 export * from "./navigation.js";
+export * from "./progression.js";
 export * from "./business.js";
 import { businessBusy } from "./business.js";
 export * from "./life.js";
@@ -103,6 +104,14 @@ export type Action =
   | "rest"
   | "sleep";
 export function command(s: GameState, action: Action): boolean {
+  if (s.progression?.driving && action !== "eat" && action !== "pauseJob")
+    return false;
+  if (
+    s.progression &&
+    s.progression.region !== "town" &&
+    !["eat", "rest", "pauseJob"].includes(action)
+  )
+    return false;
   if ((action === "apply" || action === "routineCourier") && businessBusy(s))
     return false;
   switch (action) {

@@ -15,6 +15,8 @@ import { places } from "../game/world";
 import { Careers } from "./Careers";
 import { DistrictPanel } from "./District";
 import { Businesses } from "./Businesses";
+import { ProgressionPanel } from "./Progression";
+import { progression } from "@zte/game-core";
 export function Phone({
   state,
   act,
@@ -60,6 +62,12 @@ export function Phone({
           {state.settings.language === "id" ? "Usaha" : "Businesses"}
         </button>
       </nav>
+      <button onClick={() => setApp("life")}>
+        {state.settings.language === "id"
+          ? "Kehidupan & perjalanan"
+          : "Life & travel"}
+      </button>
+      {app === "life" && <ProgressionPanel state={state} changed={changed} />}
       {app === "business" && <Businesses state={state} changed={changed} />}
       {app === "home" && (
         <>
@@ -215,7 +223,27 @@ export function Phone({
           </ul>
         </>
       )}
-      {app === "map" && (
+      {app === "map" && progression(state).region !== "town" && (
+        <>
+          <h3>
+            {progression(state).region === "harbor"
+              ? "Teluk Ranting"
+              : state.settings.language === "id"
+                ? "Interior rumah"
+                : "Home interior"}
+          </h3>
+          <p>
+            {state.settings.language === "id" ? "Posisi" : "Position"}:{" "}
+            {state.position.x.toFixed(1)}, {state.position.z.toFixed(1)}
+          </p>
+          <p>
+            {progression(state).region === "harbor"
+              ? "Feri / Ferry (70, -10) · Apartemen / Apartment (76, -3) · Promenade (76, 12)"
+              : "F · Kehidupan / Life → Keluar rumah / Exit home"}
+          </p>
+        </>
+      )}
+      {app === "map" && progression(state).region === "town" && (
         <>
           <h3>{t("map")}</h3>
           <svg

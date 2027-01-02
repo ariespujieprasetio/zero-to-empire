@@ -1,3 +1,5 @@
+Phase 4 implementation, 2 January 2027: optional progression schema now covers adult relationships/households, two properties with enterable interiors, five drivable vehicle types, a compact harbour district and derived milestones. Core actions remain atomic and revision-checked; existing economy and saves are preserved. See docs/PHASE4_DEVELOPMENT_REPORT.md for scope, evidence and limits. Deployment remains postponed; no Phase 5 work.
+
 Keyboard comfort update, 1 January 2027: third-person auto-follow, Q/E camera rotation, F interaction and saved follow preference. Drag/touch/mouse-lock preserved; reduced motion disables auto-follow. See docs/CONTROLS_REVIEW.md. No Phase 4 work.
 
 Phase 3: shared/business.ts owns the optional v1 schema and journal invariants; game-core/business.ts owns atomic revision-checked commands and report projections; Businesses.tsx presents venue/phone operations; businessWorld.ts adds bounded original props excluded from static batching. No DOM/provider dependency enters core, no new backend requirement or cloud SQL migration. See PHASE3_DEVELOPMENT_REPORT.md for accounting and old-client compatibility limits.

@@ -2,6 +2,14 @@ import { PBRMaterial } from "@babylonjs/core/Materials/PBR/pbrMaterial";
 import { ShadowGenerator } from "@babylonjs/core/Lights/Shadows/shadowGenerator";
 import "@babylonjs/core/Lights/Shadows/shadowGeneratorSceneComponent";
 import { livingDistrict } from "./livingDistrict";
+import { buildLifeDistrict, lifeVehicles } from "./lifeWorld";
+import {
+  driveVehicle,
+  isDriving,
+  regionBounds,
+  progressionCommand,
+  progression,
+} from "@zte/game-core";
 import { followHeading } from "./cameraFollow";
 import { businessWorld } from "./businessWorld";
 import { batchStaticMeshes } from "./staticBatch";
@@ -41,6 +49,7 @@ export class World {
   private shadows?: ShadowGenerator;
   private animateDistrict: (seconds: number) => void = () => {};
   private animateBusinesses: () => void = () => {};
+  private lifeScene?: ReturnType<typeof lifeVehicles>;
   keys = new Set<string>();
   joystick = { x: 0, y: 0 };
   yaw = 0;
@@ -101,6 +110,8 @@ export class World {
     this.camera.inputs.clear();
     sun.position.set(15, 25, -12);
     this.build();
+    buildLifeDistrict(this.box.bind(this), this.sign.bind(this));
+    this.lifeScene = lifeVehicles(this.scene, this.state);
     this.animateDistrict = livingDistrict(this.scene, this.state);
     this.animateBusinesses = businessWorld(this.scene, this.state);
     const annexMeshes = new Set(
@@ -557,8 +568,10 @@ export class World {
     if (value && document.pointerLockElement) void document.exitPointerLock();
   }
   recoverPosition() {
-    this.player.position.set(0, 0, -10);
-    this.state.position = { x: 0, z: -10 };
+    progressionCommand(this.state, progression(this.state).revision, {
+      type: "recover",
+    });
+    this.player.position.set(this.state.position.x, 0, this.state.position.z);
     this.clearInput();
   }
   applyQuality() {
@@ -579,11 +592,14 @@ export class World {
     this.first = !this.first;
     this.player.setEnabled(!this.first);
   }
-  private blocked(x: number, z: number) {
-    return this.solids.some(
-      (b) =>
-        Math.abs(x - b.x) < b.w / 2 + 0.32 &&
-        Math.abs(z - b.z) < b.d / 2 + 0.32,
+  private blocked(x: number, z: number, radius = 0.32) {
+    return (
+      !!this.lifeScene?.blocked(x, z, radius) ||
+      this.solids.some(
+        (b) =>
+          Math.abs(x - b.x) < b.w / 2 + radius &&
+          Math.abs(z - b.z) < b.d / 2 + radius,
+      )
     );
   }
   private frame(sky: HemisphericLight, sun: DirectionalLight) {
@@ -642,7 +658,12 @@ export class World {
           ? "walk"
           : this.pace;
       const speed = movementSpeed(this.state, pace) * dt;
-      if (len > 0.05 && pace === "sprint" && this.state.energy >= 15)
+      if (
+        !isDriving(this.state) &&
+        len > 0.05 &&
+        pace === "sprint" &&
+        this.state.energy >= 15
+      )
         this.state.energy = Math.max(0, this.state.energy - dt * 0.8);
       // Auto-follow must never feed its rotation back into the movement vector.
       const dx =
@@ -654,10 +675,24 @@ export class World {
       const p = this.player.position;
       const oldX = p.x,
         oldZ = p.z;
-      if (!this.blocked(p.x + dx, p.z)) p.x += dx;
-      if (!this.blocked(p.x, p.z + dz)) p.z += dz;
-      p.x = Math.max(-27, Math.min(27, p.x));
-      p.z = Math.max(-27, Math.min(27, p.z));
+      if (isDriving(this.state)) {
+        driveVehicle(
+          this.state,
+          z,
+          x,
+          dt,
+          (x, z, r) => this.blocked(x, z, r),
+          this.keys.has(" "),
+        );
+        p.x = this.state.position.x;
+        p.z = this.state.position.z;
+      } else {
+        if (!this.blocked(p.x + dx, p.z)) p.x += dx;
+        if (!this.blocked(p.x, p.z + dz)) p.z += dz;
+      }
+      const bounds = regionBounds(this.state);
+      p.x = Math.max(bounds.minX, Math.min(bounds.maxX, p.x));
+      p.z = Math.max(bounds.minZ, Math.min(bounds.maxZ, p.z));
       if (len > 0.05) this.player.rotation.y = Math.atan2(dx, dz);
       if (
         !freeLook &&
@@ -684,6 +719,8 @@ export class World {
     }
     this.animateDistrict(this.state.seconds);
     this.animateBusinesses();
+    this.lifeScene?.update(paused ? 0 : dt, this.first);
+    this.player.setEnabled(!this.first && !isDriving(this.state));
     const target = this.player.position.add(new Vector3(0, 1.5, 0));
     const direction = new Vector3(
       Math.sin(this.yaw) * Math.cos(this.pitch),

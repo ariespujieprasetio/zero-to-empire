@@ -63,6 +63,7 @@ export function resign(s: GameState) {
   return true;
 }
 export function beginShift(s: GameState, job: Profession, automatic = false) {
+  if (s.progression?.driving) return false;
   if (businessBusy(s)) return false;
   const c = careerState(s);
   if (
