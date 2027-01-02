@@ -71,3 +71,29 @@ test("keyboard exploration, manual camera turn, F interaction and saved follow p
   ).not.toBeChecked();
   expect(errors).toEqual([]);
 });
+
+test("W follows the camera after releasing a lateral turn", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Mulai perjalanan" }).click();
+  await page.getByRole("button", { name: "Masuki Kampung" }).click();
+  await expect(page.locator(".hud")).toBeVisible();
+  const position = () => page.locator(".minimap b").evaluate(el => ({
+    x: (parseFloat((el as HTMLElement).style.left) - 50) / 2,
+    z: (parseFloat((el as HTMLElement).style.bottom) - 50) / 1.3,
+  }));
+  const start = await position();
+  await page.keyboard.down("d");
+  await page.waitForTimeout(1200);
+  await page.keyboard.up("d");
+  await page.waitForTimeout(200);
+  const turned = await position();
+  expect(turned.x - start.x).toBeGreaterThan(1);
+  expect(Math.abs(turned.z - start.z)).toBeLessThan(0.2);
+  await page.keyboard.down("w");
+  await page.waitForTimeout(600);
+  await page.keyboard.up("w");
+  await page.waitForTimeout(200);
+  const after = await position();
+  expect(after.x - turned.x).toBeGreaterThan(0.5);
+  expect(Math.abs(after.z - turned.z)).toBeLessThan(0.5);
+});

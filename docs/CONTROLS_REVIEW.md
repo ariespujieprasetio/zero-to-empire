@@ -1,3 +1,9 @@
+Keyboard direction fix verified, 2 January 2027: 21 frontend tests and all three camera-control browser scenarios pass, including D-to-W movement after auto-follow. Root typecheck/lint and all five workspace production builds pass. Full gameplay suite was not rerun for this focused correction. Hosted deployment remains to be updated via commit/push.
+
+# Camera-relative keyboard correction - 2 January 2027
+
+Walking now samples the current camera heading when the keyboard movement combination changes, including release/repress and lateral-to-forward transitions. Holding the same direction keeps a stable reference to avoid auto-follow feedback loops. Thus D then W advances along the newly followed camera heading. Manual look, Q/E, first-person, touch and vehicle steering retain their existing controls. No save migration. Earlier movement-reference descriptions below describe the previous implementation.
+
 # Keyboard camera comfort — 1 January 2027
 
 User requested a control usability fix before further phases. No Phase 4 work.

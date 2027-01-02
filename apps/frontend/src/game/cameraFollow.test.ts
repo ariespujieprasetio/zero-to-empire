@@ -1,6 +1,16 @@
 import { expect, it } from "vitest";
-import { followHeading } from "./cameraFollow";
+import { followHeading, keyboardMovementYaw } from "./cameraFollow";
 import { fresh, validateSave } from "@zte/game-core";
+it("rebases forward after a turn while held directions stay stable", () => {
+  const turnedCamera = Math.PI / 2;
+  expect(keyboardMovementYaw(0, turnedCamera, "d", "d")).toBe(0);
+  const basis = keyboardMovementYaw(0, turnedCamera, "d", "w");
+  expect(Math.sin(basis)).toBeCloseTo(1);
+  expect(Math.cos(basis)).toBeCloseTo(0);
+  expect(keyboardMovementYaw(basis, 2, "w", "w")).toBe(basis);
+  expect(keyboardMovementYaw(0, turnedCamera, "", "w")).toBe(turnedCamera);
+  expect(keyboardMovementYaw(0, turnedCamera, "d,w", "w")).toBe(turnedCamera);
+});
 it("preserves old saves and migrates conflicting forward bindings", () => {
   const s = fresh();
   expect(validateSave(s).settings.cameraFollow).toBeUndefined();

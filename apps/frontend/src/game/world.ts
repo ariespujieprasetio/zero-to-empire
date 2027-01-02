@@ -10,7 +10,7 @@ import {
   progressionCommand,
   progression,
 } from "@zte/game-core";
-import { followHeading } from "./cameraFollow";
+import { followHeading, keyboardMovementYaw } from "./cameraFollow";
 import { businessWorld } from "./businessWorld";
 import { batchStaticMeshes } from "./staticBatch";
 import { materialQualitySwitcher } from "./materialQuality";
@@ -54,6 +54,7 @@ export class World {
   joystick = { x: 0, y: 0 };
   yaw = 0;
   private movementYaw = 0;
+  private previousWalkKeys = "";
   private lookGrace = 0;
   pitch = 0.18;
   paused = true;
@@ -639,6 +640,18 @@ export class World {
         this.state.settings.reducedMotion ||
         document.pointerLockElement === this.canvas;
       if (freeLook) this.movementYaw = this.yaw;
+      const walkKeys = [this.state.settings.forward, "s", "a", "d"]
+        .filter((key) => this.keys.has(key))
+        .join(",");
+      if (!isDriving(this.state)) {
+        this.movementYaw = keyboardMovementYaw(
+          this.movementYaw,
+          this.yaw,
+          this.previousWalkKeys,
+          walkKeys,
+        );
+      }
+      this.previousWalkKeys = walkKeys;
       let x =
         (this.keys.has("d") ? 1 : 0) -
         (this.keys.has("a") ? 1 : 0) +

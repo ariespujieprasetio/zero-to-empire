@@ -1,3 +1,5 @@
+Keyboard direction fix verified, 2 January 2027: 21 frontend tests and all three camera-control browser scenarios pass, including D-to-W movement after auto-follow. Root typecheck/lint and all five workspace production builds pass. Full gameplay suite was not rerun for this focused correction. Hosted deployment remains to be updated via commit/push.
+
 # Phase 4 final verification - 2 January 2027
 
 108 unit/integration tests pass (74 core, 20 frontend, 11 database, 3 backend). Full browser regression: 29/29 pass; five affected Phase 4 scenarios pass again after final HUD/sign fixes. Typecheck, lint, all five workspace builds, architecture audit (229 imports, no findings) and backend health/auth smoke pass. Production offline reload/Continue passes with zero console errors; boot 3,591 ms, median/p95 frame interval 16.7/17.0 ms. Browser cloud tests use fixtures, not real account credentials. Physical handsets and live authenticated cross-device Phase 4 saves remain untested. See [Phase 4 report](PHASE4_DEVELOPMENT_REPORT.md), [performance](PERFORMANCE.md), production-smoke.json and quality-review.json.
