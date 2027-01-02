@@ -368,79 +368,110 @@ function App() {
       {!started && <div className="menu-backdrop" />}
       {started && ready && !fatal && (
         <>
-          <header className="hud">
-            <div>
+          <div className="game-top">
+            <header className="hud">
+              <div>
+                <small>
+                  {progression(state).region === "town"
+                    ? t("district")
+                    : progression(state).region === "harbor"
+                      ? "TELUK RANTING"
+                      : "RUMAH / HOME"}
+                </small>
+                <strong>
+                  {t("day")} {Math.floor(state.seconds / 3600) + 1}{" "}
+                  <span>
+                    ·{" "}
+                    {String(Math.floor((state.seconds % 3600) / 150)).padStart(
+                      2,
+                      "0",
+                    )}
+                    :
+                    {String(Math.floor((state.seconds % 150) / 2.5)).padStart(
+                      2,
+                      "0",
+                    )}
+                  </span>
+                </strong>
+              </div>
+              <div className="cash">
+                <DistrictStatus state={state} />
+                <small>{t("balance")}</small>
+                <strong data-testid="balance">{money(state.balance)}</strong>
+              </div>
+            </header>
+            <aside className="objective">
+              {state.progression?.driving && (
+                <p data-testid="driving-status">
+                  {state.progression.driving} ·{" "}
+                  {state.settings.language === "id" ? "Bahan bakar" : "Fuel"}{" "}
+                  {state.progression.vehicles[
+                    state.progression.driving
+                  ]!.fuel.toFixed(0)}
+                  % · F /{" "}
+                  {state.settings.language === "id"
+                    ? "Kehidupan untuk turun"
+                    : "Life to dismount"}
+                </p>
+              )}
               <small>
                 {progression(state).region === "town"
-                  ? t("district")
+                  ? "01 / NUSANTARA CITY"
                   : progression(state).region === "harbor"
-                    ? "TELUK RANTING"
+                    ? "02 / TELUK RANTING"
                     : "RUMAH / HOME"}
               </small>
-              <strong>
-                {t("day")} {Math.floor(state.seconds / 3600) + 1}{" "}
-                <span>
-                  ·{" "}
-                  {String(Math.floor((state.seconds % 3600) / 150)).padStart(
-                    2,
-                    "0",
-                  )}
-                  :
-                  {String(Math.floor((state.seconds % 150) / 2.5)).padStart(
-                    2,
-                    "0",
-                  )}
-                </span>
-              </strong>
-            </div>
-            <div className="cash">
-              <DistrictStatus state={state} />
-              <small>{t("balance")}</small>
-              <strong data-testid="balance">{money(state.balance)}</strong>
-            </div>
-          </header>
-          <aside className="objective">
-            {state.progression?.driving && (
-              <p data-testid="driving-status">
-                {state.progression.driving} ·{" "}
-                {state.settings.language === "id" ? "Bahan bakar" : "Fuel"}{" "}
-                {state.progression.vehicles[
-                  state.progression.driving
-                ]!.fuel.toFixed(0)}
-                % · F /{" "}
-                {state.settings.language === "id"
-                  ? "Kehidupan untuk turun"
-                  : "Life to dismount"}
+              <p>
+                {progression(state).region === "town"
+                  ? t(objective)
+                  : progression(state).region === "harbor"
+                    ? state.settings.language === "id"
+                      ? "Dermaga (70,-10): pulang gratis melalui Kehidupan. Apartemen (76,-3)."
+                      : "Dock (70,-10): return free through Life. Apartment (76,-3)."
+                    : state.settings.language === "id"
+                      ? "F / Kehidupan: istirahat, keluarga, dan keluar rumah."
+                      : "F / Life: rest, family time and exit home."}
               </p>
-            )}
-            <small>
-              {progression(state).region === "town"
-                ? "01 / NUSANTARA CITY"
-                : progression(state).region === "harbor"
-                  ? "02 / TELUK RANTING"
-                  : "RUMAH / HOME"}
-            </small>
-            <p>
-              {progression(state).region === "town"
-                ? t(objective)
-                : progression(state).region === "harbor"
-                  ? state.settings.language === "id"
-                    ? "Dermaga (70,-10): pulang gratis melalui Kehidupan. Apartemen (76,-3)."
-                    : "Dock (70,-10): return free through Life. Apartment (76,-3)."
-                  : state.settings.language === "id"
-                    ? "F / Kehidupan: istirahat, keluarga, dan keluar rumah."
-                    : "F / Life: rest, family time and exit home."}
-            </p>
-            {state.tutorial && progression(state).region === "town" && (
-              <>
-                <p className="muted">{t("tutorial")}</p>
-                {button("skip", () => {
-                  state.tutorial = false;
-                  refresh((v) => v + 1);
-                })}
-              </>
-            )}
-          </aside>
+              {state.tutorial && progression(state).region === "town" && (
+                <>
+                  <p className="muted">{t("tutorial")}</p>
+                  {button("skip", () => {
+                    state.tutorial = false;
+                    refresh((v) => v + 1);
+                  })}
+                </>
+              )}
+            </aside>
+            <nav className="toolbar">
+              <FullscreenButton
+                language={state.settings.language}
+                onNotice={setNotice}
+              />
+              <button onClick={() => setScreen("life")}>
+                {state.settings.language === "id" ? "Kehidupan" : "Life"}
+              </button>
+              {button("phone", () => setScreen("phone"))}
+              {button("camera", () => {
+                world.current?.toggleCamera();
+                refresh((v) => v + 1);
+              })}
+              <button
+                onClick={() => {
+                  const next: Pace =
+                    pace === "run"
+                      ? "sprint"
+                      : pace === "sprint"
+                        ? "walk"
+                        : "run";
+                  setPace(next);
+                  if (world.current) world.current.pace = next;
+                }}
+              >
+                {t(pace)}
+              </button>
+              {button("pause", () => setScreen("pause"))}
+            </nav>
+          </div>
           <div className="needs">
             {(["hunger", "energy", "health"] as const).map((n) => (
               <label key={n}>
@@ -474,32 +505,7 @@ function App() {
             </b>
             <small>N ↑</small>
           </div>
-          <nav className="toolbar">
-            <FullscreenButton language={state.settings.language} onNotice={setNotice} />
-            <button onClick={() => setScreen("life")}>
-              {state.settings.language === "id" ? "Kehidupan" : "Life"}
-            </button>
-            {button("phone", () => setScreen("phone"))}
-            {button("camera", () => {
-              world.current?.toggleCamera();
-              refresh((v) => v + 1);
-            })}
-            <button
-              onClick={() => {
-                const next: Pace =
-                  pace === "run"
-                    ? "sprint"
-                    : pace === "sprint"
-                      ? "walk"
-                      : "run";
-                setPace(next);
-                if (world.current) world.current.pace = next;
-              }}
-            >
-              {t(pace)}
-            </button>
-            {button("pause", () => setScreen("pause"))}
-          </nav>
+
           {!screen && (
             <>
               <div className="crosshair">·</div>
@@ -550,7 +556,10 @@ function App() {
                       })();
                     })}
                     {button("settings", () => setScreen("settings"))}
-                    <FullscreenButton language={state.settings.language} onNotice={setNotice} />
+                    <FullscreenButton
+                      language={state.settings.language}
+                      onNotice={setNotice}
+                    />
                   </div>
                 </>
               )}
