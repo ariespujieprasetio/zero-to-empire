@@ -14,6 +14,7 @@ import { load, save, restoreBackup } from "./persistence/save";
 import { CloudSession } from "./persistence/cloud";
 import { Joystick } from "./ui/Joystick";
 import { Phone } from "./ui/Phone";
+import { FullscreenButton } from "./ui/FullscreenButton";
 import { Careers } from "./ui/Careers";
 import { Businesses } from "./ui/Businesses";
 import { ProgressionPanel } from "./ui/Progression";
@@ -474,6 +475,7 @@ function App() {
             <small>N ↑</small>
           </div>
           <nav className="toolbar">
+            <FullscreenButton language={state.settings.language} onNotice={setNotice} />
             <button onClick={() => setScreen("life")}>
               {state.settings.language === "id" ? "Kehidupan" : "Life"}
             </button>
@@ -548,6 +550,7 @@ function App() {
                       })();
                     })}
                     {button("settings", () => setScreen("settings"))}
+                    <FullscreenButton language={state.settings.language} onNotice={setNotice} />
                   </div>
                 </>
               )}
