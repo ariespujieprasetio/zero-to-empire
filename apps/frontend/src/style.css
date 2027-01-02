@@ -377,6 +377,7 @@ meter {
     touch-action: none;
   }
   .joystick span {
+    transform: translate(var(--stick-x, 0px), var(--stick-y, 0px));
     width: 42px;
     height: 42px;
     background: #fff4;

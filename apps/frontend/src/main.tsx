@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   command,
@@ -12,6 +12,7 @@ import {
 import { World, places, type Place } from "./game/world";
 import { load, save, restoreBackup } from "./persistence/save";
 import { CloudSession } from "./persistence/cloud";
+import { Joystick } from "./ui/Joystick";
 import { Phone } from "./ui/Phone";
 import { Careers } from "./ui/Careers";
 import { Businesses } from "./ui/Businesses";
@@ -59,6 +60,9 @@ function App() {
   }, []);
   const canvas = useRef<HTMLCanvasElement>(null);
   const world = useRef<World | null>(null);
+  const moveJoystick = useCallback((position: { x: number; y: number }) => {
+    if (world.current) world.current.joystick = position;
+  }, []);
   const currentScreen = useRef(screen);
   currentScreen.current = screen;
   const stateRef = useRef(state);
@@ -505,46 +509,7 @@ function App() {
                   F · {t("interact")} · {t(near)}
                 </button>
               )}
-              <div
-                className="joystick"
-                aria-label="Joystick"
-                onPointerDown={(e) => {
-                  e.currentTarget.setPointerCapture(e.pointerId);
-                  const r = e.currentTarget.getBoundingClientRect();
-                  world.current!.joystick = {
-                    x: Math.max(
-                      -1,
-                      Math.min(1, (e.clientX - r.left - r.width / 2) / 40),
-                    ),
-                    y: Math.max(
-                      -1,
-                      Math.min(1, (e.clientY - r.top - r.height / 2) / 40),
-                    ),
-                  };
-                }}
-                onPointerMove={(e) => {
-                  if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
-                  const r = e.currentTarget.getBoundingClientRect();
-                  world.current!.joystick = {
-                    x: Math.max(
-                      -1,
-                      Math.min(1, (e.clientX - r.left - r.width / 2) / 40),
-                    ),
-                    y: Math.max(
-                      -1,
-                      Math.min(1, (e.clientY - r.top - r.height / 2) / 40),
-                    ),
-                  };
-                }}
-                onPointerUp={() => {
-                  world.current!.joystick = { x: 0, y: 0 };
-                }}
-                onPointerCancel={() => {
-                  world.current!.joystick = { x: 0, y: 0 };
-                }}
-              >
-                <span />
-              </div>
+              <Joystick onChange={moveJoystick} />
               <div className="desktop-help">{t("controls")}</div>
             </>
           )}

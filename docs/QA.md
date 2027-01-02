@@ -1,3 +1,5 @@
+Touch joystick visual feedback, 2 January 2027: extracted a dedicated Joystick component with direct CSS-transform thumb updates, bounded 32px visual travel and unchanged movement response. Release, cancellation, lost pointer capture, window blur and unmount clear input; only the owning pointer controls the stick. Chrome mobile-emulation regression verifies forward/side/diagonal feedback, return to centre, touch cancellation, camera, interaction and settings. Physical Infinix GT 30 Pro confirmation remains pending after deployment.
+
 Keyboard direction fix verified, 2 January 2027: 21 frontend tests and all three camera-control browser scenarios pass, including D-to-W movement after auto-follow. Root typecheck/lint and all five workspace production builds pass. Full gameplay suite was not rerun for this focused correction. Hosted deployment remains to be updated via commit/push.
 
 # Phase 4 final verification - 2 January 2027

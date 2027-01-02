@@ -133,6 +133,8 @@ test("touch viewport joystick, camera, interaction, settings and layout", async 
     touchPoints: [{ x: box.x + 55, y: box.y + 10 }],
   });
   await page.waitForTimeout(1750);
+  await expect(joystick).toHaveCSS("--stick-y", "-32px");
+  await expect(joystick.locator("span")).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, -32)");
   await cdp.send("Input.dispatchTouchEvent", {
     type: "touchEnd",
     touchPoints: [],
@@ -142,11 +144,22 @@ test("touch viewport joystick, camera, interaction, settings and layout", async 
     touchPoints: [{ x: box.x + 10, y: box.y + 55 }],
   });
   await page.waitForTimeout(850);
+  await expect(joystick).toHaveCSS("--stick-x", "-32px");
   await cdp.send("Input.dispatchTouchEvent", {
     type: "touchEnd",
     touchPoints: [],
   });
   await expect(page.locator(".interact")).toContainText("Kedai Sela");
+  await expect(joystick.locator("span")).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, 0)");
+  await cdp.send("Input.dispatchTouchEvent", {
+    type: "touchStart", touchPoints: [{ x: box.x + 55, y: box.y + 55 }],
+  });
+  await cdp.send("Input.dispatchTouchEvent", {
+    type: "touchMove", touchPoints: [{ x: box.x + 90, y: box.y + 20 }],
+  });
+  expect(await joystick.locator("span").evaluate(el => getComputedStyle(el).transform)).not.toBe("matrix(1, 0, 0, 1, 0, 0)");
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchCancel", touchPoints: [] });
+  await expect(joystick.locator("span")).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, 0)");
   await page.locator(".interact").tap();
   await page.getByRole("button", { name: "Lamar kurir", exact: true }).tap();
   await page.getByRole("button", { name: "Tutup", exact: true }).tap();
